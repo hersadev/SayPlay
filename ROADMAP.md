@@ -1,0 +1,134 @@
+# Hoja de ruta de SayPlay
+
+SayPlay es la app de inglés de la familia de NiponPlay (japonés) y MerciPlay (francés). Parte de
+una copia del motor de MerciPlay, el más reciente, y lo adapta; no hay motor compartido, así que
+las mejoras se pasan a mano de una app a otra.
+
+**Decisiones de partida**
+
+- Inglés **británico**, con los exámenes de Cambridge como referencia (KET, PET, First, Advanced).
+- Ruta con forma de **metro de Londres**: zona 1 = A1, zona 2 = A2, zona 3 = B1, zona 4 = B2,
+  zona 5 = C1.
+- Meta: **C1**. Es para cualquiera, pero el peso está en lo alto: el A1 y el A2 son cortos y el
+  grueso va en B1–C1, con un examen de nivel para no tener que recorrer lo que ya se sabe.
+
+## Qué se hereda de MerciPlay
+
+Ruta por zonas del MCER, lecciones que se generan a partir de frases en notación compacta,
+`verify` con 40 semillas por lección, repaso espaciado, rachas con salvavidas, sellos, historias,
+curiosidades, lo del día, examen para saltar líneas, copia de seguridad, estaciones de
+vocabulario, pares mínimos, notas «Así se dice de verdad», modo difícil de las conversaciones y
+redacciones de examen con lista para revisar y modelo.
+
+## Fase 0 · Arranque ✅
+
+- [x] Copia de MerciPlay sin historial, dependencias ni build.
+- [x] Repositorio `hersadev/SayPlay` conectado.
+- [x] Nombre, clave de guardado (`sayplay:v1`), manifest, portada HTML, sitemap, puerto (5175) y
+      service worker.
+- [x] El workflow comprueba y compila en cada push, pero solo publica a mano hasta la fase 2.
+- [ ] Activar GitHub Pages (Settings → Pages → Source: GitHub Actions).
+
+El contenido de francés se queda como andamio: quitarlo antes de adaptar el motor rompería
+`verify`. Se sustituye en las fases 1 y 2.
+
+## Fase 1 · Adaptar el motor al inglés
+
+| Pieza | Cambio |
+|---|---|
+| `speech` / `recognition` | Voz y reconocimiento `en-GB` |
+| `answer.ts` | Fuera las tildes y la tipografía francesa (espacio fino antes de `? ! : ;`). Contracciones equivalentes (*I'm* = *I am*, *don't* = *do not*). Ortografía americana aceptada al escribir, con aviso («En británico: colour») |
+| Género | Fuera `fem`, `GENDER=f` y `AccentKeys`. Si hace falta, el femenino solo cambia la traducción |
+| Vocabulario | Sin artículo ni género: categoría (n., v., adj., phr. v.) y sílaba tónica marcada (*phoTOgraphy*) |
+| `verbs.ts` → formas verbales | Verbos irregulares (*go – went – gone*) y tiempos con sujeto (*-s* de 3.ª persona, *do/does/did*, *have/has*) |
+| Tipos | El campo `fr` de fichas y líneas pasa a `en` |
+| `line.ts` | Nombres de línea como `Bakerloo`; zonas 1–5 |
+| Tema visual | Colores reales de las líneas, **sin** el roundel, la tipografía Johnston, el diseño del plano oficial ni «Oyster» (marcas de TfL). El salvavidas de la racha es un **paraguas** |
+| Textos de la interfaz | «francés» → «inglés», DELF → Cambridge, rangos, ánimos y textos para compartir |
+| `verify` | Fuera las reglas del francés; dentro las del inglés |
+
+## Fase 2 · Zona 1 (A1), corta, y primera versión pública
+
+| Línea | Tema | Gramática |
+|---|---|---|
+| Victoria | *Hello!* | *to be*, nombre, origen |
+| Central | *My family* | *have got*, posesivos, números |
+| Circle | *My day* | *present simple*, la *-s*, la hora, la frecuencia |
+| Piccadilly | *At the café* | *can I have…?*, *some/any*, *there is/are* |
+
+- **Pronunciación, primera parte**: la *schwa*, la *e* de apoyo ante *s* + consonante (*espeak*),
+  la *h* frente a la *j*, las terminaciones *-s* y *-ed*. Pares mínimos: *ship/sheep*,
+  *full/fool*, *cat/cut/cart*, *very/berry*.
+- **Examen de nivel en la bienvenida** (nuevo): «Ya sé algo de inglés» lleva a un test que coloca
+  en A2, B1 o B2 y da por saltadas las líneas anteriores (sus frases pasan al repaso).
+- Se vuelve a publicar con cada push.
+
+## Fase 3 · Zona 2 (A2): las siete líneas de metro restantes
+
+| Línea | Tema | Gramática |
+|---|---|---|
+| Northern | Por la ciudad | indicaciones, imperativo, preposiciones de lugar |
+| District | *Last weekend* | *past simple*, irregulares, *was/were* |
+| Jubilee | *Right now* | *present continuous* frente a *simple*; ropa y tiempo |
+| Bakerloo | Planes | *going to*, *will*; invitar y rechazar |
+| Metropolitan | En el médico | *should*, *have to*; el cuerpo |
+| Hammersmith & City | Buscar piso | comparativos y superlativos |
+| Waterloo & City | Charlar y trabajar | *would like*, verbo + *-ing* o *to*, *could you…?* |
+
+Además: las primeras historias, lo del día (Bonfire Night, Pancake Day, Boxing Day…) y las
+curiosidades (las colas, el té, el *sorry*, pagar rondas en el pub).
+
+## Fase 4 · Zona 3 (B1): Elizabeth line, DLR y Overground
+
+| Línea | Gramática |
+|---|---|
+| Elizabeth | *present perfect* (*ever/never, already/yet/just*) |
+| DLR | *for/since*, *present perfect continuous* |
+| Lioness | contar historias: *past continuous*, *past perfect* |
+| Mildmay | condicionales 1 y 2, *unless* |
+| Windrush | **phrasal verbs** del día a día |
+| Weaver | *must / mustn't / don't have to* |
+| Suffragette | pasiva y estilo indirecto básico |
+| Liberty | opinar; relativos especificativos |
+
+Además: redacciones del PET (correo y artículo de unas 100 palabras) y los **falsos amigos**
+(*actually*, *embarrassed*, *sensible*, *carpet*, *library*).
+
+## Fase 5 · Zona 4 (B2): trenes que salen de Londres
+
+Líneas con el nombre de su destino (Oxford, Brighton, Bath, Manchester, Edinburgh…).
+
+- *used to / be used to / get used to*; relativos explicativos.
+- Condicional 3, *wish / if only*.
+- Deducción en pasado (*must have*, *can't have*).
+- Causativa (*have something done*), registro formal y reclamaciones.
+- Conectores (*although*, *despite*, *whereas*).
+- *Reporting verbs* (*deny*, *suggest* + *-ing*).
+- *Future continuous* y *future perfect*.
+
+**Ejercicios nuevos** con el formato del First: transformaciones con palabra dada (*key word
+transformation*), formación de palabras, *open cloze* y corrección de errores típicos del
+hispanohablante (*people is*, *I have 20 years*, *depend of*).
+
+Además: ensayos del First (140–190 palabras) y una línea final de simulacro.
+
+## Fase 6 · Zona 5 (C1)
+
+- Inversión (*Never have I…*, *Not only…*).
+- *Cleft sentences*.
+- Pasiva para tomar distancia (*He is said to…*).
+- Matizar (*tend to*, *arguably*).
+- Alternativas a *if* (*provided*, *were I to*).
+- *Idioms* y colocaciones.
+- Ironía y *understatement* británicos («*not bad*» = genial; «*I'll bear it in mind*» = no).
+
+Además: ensayos del Advanced (220–260 palabras) y un simulacro final.
+
+## En todas las fases
+
+- **«Así se dice de verdad»** con el habla conectada: *gonna*, *wanna*, *innit*, *cuppa*, la *t*
+  que se pierde (*wa'er*).
+- **Vocabulario**: en B2 y C1, tres estaciones por línea. Recorrer la ruta no da por sí solo las
+  4.000–8.000 palabras que piden esos niveles, y la app lo dirá así.
+- **Voces grabadas** (opcional): Piper tiene voces `en_GB`; revisar la licencia de cada una antes
+  de usarla.
