@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -20,26 +20,26 @@ const text: LineText = {
     P('u19-doute', 'Je doute qu’il {ait|a|avoir} le temps .', 'Dudo que tenga tiempo', 'Douter que: dudar que, con subjuntivo. Ait es el subjuntivo de avoir.'),
     P('u19-endoute', 'C’est possible , mais j’en doute .', 'Es posible, pero lo dudo', 'J’en doute: lo dudo. En sustituye a «de eso»: douter de quelque chose.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u19-w-avis', 'l’avis', 'la opinión', 'Masculino: un avis. Changer d’avis: cambiar de opinión.'),
-    W('u19-w-pointdevue', 'le point de vue', 'el punto de vista'),
-    W('u19-w-argument', 'l’argument', 'el argumento', 'Masculino: un argument.'),
-    W('u19-w-debat', 'le débat', 'el debate'),
-    W('u19-w-raison', 'avoir raison', 'tener razón'),
-    W('u19-w-tort', 'avoir tort', 'no tener razón, equivocarse', '«Tu as tort»: te equivocas.'),
-    W('u19-w-convaincre', 'convaincre', 'convencer'),
-    W('u19-w-franchement', 'franchement', 'sinceramente, francamente'),
-    W('u19-w-evidemment', 'évidemment', 'evidentemente, claro'),
-    W('u19-w-enfait', 'en fait', 'en realidad', 'Muy frecuente al hablar: «en fait, je ne sais pas».'),
-    W('u19-w-societe', 'la société', 'la sociedad', 'También «la empresa».'),
-    W('u19-w-politique', 'la politique', 'la política'),
-    W('u19-w-gouvernement', 'le gouvernement', 'el gobierno'),
-    W('u19-w-loi', 'la loi', 'la ley'),
-    W('u19-w-jeunes', 'les jeunes', 'los jóvenes', 'Masculino plural cuando se habla en general.'),
-    W('u19-w-solution', 'la solution', 'la solución'),
-    W('u19-w-changement', 'le changement', 'el cambio'),
-    W('u19-w-education', 'l’éducation', 'la educación, la enseñanza', 'Femenino. Ojo: «ser educado» es être poli.'),
-    W('u19-w-egalite', 'l’égalité', 'la igualdad', 'Femenino: liberté, égalité, fraternité.'),
-    W('u19-w-droit', 'le droit', 'el derecho', '«Avoir le droit de…»: tener derecho a…'),
+    W('u19-w-avis', 'l’avis', 'la opinión', 'n.', 'Masculino: un avis. Changer d’avis: cambiar de opinión.'),
+    W('u19-w-pointdevue', 'le point de vue', 'el punto de vista', 'n.'),
+    W('u19-w-argument', 'l’argument', 'el argumento', 'n.', 'Masculino: un argument.'),
+    W('u19-w-debat', 'le débat', 'el debate', 'n.'),
+    W('u19-w-raison', 'avoir raison', 'tener razón', 'v.'),
+    W('u19-w-tort', 'avoir tort', 'no tener razón, equivocarse', 'v.', '«Tu as tort»: te equivocas.'),
+    W('u19-w-convaincre', 'convaincre', 'convencer', 'v.'),
+    W('u19-w-franchement', 'franchement', 'sinceramente, francamente', 'adv.'),
+    W('u19-w-evidemment', 'évidemment', 'evidentemente, claro', 'adv.'),
+    W('u19-w-enfait', 'en fait', 'en realidad', 'adv.', 'Muy frecuente al hablar: «en fait, je ne sais pas».'),
+    W('u19-w-societe', 'la société', 'la sociedad', 'n.', 'También «la empresa».'),
+    W('u19-w-politique', 'la politique', 'la política', 'n.'),
+    W('u19-w-gouvernement', 'le gouvernement', 'el gobierno', 'n.'),
+    W('u19-w-loi', 'la loi', 'la ley', 'n.'),
+    W('u19-w-jeunes', 'les jeunes', 'los jóvenes', 'n.', 'Masculino plural cuando se habla en general.'),
+    W('u19-w-solution', 'la solution', 'la solución', 'n.'),
+    W('u19-w-changement', 'le changement', 'el cambio', 'n.'),
+    W('u19-w-education', 'l’éducation', 'la educación, la enseñanza', 'n.', 'Femenino. Ojo: «ser educado» es être poli.'),
+    W('u19-w-egalite', 'l’égalité', 'la igualdad', 'n.', 'Femenino: liberté, égalité, fraternité.'),
+    W('u19-w-droit', 'le droit', 'el derecho', 'n.', '«Avoir le droit de…»: tener derecho a…'),
   ],
   respond: {
     'u19-l1': [
@@ -60,12 +60,8 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u19-pasdaccord': { fr: 'Chuis pas d’accord .', note: 'Je suis se reduce a chuis y el ne desaparece: chuis pas d’accord. Muy coloquial.' },
-    'u19-fautque': { fr: 'Faut que tu viennes .', note: 'Al hablar, il faut pierde el il: faut que tu viennes, faut y aller.' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u19-ladessus': F('Là-dessus , je ne suis pas sûre .', 'En eso no estoy segura'),
+    'u19-pasdaccord': { en: 'Chuis pas d’accord .', note: 'Je suis se reduce a chuis y el ne desaparece: chuis pas d’accord. Muy coloquial.' },
+    'u19-fautque': { en: 'Faut que tu viennes .', note: 'Al hablar, il faut pierde el il: faut que tu viennes, faut y aller.' },
   },
   turns: {
     'u19-c': [

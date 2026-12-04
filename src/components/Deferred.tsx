@@ -45,7 +45,7 @@ export function Deferred({ children, loading = <Loading />, failed }: { children
 }
 
 /**
- * Lo que genera ejercicios o muestra francés necesita el contenido que se carga aparte (texto de
+ * Lo que genera ejercicios o muestra inglés necesita el contenido que se carga aparte (texto de
  * las líneas): espera a que llegue, aunque normalmente ya está, porque se precarga al
  * abrir la app. Va dentro de un <Deferred>, y lo que lea ese contenido, en un componente hijo:
  * los hijos JSX se evalúan antes de esperar.

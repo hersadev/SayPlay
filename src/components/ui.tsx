@@ -1,15 +1,36 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { gapBefore } from '../data/line';
+import { gapBefore, POS_LABEL } from '../data/line';
 import { speakLine } from '../services/speech';
 import { useStore } from '../state/store';
-import type { Line, Token, Voice } from '../types';
+import type { Line, Pos, Token, Voice } from '../types';
 
 /**
- * Línea en francés. Cada palabra va en su propio elemento para poder partir la línea entre
- * palabras, y la puntuación se pega a la anterior (con el espacio fino delante de ? ! : ;).
+ * Categoría y sílaba tónica de una palabra de vocabulario: «n. · phoTOgraphy», con la tónica
+ * resaltada.
  */
-export function FrLine({
+export function WordInfo({ pos, stress }: { pos?: Pos; stress?: string }) {
+  if (!pos) return null;
+  const parts = stress ? /^(.*?)(\p{Lu}+)(.*)$/u.exec(stress) : null;
+  return (
+    <span className="word-info">
+      <abbr className="word-pos" title={POS_LABEL[pos]}>{pos}</abbr>
+      {parts && (
+        <span className="word-stress" lang="en-GB" aria-label={`Acento en ${parts[2].toLowerCase()}`}>
+          {parts[1]}
+          <b>{parts[2]}</b>
+          {parts[3]}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/**
+ * Línea en inglés. Cada palabra va en su propio elemento para poder partir la línea entre
+ * palabras, y la puntuación se pega a la anterior.
+ */
+export function EnLine({
   line,
   size = 'md',
   blank,
@@ -22,7 +43,7 @@ export function FrLine({
   blankValue?: string | null;
 }) {
   return (
-    <span className={`frline frline-${size}`} lang="fr">
+    <span className={`enline enline-${size}`} lang="en">
       {groupPunct(line.tokens, blank).map(({ t, i, tail }, k) => (
         <span key={i}>
           {k > 0 && ' '}
@@ -30,7 +51,7 @@ export function FrLine({
             <span className={`tok tok-blank ${blankValue ? 'filled' : ''}`}>{blankValue ?? '\u2003\u2003'}</span>
           ) : (
             <span className="tok">
-              {t.fr}
+              {t.en}
               {tail}
             </span>
           )}
@@ -48,7 +69,7 @@ export function groupPunct(tokens: Token[], blank?: number) {
   const groups: { t: Token; i: number; tail: string }[] = [];
   tokens.forEach((t, i) => {
     const prev = groups[groups.length - 1];
-    if (t.punct && prev && prev.i !== blank && !prev.t.punct) prev.tail += gapBefore(t, false) + t.fr;
+    if (t.punct && prev && prev.i !== blank && !prev.t.punct) prev.tail += gapBefore(t, false) + t.en;
     else groups.push({ t, i, tail: '' });
   });
   return groups;
@@ -197,7 +218,7 @@ export function Sheet({ children, onClose }: { children: ReactNode; onClose: () 
 export function Stamp({ text, size = 64, tone = 'red', animate }: { text: string; size?: number; tone?: 'red' | 'blue' | 'muted'; animate?: boolean }) {
   const longest = Math.max(...text.split(' ').map((w) => w.length));
   return (
-    <span className={`seal seal-${tone} ${animate ? 'seal-in' : ''}`} style={{ width: size, height: size, fontSize: size / Math.max(2.4, longest * 0.62) }} lang="fr">
+    <span className={`seal seal-${tone} ${animate ? 'seal-in' : ''}`} style={{ width: size, height: size, fontSize: size / Math.max(2.4, longest * 0.62) }} lang="en">
       {text}
     </span>
   );
@@ -221,17 +242,12 @@ function FlameIcon() {
   );
 }
 
-/** Trébol de cuatro hojas: protege la racha un día sin practicar. */
-export function CloverIcon({ size = 18 }: { size?: number }) {
+/** Paraguas: protege la racha un día sin practicar (en Londres, por si llueve). */
+export function UmbrellaIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="clover">
-      <g fill="var(--green)">
-        <circle cx="8.2" cy="8.2" r="4.2" />
-        <circle cx="15.8" cy="8.2" r="4.2" />
-        <circle cx="8.2" cy="15.8" r="4.2" />
-        <circle cx="15.8" cy="15.8" r="4.2" />
-      </g>
-      <path d="M12 12c1.5 3 3.5 6 7 9.5" fill="none" stroke="var(--green-dark)" strokeWidth="1.6" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="umbrella">
+      <path d="M2 12.5C2 7 6.5 3 12 3s10 4 10 9.5c-1.2-1.3-2.4-1.3-3.6 0-1.1-1.3-2.4-1.3-3.6 0-1-1.2-2.5-1.2-3.6 0-1.1-1.3-2.4-1.3-3.6 0C4.4 11.2 3.2 11.2 2 12.5Z" fill="var(--ai)" />
+      <path d="M12 3v1.2M12 12.4V19a2.2 2.2 0 0 1-4.4 0" fill="none" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" />
     </svg>
   );
 }
@@ -294,17 +310,11 @@ export function LoadError({ onExit }: { onExit: () => void }) {
   );
 }
 
-/**
- * El nombre de la línea para las insignias redondas: «bis» y la letra de los tranvías van
- * pequeños y arriba, como en los planos (3bis, 7bis, T3a); lo demás (12, A, T1) se escribe tal cual.
- */
+/** La insignia de una línea: su abreviatura (VIC, H&C) sobre una barra de su color. */
 export function LineMark({ name }: { name: string }) {
-  const suffix = /^(\d+)(bis)$/.exec(name) ?? /^(T\d+)([ab])$/.exec(name);
-  if (!suffix) return <>{name}</>;
   return (
-    <span className="line-mark" aria-label={name}>
-      {suffix[1]}
-      <small>{suffix[2]}</small>
+    <span className="line-mark" aria-hidden="true">
+      {name}
     </span>
   );
 }

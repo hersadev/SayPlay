@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -20,26 +20,26 @@ const text: LineText = {
     P('u23-mieux', 'Il vaut mieux prendre les transports en commun .', 'Es mejor usar el transporte público', 'Il vaut mieux + infinitivo: más vale, es mejor. Les transports en commun: el transporte público.'),
     P('u23-geste', 'Chacun peut faire un petit geste .', 'Cada uno puede poner su granito de arena', 'Chacun, chacune: cada uno, cada una. Un petit geste: un pequeño gesto, una pequeña acción.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u23-w-environnement', 'l’environnement', 'el medio ambiente', 'Masculino: un environnement.'),
-    W('u23-w-rechauffement', 'le réchauffement climatique', 'el calentamiento global'),
-    W('u23-w-recyclage', 'le recyclage', 'el reciclaje'),
-    W('u23-w-plastique', 'le plastique', 'el plástico'),
-    W('u23-w-secheresse', 'la sécheresse', 'la sequía'),
-    W('u23-w-inondation', 'l’inondation', 'la inundación', 'Femenino: une inondation.'),
-    W('u23-w-planete', 'la planète', 'el planeta', 'Femenino en francés: une planète.'),
-    W('u23-w-espece', 'l’espèce', 'la especie', 'Femenino: une espèce menacée, una especie amenazada.'),
-    W('u23-w-climat', 'le climat', 'el clima'),
-    W('u23-w-panneau', 'le panneau solaire', 'la placa solar'),
-    W('u23-w-recycler', 'recycler', 'reciclar'),
-    W('u23-w-polluer', 'polluer', 'contaminar'),
-    W('u23-w-proteger', 'protéger', 'proteger'),
-    W('u23-w-trier', 'trier', 'separar (la basura)'),
-    W('u23-w-consommer', 'consommer', 'consumir'),
-    W('u23-w-jeter', 'jeter', 'tirar (a la basura)'),
-    W('u23-w-eteindre', 'éteindre', 'apagar'),
-    W('u23-w-allumer', 'allumer', 'encender'),
-    W('u23-w-reutiliser', 'réutiliser', 'reutilizar'),
-    W('u23-w-gaspiller', 'gaspiller', 'malgastar, desperdiciar'),
+    W('u23-w-environnement', 'l’environnement', 'el medio ambiente', 'n.', 'Masculino: un environnement.'),
+    W('u23-w-rechauffement', 'le réchauffement climatique', 'el calentamiento global', 'n.'),
+    W('u23-w-recyclage', 'le recyclage', 'el reciclaje', 'n.'),
+    W('u23-w-plastique', 'le plastique', 'el plástico', 'n.'),
+    W('u23-w-secheresse', 'la sécheresse', 'la sequía', 'n.'),
+    W('u23-w-inondation', 'l’inondation', 'la inundación', 'n.', 'Femenino: une inondation.'),
+    W('u23-w-planete', 'la planète', 'el planeta', 'n.', 'Femenino en francés: une planète.'),
+    W('u23-w-espece', 'l’espèce', 'la especie', 'n.', 'Femenino: une espèce menacée, una especie amenazada.'),
+    W('u23-w-climat', 'le climat', 'el clima', 'n.'),
+    W('u23-w-panneau', 'le panneau solaire', 'la placa solar', 'n.'),
+    W('u23-w-recycler', 'recycler', 'reciclar', 'v.'),
+    W('u23-w-polluer', 'polluer', 'contaminar', 'v.'),
+    W('u23-w-proteger', 'protéger', 'proteger', 'v.'),
+    W('u23-w-trier', 'trier', 'separar (la basura)', 'v.'),
+    W('u23-w-consommer', 'consommer', 'consumir', 'v.'),
+    W('u23-w-jeter', 'jeter', 'tirar (a la basura)', 'v.'),
+    W('u23-w-eteindre', 'éteindre', 'apagar', 'v.'),
+    W('u23-w-allumer', 'allumer', 'encender', 'v.'),
+    W('u23-w-reutiliser', 'réutiliser', 'reutilizar', 'v.'),
+    W('u23-w-gaspiller', 'gaspiller', 'malgastar, desperdiciar', 'v.'),
   ],
   respond: {
     'u23-l1': [
@@ -52,7 +52,7 @@ const text: LineText = {
     ],
     'u23-l3': [
       { context: 'Sales tarde: el último autobús ya ha pasado.', npc: L('Tu rentres comment ?', '¿Cómo vuelves a casa?'), answer: 'u23-plusdebus', wrong: ['u23-cestpourquoi', 'u22-etsi'] },
-      { context: 'Es agosto en París y no tienes aire acondicionado.', npc: L('Tu as l’air fatigué …', 'Pareces cansado…', F('Tu as l’air fatiguée …', 'Pareces cansada…')), answer: 'u23-tellement', wrong: ['u23-sibienque', 'u22-taplace'] },
+      { context: 'Es agosto en París y no tienes aire acondicionado.', npc: L('Tu as l’air fatigué …', 'Pareces cansado…'), answer: 'u23-tellement', wrong: ['u23-sibienque', 'u22-taplace'] },
     ],
     'u23-l4': [
       { context: 'Tu compañera de piso sale y lo deja todo encendido.', npc: L('J’y vais , à ce soir !', '¡Me voy, hasta la noche!'), answer: 'u23-eteins', wrong: ['u23-mieux', 'u22-espere'] },

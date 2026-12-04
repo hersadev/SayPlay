@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u13.text.ts. */
 export const u13: Unit = {
   id: 'u13',
+  line: 'DLR',
   title: 'Cuando era pequeño',
-  titleFr: 'Quand j’étais petit',
+  titleEn: 'Quand j’étais petit',
   description: 'Cuenta cómo era tu infancia, qué hacías y qué ha cambiado.',
-  color: '#6ec4e8',
+  color: '#00A4A7',
   level: 'A2',
   can: ['Contar cómo era mi infancia', 'Formar el imparfait', 'Hablar de costumbres del pasado (je jouais, on allait)', 'Comparar antes y ahora'],
   phrases: [],

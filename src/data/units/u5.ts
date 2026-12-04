@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u5.text.ts. */
 export const u5: Unit = {
   id: 'u5',
+  line: 'Northern',
   title: 'Mi día',
-  titleFr: 'Ma journée',
+  titleEn: 'Ma journée',
   description: 'Di la hora y cuenta tu rutina, de la mañana a la noche.',
-  color: '#ff7e2e',
+  color: '#000000',
   level: 'A1',
   can: ['Decir y preguntar la hora', 'Contar mi rutina con los verbos pronominales (se lever)', 'Decir a qué hora hago las cosas', 'Ordenar lo que hago: d’abord, ensuite', 'Decir la fecha y mi número de teléfono'],
   phrases: [],

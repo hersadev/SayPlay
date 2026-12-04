@@ -15,7 +15,7 @@ export function Achievements() {
         <div>
           <h1>Cuaderno de sellos</h1>
           <p className="muted small">
-            {unlocked} de {ACHIEVEMENTS.length} sellos. Como los sellos de un pasaporte: cada uno, un paso más hacia el B2.
+            {unlocked} de {ACHIEVEMENTS.length} sellos. Como los sellos de un pasaporte: cada uno, un paso más hacia el C1.
           </p>
         </div>
       </header>

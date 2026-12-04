@@ -10,7 +10,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's1',
     title: 'El primer día',
-    titleFr: 'Le premier jour',
+    titleEn: 'Le premier jour',
     emoji: '🏫',
     summary: 'Llegas tarde a tu primera clase de francés en Lyon y no encuentras el aula.',
     unlockAfter: 'u2-c',
@@ -18,7 +18,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's2',
     title: 'Domingo en casa de Sophie',
-    titleFr: 'Dimanche chez Sophie',
+    titleEn: 'Dimanche chez Sophie',
     emoji: '🍲',
     summary: 'Sophie te invita a comer con su familia. Su abuela tiene muchas preguntas.',
     unlockAfter: 'u4-c',
@@ -26,7 +26,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's3',
     title: 'Primer día en París',
-    titleFr: 'Premier jour à Paris',
+    titleEn: 'Premier jour à Paris',
     emoji: '🚇',
     summary: 'Has quedado en Montmartre a las diez. Entre el metro y las escaleras, no va a ser fácil llegar.',
     unlockAfter: 'u6-c',
@@ -34,7 +34,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's4',
     title: 'El mercado del domingo',
-    titleFr: 'Le marché du dimanche',
+    titleEn: 'Le marché du dimanche',
     emoji: '🧺',
     summary: 'Sophie te lleva al mercado: fruta, queso, un jersey… y algo que se queda por el camino.',
     unlockAfter: 'u7-c',
@@ -42,7 +42,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's5',
     title: 'Las llaves olvidadas',
-    titleFr: 'Les clés oubliées',
+    titleEn: 'Les clés oubliées',
     emoji: '🔑',
     summary: 'Las once de la noche, las llaves dentro del piso y el vecino en pijama.',
     unlockAfter: 'u12-c',
@@ -50,7 +50,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's6',
     title: 'Una carta de la abuela',
-    titleFr: 'Une lettre de Mamie',
+    titleEn: 'Une lettre de Mamie',
     emoji: '✉️',
     summary: 'La abuela de Sophie te escribe para contarte cómo era su infancia en Bretaña.',
     unlockAfter: 'u13-c',
@@ -58,7 +58,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's7',
     title: 'Un currículum que sale mal',
-    titleFr: 'Un CV catastrophique',
+    titleEn: 'Un CV catastrophique',
     emoji: '📄',
     summary: 'Mandas tu candidatura a medianoche. A la mañana siguiente, Antoine la relee contigo.',
     unlockAfter: 'u17-c',
@@ -66,7 +66,7 @@ export const STORIES: StoryMeta[] = [
   {
     id: 's8',
     title: 'La reunión de vecinos',
-    titleFr: 'La réunion des voisins',
+    titleEn: 'La réunion des voisins',
     emoji: '🏢',
     summary: '¿Aparcamiento o huerto? El patio del edificio se decide esta noche, y te piden tu opinión.',
     unlockAfter: 'u23-c',

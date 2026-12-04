@@ -4,13 +4,13 @@ import { reviewIds } from '../engine/reviewItems';
 import { dayKey } from '../engine/dates';
 import { CHALLENGE_LENGTH } from '../engine/sizes';
 import { CHALLENGE_COOLDOWN_DAYS, challengeStatus, duePhrases } from '../engine/progress';
-import { challengeNote } from './cloverText';
+import { challengeNote } from './umbrellaText';
 import { FREEZE_EVERY, MAX_FREEZES, practicedToday, visibleStreak } from '../engine/streak';
 import { levelOf, levelProgress, rankOf } from '../engine/xp';
-import { CloverSlots } from './CloverSlots';
+import { UmbrellaSlots } from './UmbrellaSlots';
 import { navigate, navigateTab } from '../state/router';
 import { useStore } from '../state/store';
-import { CloverIcon, ProgressBar, Sheet, StreakBadge } from './ui';
+import { UmbrellaIcon, ProgressBar, Sheet, StreakBadge } from './ui';
 
 /** Barra superior del móvil y la tableta; en el ordenador sus datos van al pie de la barra lateral. */
 export function TopBar() {
@@ -26,12 +26,12 @@ export function TopBar() {
 }
 
 /**
- * Racha, tréboles y rango. Arriba es una fila compacta; en la barra lateral del ordenador
+ * Racha, paraguas y rango. Arriba es una fila compacta; en la barra lateral del ordenador
  * (`side`) el rango se acompaña del nivel y de lo que falta para el siguiente.
  */
 function QuickStats({ side }: { side?: boolean }) {
   const { progress } = useStore();
-  const [clover, setClover] = useState(false);
+  const [umbrella, setUmbrella] = useState(false);
   const [rankOpen, setRankOpen] = useState(false);
   const today = dayKey();
   const streak = visibleStreak(progress.streak, today);
@@ -43,20 +43,20 @@ function QuickStats({ side }: { side?: boolean }) {
       <StreakBadge days={streak} active={practicedToday(progress.streak, today)} />
     </button>
   );
-  const cloverBtn = (
+  const umbrellaBtn = (
     <button
       type="button"
-      className="topbar-item topbar-clover"
-      onClick={() => setClover(true)}
-      title={`Tienes ${progress.streak.freezes} de ${MAX_FREEZES} tréboles. Si un día no practicas, se gasta uno y tu racha sigue viva.`}
-      aria-label={`Tréboles: tienes ${progress.streak.freezes} de ${MAX_FREEZES} protectores de racha`}
+      className="topbar-item topbar-umbrella"
+      onClick={() => setUmbrella(true)}
+      title={`Tienes ${progress.streak.freezes} de ${MAX_FREEZES} paraguas. Si un día no practicas, se gasta uno y tu racha sigue viva.`}
+      aria-label={`Paraguas: tienes ${progress.streak.freezes} de ${MAX_FREEZES} protectores de racha`}
     >
-      <CloverIcon /> {progress.streak.freezes}
+      <UmbrellaIcon /> {progress.streak.freezes}
     </button>
   );
   const sheets = (
     <>
-      {clover && <CloverSheet onClose={() => setClover(false)} />}
+      {umbrella && <UmbrellaSheet onClose={() => setUmbrella(false)} />}
       {rankOpen && <RankSheet onClose={() => setRankOpen(false)} />}
     </>
   );
@@ -64,10 +64,10 @@ function QuickStats({ side }: { side?: boolean }) {
   if (side) {
     return (
       <div className="nav-stats">
-        <button type="button" className="nav-level" onClick={() => setRankOpen(true)} aria-label={`Tu rango: ${rank.fr}, nivel ${level}`} title={`Tu rango: ${rank.fr} (${rank.es})`}>
+        <button type="button" className="nav-level" onClick={() => setRankOpen(true)} aria-label={`Tu rango: ${rank.en}, nivel ${level}`} title={`Tu rango: ${rank.en} (${rank.es})`}>
           <span className="nav-seal">{level}</span>
           <span className="nav-level-text">
-            <strong lang="fr">{rank.fr}</strong>
+            <strong lang="en">{rank.en}</strong>
             <ProgressBar value={inLevel / levelSize} />
             <small>
               {inLevel}/{levelSize} puntos
@@ -76,7 +76,7 @@ function QuickStats({ side }: { side?: boolean }) {
         </button>
         <div className="nav-stats-row">
           {streakBtn}
-          {cloverBtn}
+          {umbrellaBtn}
         </div>
         {sheets}
       </div>
@@ -86,13 +86,13 @@ function QuickStats({ side }: { side?: boolean }) {
   return (
     <div className="topbar-stats">
       {streakBtn}
-      {cloverBtn}
+      {umbrellaBtn}
       <button
         type="button"
         className="topbar-item topbar-rank"
         onClick={() => setRankOpen(true)}
-        title={`Tu rango: ${rank.fr} (${rank.es}), nivel ${level}`}
-        aria-label={`Tu rango: ${rank.fr}, nivel ${level}`}
+        title={`Tu rango: ${rank.en} (${rank.es}), nivel ${level}`}
+        aria-label={`Tu rango: ${rank.en}, nivel ${level}`}
       >
         {level}
       </button>
@@ -101,32 +101,32 @@ function QuickStats({ side }: { side?: boolean }) {
   );
 }
 
-/** Qué es un trébol, cuántos tienes y el desafío para conseguir otro. */
-function CloverSheet({ onClose }: { onClose: () => void }) {
+/** Qué es un paraguas, cuántos tienes y el desafío para conseguir otro. */
+function UmbrellaSheet({ onClose }: { onClose: () => void }) {
   const { progress } = useStore();
   const status = challengeStatus(progress, learnedPhrases(progress.completed).length);
   return (
     <Sheet onClose={onClose}>
       <div className="sheet-kicker" style={{ color: 'var(--green-dark)' }}>
-        <span lang="fr">Porte-bonheur</span> · trébol de cuatro hojas
+        <span lang="en">Brolly</span> · paraguas, en el inglés de la calle
       </div>
       <h3>Protectores de racha</h3>
-      <CloverSlots count={progress.streak.freezes} />
+      <UmbrellaSlots count={progress.streak.freezes} />
       <p className="center">
         Tienes{' '}
         <b>
           {progress.streak.freezes} de {MAX_FREEZES}
         </b>
-: es el número que ves junto al trébol arriba.
+: es el número que ves junto al paraguas arriba.
       </p>
       <p className="muted">
-        Si un día no practicas, se gasta un trébol solo y tu racha sigue viva. Puedes tener hasta {MAX_FREEZES}. Tras completar las líneas 1 y 2, ganas uno
+        Si un día no practicas, se gasta un paraguas solo y tu racha sigue viva. Puedes tener hasta {MAX_FREEZES}. Tras completar las dos primeras líneas, ganas uno
         cada {FREEZE_EVERY} días seguidos, y cuando no te queda ninguno puedes conseguirlo con el desafío (como mucho uno cada {CHALLENGE_COOLDOWN_DAYS} días).
       </p>
       {status === 'available' && (
         <>
           <p className="small">
-            <b>Desafío:</b> acierta {CHALLENGE_LENGTH} preguntas seguidas sin fallar y gana un trébol. Tienes un intento al día: si fallas o lo abandonas a medias, tendrás que esperar a mañana.
+            <b>Desafío:</b> acierta {CHALLENGE_LENGTH} preguntas seguidas sin fallar y gana un paraguas. Tienes un intento al día: si fallas o lo abandonas a medias, tendrás que esperar a mañana.
           </p>
           <button
             type="button"
@@ -158,23 +158,23 @@ function RankSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet onClose={onClose}>
       <div className="sheet-kicker" style={{ color: 'var(--blue)' }}>
-        Nivel {level} · <span lang="fr">{rank.fr}</span>
+        Nivel {level} · <span lang="en">{rank.en}</span>
       </div>
       <h3>Tu rango</h3>
       <p>
-        Estás en el <b>nivel {level}</b>, y a ese nivel le corresponde el rango <b lang="fr">{rank.fr}</b> ({rank.es}).
+        Estás en el <b>nivel {level}</b>, y a ese nivel le corresponde el rango <b lang="en">{rank.en}</b> ({rank.es}).
       </p>
       <p className="muted">
-        El rango sube con los puntos que ganas practicando: de <span lang="fr">Touriste</span> a <span lang="fr">Académicien</span>. No es tu nivel de
-        francés: ese lo marcan las zonas de la ruta (A1, A2, B1 y B2).
+        El rango sube con los puntos que ganas practicando: de <span lang="en">Tourist</span> a <span lang="en">Wordsmith</span>. No es tu nivel de
+        inglés: ese lo marcan las zonas de la ruta (de la 1, el A1, a la 5, el C1).
       </p>
       <ProgressBar value={inLevel / levelSize} />
       <p className="small center">
         {inLevel}/{levelSize} puntos para el nivel {level + 1}
-        {next.fr !== rank.fr && (
+        {next.en !== rank.en && (
           <>
             {' '}
-            (<span lang="fr">{next.fr}</span>)
+            (<span lang="en">{next.en}</span>)
           </>
         )}
       </p>

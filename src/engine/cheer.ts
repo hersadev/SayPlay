@@ -8,8 +8,8 @@
 import type { Rng } from './random';
 
 export interface Cheer {
-  /** Expresión francesa que acompaña al mensaje (opcional). */
-  fr?: string;
+  /** Expresión inglesa que acompaña al mensaje (opcional). */
+  en?: string;
   es: string;
 }
 
@@ -26,56 +26,56 @@ export const personalize = (template: string, name: string) => template.replaceA
 
 const POOLS: Record<CheerEvent, Cheer[]> = {
   learn: [
-    { fr: 'Bien joué !', es: '¡Bien hecho{n}! Una estación más en tu viaje.' },
-    { fr: 'Bravo !', es: '¡Así se hace{n}! Cada frase nueva te acerca a conversar de verdad.' },
-    { fr: 'Continue comme ça !', es: '¡Sigue así{n}! Ya le vas cogiendo el ritmo.' },
-    { fr: 'Pas à pas…', es: 'Paso a paso{n}. Hoy sabes más francés que ayer.' },
-    { es: 'Poco a poco{n}, el francés va sonando cada vez más tuyo.' },
+    { en: 'Well done!', es: '¡Bien hecho{n}! Una estación más en tu viaje.' },
+    { en: 'Brilliant!', es: '¡Así se hace{n}! Cada frase nueva te acerca a conversar de verdad.' },
+    { en: 'Keep it up!', es: '¡Sigue así{n}! Ya le vas cogiendo el ritmo.' },
+    { en: 'Step by step…', es: 'Paso a paso{n}. Hoy sabes más inglés que ayer.' },
+    { es: 'Poco a poco{n}, el inglés va sonando cada vez más tuyo.' },
   ],
   conversation: [
-    { fr: 'Quelle aisance !', es: '¡Has mantenido una conversación en francés{n}!' },
-    { fr: 'Chapeau !', es: '¡Qué bien te defiendes{n}! Esa charla la has llevado tú.' },
-    { fr: 'Super !', es: 'Ya no solo repites frases{n}: conversas.' },
+    { en: 'Smooth!', es: '¡Has mantenido una conversación en inglés{n}!' },
+    { en: 'Hats off!', es: '¡Qué bien te defiendes{n}! Esa charla la has llevado tú.' },
+    { en: 'Spot on!', es: 'Ya no solo repites frases{n}: conversas.' },
     { es: 'Así se prepara quien va a hablar con gente de verdad{n}. ¡Muy bien!' },
   ],
   practice: [
-    { fr: 'C’est en forgeant qu’on devient forgeron.', es: 'La práctica hace al maestro{n}. Esas frases ya no se te escapan.' },
-    { fr: 'Bon travail !', es: '¡Buen trabajo{n}! Lo que repasas hoy, lo recuerdas mañana.' },
+    { en: 'Practice makes perfect.', es: 'La práctica hace al maestro{n}. Esas frases ya no se te escapan.' },
+    { en: 'Good job!', es: '¡Buen trabajo{n}! Lo que repasas hoy, lo recuerdas mañana.' },
     { es: '¡Repaso hecho{n}! La memoria se entrena como un músculo.' },
   ],
   curiosity: [
-    { fr: 'Ah bon ?', es: 'Ahora ya lo sabes{n}: una curiosidad más y unas palabras nuevas.' },
-    { fr: 'Incroyable !', es: '¡Francia ya te sorprende un poco menos{n}!' },
+    { en: 'Fancy that!', es: 'Ahora ya lo sabes{n}: una curiosidad más y unas palabras nuevas.' },
+    { en: 'Who knew?', es: '¡Los británicos ya te sorprenden un poco menos{n}!' },
     { es: 'Cultura y vocabulario en el mismo viaje{n}. ¡Muy bien!' },
   ],
   exam: [
-    { fr: 'Validé !', es: '¡Aprobado{n}! Esa línea ya la llevabas en el bolsillo.' },
-    { fr: 'Impressionnant !', es: '¡Se nota que ya sabías{n}! Sigues el viaje unas estaciones más adelante.' },
+    { en: 'Passed!', es: '¡Aprobado{n}! Esa línea ya la llevabas en el bolsillo.' },
+    { en: 'Impressive!', es: '¡Se nota que ya sabías{n}! Sigues el viaje unas estaciones más adelante.' },
     { es: 'Línea saltada{n}. Sus frases entran en tu repaso para que no se olviden.' },
   ],
   writing: [
-    { fr: 'Bien écrit !', es: '¡Un texto entero escrito por ti{n}! Eso es lo que pide el DELF.' },
-    { fr: 'Quelle plume !', es: '¡Qué buena pluma{n}! Escribir es donde de verdad se fija la gramática.' },
+    { en: 'Well written!', es: '¡Un texto entero escrito por ti{n}! Eso es lo que piden los exámenes de Cambridge.' },
+    { en: 'What a writer!', es: '¡Qué buena pluma{n}! Escribir es donde de verdad se fija la gramática.' },
     { es: 'Otro texto para tu carpeta{n}. Relee el modelo dentro de unos días y compáralo.' },
   ],
   story: [
-    { fr: 'Tu as tout compris !', es: '¡Has leído una historia entera en francés{n}!' },
-    { fr: 'Ça t’a plu ?', es: '¿Te ha gustado{n}? Leer historias es la mejor forma de fijar lo aprendido.' },
+    { en: 'You got it all!', es: '¡Has leído una historia entera en inglés{n}!' },
+    { en: 'Did you enjoy it?', es: '¿Te ha gustado{n}? Leer historias es la mejor forma de fijar lo aprendido.' },
     { es: 'Otra historia para tu colección{n}. Cada lectura te hace más rápido.' },
   ],
 };
 
 /** Sin un fallo (no se usa en las historias, que tienen sus propios mensajes). */
 const PERFECT: Cheer[] = [
-  { fr: 'Parfait !', es: 'Perfecto{n}. Ni un solo fallo.' },
-  { fr: 'Sans faute !', es: '¡Increíble{n}! Lo tienes dominado.' },
-  { fr: 'Impeccable !', es: '¡Impecable{n}! Así da gusto.' },
+  { en: 'Perfect!', es: 'Perfecto{n}. Ni un solo fallo.' },
+  { en: 'Flawless!', es: '¡Increíble{n}! Lo tienes dominado.' },
+  { en: 'Top marks!', es: '¡Impecable{n}! Así da gusto.' },
 ];
 
 /** Superada, pero con bastantes fallos: se anima a seguir sin quitarle mérito. */
 const TOUGH: Cheer[] = [
-  { fr: 'Bon courage !', es: '¡Te lo has currado{n}! Los fallos de hoy son los aciertos de mañana.' },
-  { fr: 'Petit à petit, l’oiseau fait son nid.', es: 'Poco a poco se llega lejos. ¡Superada{n}!' },
+  { en: 'Keep going!', es: '¡Te lo has currado{n}! Los fallos de hoy son los aciertos de mañana.' },
+  { en: 'Rome wasn’t built in a day.', es: 'Poco a poco se llega lejos. ¡Superada{n}!' },
   { es: 'Equivocarse es parte de aprender{n}. Lo importante es que has llegado al final.' },
 ];
 
@@ -99,9 +99,9 @@ export function streakCheer(days: number, name: string): string {
 }
 
 /** Saludo de la pantalla principal según la hora. */
-export function greeting(name: string, now = new Date()): { fr: string; es: string } {
+export function greeting(name: string, now = new Date()): { en: string; es: string } {
   const h = now.getHours();
-  const base = h >= 5 && h < 18 ? { fr: 'Bonjour', es: 'Buenos días' } : { fr: 'Bonsoir', es: 'Buenas tardes' };
+  const en = h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 18 ? 'Good afternoon' : 'Good evening';
   const es = h >= 5 && h < 12 ? 'Buenos días' : h >= 12 && h < 20 ? 'Buenas tardes' : 'Buenas noches';
-  return { fr: base.fr, es: personalize(`${es}{n}`, name) };
+  return { en, es: personalize(`${es}{n}`, name) };
 }

@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u12.text.ts. */
 export const u12: Unit = {
   id: 'u12',
+  line: 'Elizabeth',
   title: 'Buscar piso',
-  titleFr: 'Chercher un appart',
+  titleEn: 'Chercher un appart',
   description: 'Describe una vivienda, pregunta por el alquiler y compara pisos.',
-  color: '#007852',
+  color: '#6950A1',
   level: 'A2',
   can: ['Describir una vivienda', 'Preguntar por el alquiler y los gastos', 'Comparar: plus, moins, aussi… que', 'Decir desde cuándo con depuis'],
   phrases: [],

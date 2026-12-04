@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u9.text.ts. */
 export const u9: Unit = {
   id: 'u9',
+  line: 'Metropolitan',
   title: 'De viaje',
-  titleFr: 'En voyage',
+  titleEn: 'En voyage',
   description: 'Compra un billete de tren, llega al hotel y cuenta qué ha pasado en el viaje.',
-  color: '#b6bd00',
+  color: '#9B0056',
   level: 'A2',
   can: ['Comprar un billete de tren y orientarme en la estación', 'Llegar a un hotel con una reserva', 'Contar lo que he hecho con el passé composé (avoir)', 'Explicar un problema en el viaje'],
   phrases: [],

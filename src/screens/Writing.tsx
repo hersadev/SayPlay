@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccentKeys, insertAtCursor } from '../components/AccentKeys';
 import { SpeakButton } from '../components/ui';
 import { countWords, WRITING_COLOR as COLOR } from '../data/writing';
 import { writingTask } from '../data/writingTexts';
@@ -11,7 +10,7 @@ import type { Line } from '../types';
 import { Complete } from './Complete';
 
 /** Un párrafo suelto como línea, para leerlo en voz alta. */
-const asLine = (fr: string, es = ''): Line => ({ tokens: [{ fr }], es });
+const asLine = (en: string, es = ''): Line => ({ tokens: [{ en }], es });
 
 /** Espera antes de guardar el borrador mientras se escribe. */
 const SAVE_AFTER_MS = 600;
@@ -90,12 +89,12 @@ export function WritingScreen({ id, onExit }: { id: string; onExit: () => void }
             <h3>
               <span aria-hidden="true">{task.emoji}</span> Consigna
             </h3>
-            <p lang="fr" className="writing-fr">
-              {task.promptFr}
+            <p lang="en" className="writing-en">
+              {task.promptEn}
             </p>
             {promptEs && <p className="muted">{task.prompt}</p>}
             <div className="writing-actions">
-              <SpeakButton line={asLine(task.promptFr)} withSlow={false} small />
+              <SpeakButton line={asLine(task.promptEn)} withSlow={false} small />
               <button type="button" className="link-btn" onClick={() => setPromptEs((v) => !v)}>
                 {promptEs ? 'Ocultar traducción' : 'Ver en español'}
               </button>
@@ -113,20 +112,15 @@ export function WritingScreen({ id, onExit }: { id: string; onExit: () => void }
               id="writing-text"
               ref={area}
               className="writing-area"
-              lang="fr"
+              lang="en"
               value={text}
               rows={10}
-              placeholder="Écris ton texte ici…"
+              placeholder="Write your text here…"
               autoCapitalize="sentences"
               autoCorrect="off"
               spellCheck={false}
               onChange={(e) => setText(e.target.value)}
               onBlur={save}
-            />
-            <AccentKeys
-              onInsert={(ch) => {
-                if (area.current) setText(insertAtCursor(area.current, text, ch));
-              }}
             />
             <p className={`writing-count ${count}`} aria-live="polite">
               {words} {words === 1 ? 'palabra' : 'palabras'}
@@ -168,7 +162,7 @@ export function WritingScreen({ id, onExit }: { id: string; onExit: () => void }
                 <div className="writing-model">
                   {task.model.map((p, i) => (
                     <div key={i} className="writing-model-p">
-                      <p lang="fr">{p}</p>
+                      <p lang="en">{p}</p>
                       {modelEs && <p className="muted small">{task.modelEs[i]}</p>}
                     </div>
                   ))}

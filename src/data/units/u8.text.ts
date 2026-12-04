@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -19,26 +19,26 @@ const text: LineText = {
     P('u8-ontva', 'On va {aller|allé|va} au cinéma ?', '¿Vamos a ir al cine?', 'On va aller, «vamos a ir»: el primer aller se conjuga y el segundo va en infinitivo. Para algo inmediato basta con «On va au cinéma ?».'),
     P('u8-reste', 'Je vais rester à la maison .', 'Me voy a quedar en casa', 'Rester es «quedarse», no «restar». Es un falso amigo.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u8-w-natation', 'la natation', 'la natación', '«Je fais de la natation».'),
-    W('u8-w-randonnee', 'la randonnée', 'el senderismo', '«Faire une randonnée»: hacer una ruta a pie.'),
-    W('u8-w-tennis', 'le tennis', 'el tenis', '«Je joue au tennis».'),
-    W('u8-w-danse', 'la danse', 'el baile', '«Je fais de la danse».'),
-    W('u8-w-musique', 'la musique', 'la música'),
-    W('u8-w-peinture', 'la peinture', 'la pintura'),
-    W('u8-w-jeuxvideo', 'les jeux vidéo', 'los videojuegos', 'Masculino plural. Vidéo no cambia: «les jeux vidéo».'),
-    W('u8-w-lecture', 'la lecture', 'la lectura', '«J’adore la lecture»: me encanta leer.'),
-    W('u8-w-echecs', 'les échecs', 'el ajedrez', 'Masculino plural: «jouer aux échecs».'),
-    W('u8-w-photo', 'la photo', 'la fotografía', '«Prendre une photo»: hacer una foto.'),
-    W('u8-w-soleil', 'le soleil', 'el sol', '«Il y a du soleil».'),
-    W('u8-w-pluie', 'la pluie', 'la lluvia'),
-    W('u8-w-neige', 'la neige', 'la nieve', '«Il neige»: nieva.'),
-    W('u8-w-vent', 'le vent', 'el viento', '«Il y a du vent».'),
-    W('u8-w-nuage', 'le nuage', 'la nube', 'Masculino, al revés que en español.'),
-    W('u8-w-orage', 'l’orage', 'la tormenta', 'Masculino: «un orage».'),
-    W('u8-w-printemps', 'le printemps', 'la primavera', 'Masculino: «au printemps».'),
-    W('u8-w-ete', 'l’été', 'el verano', 'Masculino: «en été».'),
-    W('u8-w-automne', 'l’automne', 'el otoño', 'Masculino: «en automne». La m no suena: [otɔn].'),
-    W('u8-w-hiver', 'l’hiver', 'el invierno', 'Masculino: «en hiver».'),
+    W('u8-w-natation', 'la natation', 'la natación', 'n.', '«Je fais de la natation».'),
+    W('u8-w-randonnee', 'la randonnée', 'el senderismo', 'n.', '«Faire une randonnée»: hacer una ruta a pie.'),
+    W('u8-w-tennis', 'le tennis', 'el tenis', 'n.', '«Je joue au tennis».'),
+    W('u8-w-danse', 'la danse', 'el baile', 'n.', '«Je fais de la danse».'),
+    W('u8-w-musique', 'la musique', 'la música', 'n.'),
+    W('u8-w-peinture', 'la peinture', 'la pintura', 'n.'),
+    W('u8-w-jeuxvideo', 'les jeux vidéo', 'los videojuegos', 'n.', 'Masculino plural. Vidéo no cambia: «les jeux vidéo».'),
+    W('u8-w-lecture', 'la lecture', 'la lectura', 'n.', '«J’adore la lecture»: me encanta leer.'),
+    W('u8-w-echecs', 'les échecs', 'el ajedrez', 'n.', 'Masculino plural: «jouer aux échecs».'),
+    W('u8-w-photo', 'la photo', 'la fotografía', 'n.', '«Prendre une photo»: hacer una foto.'),
+    W('u8-w-soleil', 'le soleil', 'el sol', 'n.', '«Il y a du soleil».'),
+    W('u8-w-pluie', 'la pluie', 'la lluvia', 'n.'),
+    W('u8-w-neige', 'la neige', 'la nieve', 'n.', '«Il neige»: nieva.'),
+    W('u8-w-vent', 'le vent', 'el viento', 'n.', '«Il y a du vent».'),
+    W('u8-w-nuage', 'le nuage', 'la nube', 'n.', 'Masculino, al revés que en español.'),
+    W('u8-w-orage', 'l’orage', 'la tormenta', 'n.', 'Masculino: «un orage».'),
+    W('u8-w-printemps', 'le printemps', 'la primavera', 'n.', 'Masculino: «au printemps».'),
+    W('u8-w-ete', 'l’été', 'el verano', 'n.', 'Masculino: «en été».'),
+    W('u8-w-automne', 'l’automne', 'el otoño', 'n.', 'Masculino: «en automne». La m no suena: [otɔn].'),
+    W('u8-w-hiver', 'l’hiver', 'el invierno', 'n.', 'Masculino: «en hiver».'),
   ],
   respond: {
     'u8-l1': [
@@ -65,7 +65,7 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u8-sport': { fr: 'J’aime pas le sport .', note: 'Sin ne. Ojo: j’aime y j’aime pas solo se distinguen por el pas, así que escúchalo bien.' },
+    'u8-sport': { en: 'J’aime pas le sport .', note: 'Sin ne. Ojo: j’aime y j’aime pas solo se distinguen por el pas, así que escúchalo bien.' },
   },
   turns: {
     'u8-c': [
@@ -74,7 +74,7 @@ const text: LineText = {
       { npc: L('On va au cinéma ? Il y a un bon film .', '¿Vamos al cine? Hay una buena película.') },
       { me: { answer: L('Bonne idée ! J’aime le cinéma .', '¡Buena idea! Me gusta el cine.'), wrong: ['u8-sport', 'u7-cesttout'], phrase: 'u8-cinema' } },
       { npc: L('Super ! Et dimanche , on fait du vélo ?', '¡Genial! ¿Y el domingo montamos en bici?') },
-      { me: { answer: L('Non , je vais rester à la maison . Je suis fatigué !', 'No, me voy a quedar en casa. ¡Estoy cansado!', F('Non , je vais rester à la maison . Je suis fatiguée !', 'No, me voy a quedar en casa. ¡Estoy cansada!')), wrong: ['u8-guitare', 'u6-ticket'], phrase: 'u8-reste', hint: 'El domingo prefieres descansar.' } },
+      { me: { answer: L('Non , je vais rester à la maison . Je suis fatigué !', 'No, me voy a quedar en casa. ¡Estoy cansado!'), wrong: ['u8-guitare', 'u6-ticket'], phrase: 'u8-reste', hint: 'El domingo prefieres descansar.' } },
       { npc: L('D’accord ! Alors , à samedi !', '¡Vale! Entonces, ¡hasta el sábado!') },
       { me: { answer: L('À samedi ! Salut !', '¡Hasta el sábado! ¡Chao!'), wrong: ['u1-ademain', 'u1-bonsoir'], phrase: 'u1-salut', hint: 'Hoy es jueves: no os veis mañana.' } },
     ],

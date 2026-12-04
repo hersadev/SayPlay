@@ -165,7 +165,7 @@ function Reader({ story, onExit }: { story: Story; onExit: () => void }) {
         <StoryCover story={story} className="story-banner" />
         <div className="story-cover">
           <div>
-            <div className="story-cover-fr" lang="fr">{story.titleFr}</div>
+            <div className="story-cover-en" lang="en">{story.titleEn}</div>
             <h1>{story.title}</h1>
           </div>
         </div>
@@ -230,7 +230,7 @@ function Reader({ story, onExit }: { story: Story; onExit: () => void }) {
               {picked === undefined ? (
                 <div className="opts">
                   {st.options.map((o, k) => (
-                    <button key={k} type="button" className="opt opt-fr" onClick={(e) => { e.stopPropagation(); choose(i, k); }}>
+                    <button key={k} type="button" className="opt opt-en" onClick={(e) => { e.stopPropagation(); choose(i, k); }}>
                       <Words line={o.say} />
                       {showEs && <span className="opt-es">{o.say.es}</span>}
                     </button>
@@ -263,9 +263,9 @@ function Reader({ story, onExit }: { story: Story; onExit: () => void }) {
             <SpeakerIcon />
           </button>
           <div className="grow">
-            <div className="word-pop-fr" lang="fr">{word.fr}</div>
+            <div className="word-pop-en" lang="en">{word.en}</div>
           </div>
-          <div className="word-pop-es">{word.es ?? meaningOf(word.fr) ?? '—'}</div>
+          <div className="word-pop-es">{word.es ?? meaningOf(word.en) ?? '—'}</div>
           <button type="button" className="icon-btn" aria-label="Cerrar" onClick={() => setWord(null)}>
             ✕
           </button>
@@ -313,15 +313,15 @@ function ReplyLine({ story, who, line, showEs, onWord }: { story: Story; who: st
   );
 }
 
-/** Línea en francés con cada palabra tocable para oírla y ver su significado. */
+/** Línea en inglés con cada palabra tocable para oírla y ver su significado. */
 function Words({ line, onWord }: { line: Line; onWord?: (t: Token) => void }) {
   return (
-    <span className="frline frline-lg story-words" lang="fr">
+    <span className="enline enline-lg story-words" lang="en">
       {groupPunct(line.tokens).map(({ t, i, tail }, k) => (
         <span key={i}>
           {k > 0 && ' '}
           {t.punct ? (
-            <span className="tok tok-punct">{t.fr}</span>
+            <span className="tok tok-punct">{t.en}</span>
           ) : onWord ? (
             <button
               type="button"
@@ -332,12 +332,12 @@ function Words({ line, onWord }: { line: Line; onWord?: (t: Token) => void }) {
                 onWord(t);
               }}
             >
-              <span className="tok-text">{t.fr}</span>
+              <span className="tok-text">{t.en}</span>
               {tail}
             </button>
           ) : (
             <span className="tok">
-              {t.fr}
+              {t.en}
               {tail}
             </span>
           )}

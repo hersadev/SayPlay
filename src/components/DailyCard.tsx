@@ -4,7 +4,7 @@ import { dailyPick, nextCountdown, spokenLine, type DailyKind } from '../engine/
 import { SpeakButton } from './ui';
 
 const KICKER: Record<DailyKind, string> = {
-  event: 'Hoy en Francia',
+  event: 'Hoy en el Reino Unido',
   season: 'De temporada',
   phrase: 'Expresión del día',
 };
@@ -27,7 +27,7 @@ export function DailyCard({ today, onShown }: { today?: string; onShown?: () => 
           <small>Se dice</small>
           <div className="daily-say-row">
             <span className="grow">
-              <b lang="fr">{item.say.fr}</b>
+              <b lang="en">{item.say.en}</b>
               <span className="daily-es">{item.say.es}</span>
             </span>
             <SpeakButton line={spokenLine(item.say)} small />
@@ -37,7 +37,7 @@ export function DailyCard({ today, onShown }: { today?: string; onShown?: () => 
       {countdown && countdown.item.id !== item.id && (
         <p className="daily-countdown">
           <span aria-hidden="true">{countdown.item.emoji}</span>{' '}
-          {countdown.days === 1 ? 'Mañana' : `Dentro de ${countdown.days} días`}: <b lang="fr">{countdown.item.fr}</b> ({countdown.item.es})
+          {countdown.days === 1 ? 'Mañana' : `Dentro de ${countdown.days} días`}: <b lang="en">{countdown.item.en}</b> ({countdown.item.es})
         </p>
       )}
     </section>
@@ -48,8 +48,8 @@ function DailyWord({ item }: { item: DailyItem }) {
   return (
     <div className="daily-word">
       <span className="grow">
-        <span className="daily-fr" lang="fr">
-          {item.fr}
+        <span className="daily-en" lang="en">
+          {item.en}
         </span>
         <span className="daily-es">{item.es}</span>
       </span>

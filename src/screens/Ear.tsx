@@ -1,13 +1,13 @@
 import { PAIR_GROUPS } from '../data/pairs';
 import { PAIRS_LENGTH } from '../engine/sizes';
-import { speechSupported, useFrenchVoice } from '../services/speech';
+import { speechSupported, useEnglishVoice } from '../services/speech';
 import { goBack, navigate } from '../state/router';
 import { useStore } from '../state/store';
 
 /** «¿Cuál has oído?»: los grupos de pares mínimos, para practicar uno o todos mezclados. */
 export function Ear() {
   const { audioOn, resumeAudio } = useStore();
-  const voice = useFrenchVoice();
+  const voice = useEnglishVoice();
   const ready = audioOn && voice;
   return (
     <div className="page guide">
@@ -27,7 +27,7 @@ export function Ear() {
       {!ready && (
         <div className="card">
           {!speechSupported() || (audioOn && !voice) ? (
-            <p className="muted">Este navegador no tiene una voz francesa, y sin ella no se puede hacer este ejercicio. Prueba en otro navegador o instala la voz francesa en los ajustes del sistema.</p>
+            <p className="muted">Este navegador no tiene una voz inglesa, y sin ella no se puede hacer este ejercicio. Prueba en otro navegador o instala la voz inglesa (Reino Unido) en los ajustes del sistema.</p>
           ) : (
             <>
               <p className="muted">Este ejercicio necesita el audio, y ahora está apagado.</p>
@@ -46,7 +46,7 @@ export function Ear() {
           <button key={g.id} type="button" className="card basics-link" disabled={!ready} onClick={() => navigate(`/oido/${g.id}`)}>
             <span aria-hidden="true">{g.emoji}</span>
             <span className="grow">
-              <strong lang="fr">{g.title}</strong>
+              <strong lang="en">{g.title}</strong>
               <small className="muted">{g.sub}</small>
             </span>
             <span aria-hidden="true">→</span>

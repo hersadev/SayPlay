@@ -59,4 +59,4 @@ export function nextCountdown(today = dayKey()): { item: SeasonalItem; days: num
 }
 
 /** Lo que se le da a la voz. */
-export const spokenLine = ({ fr, es }: { fr: string; es: string }): Line => ({ tokens: [{ fr }], es });
+export const spokenLine = ({ en, es }: { en: string; es: string }): Line => ({ tokens: [{ en }], es });

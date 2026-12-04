@@ -1,5 +1,5 @@
-import type { Cefr, Gender, Lesson, Line, LineRef, LineText, Phrase, Unit } from '../types';
-import { applyGender } from './gender';
+import { TUBE_LINE } from './tube';
+import type { Cefr, Lesson, Line, LineRef, LineText, Phrase, Unit } from '../types';
 import { u1 } from './units/u1';
 import { u2 } from './units/u2';
 import { u3 } from './units/u3';
@@ -16,13 +16,6 @@ import { u13 } from './units/u13';
 import { u14 } from './units/u14';
 import { u15 } from './units/u15';
 import { u16 } from './units/u16';
-
-
-
-
-
-
-
 import { u17 } from './units/u17';
 import { u18 } from './units/u18';
 import { u19 } from './units/u19';
@@ -32,23 +25,22 @@ import { u22 } from './units/u22';
 import { u23 } from './units/u23';
 import { u24 } from './units/u24';
 
-
-/** Las líneas de la ruta, en orden. Cada una pertenece a un nivel del MCER (A1, A2, B1, B2). */
+/** Las líneas de la ruta, en orden. Cada una pertenece a un nivel del MCER, de A1 a C1. */
 export const UNITS: Unit[] = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20, u21, u22, u23, u24];
 
-/** Los niveles en orden, con lo que significa cada uno. */
-export const LEVELS: { id: Cefr; name: string; detail: string }[] = [
-  { id: 'A1', name: 'Acceso', detail: 'Presentarte, pedir lo básico y entender frases muy cotidianas.' },
-  { id: 'A2', name: 'Plataforma', detail: 'Contar lo que has hecho, hablar de tu entorno y resolver gestiones sencillas.' },
-  { id: 'B1', name: 'Umbral', detail: 'Desenvolverte en casi cualquier situación de viaje, contar experiencias y dar tu opinión con razones.' },
-  { id: 'B2', name: 'Avanzado', detail: 'Argumentar con matices, entender textos complejos y hablar con nativos con fluidez.' },
+/** Los niveles en orden, con lo que significa cada uno: cada uno es una zona del plano, de la 1 a la 5. */
+export const LEVELS: { id: Cefr; zone: number; name: string; detail: string }[] = [
+  { id: 'A1', zone: 1, name: 'Acceso', detail: 'Presentarte, pedir lo básico y entender frases muy cotidianas.' },
+  { id: 'A2', zone: 2, name: 'Plataforma', detail: 'Contar lo que has hecho, hablar de tu entorno y resolver gestiones sencillas.' },
+  { id: 'B1', zone: 3, name: 'Umbral', detail: 'Desenvolverte en casi cualquier situación de viaje, contar experiencias y dar tu opinión con razones.' },
+  { id: 'B2', zone: 4, name: 'Avanzado', detail: 'Argumentar con matices, entender textos complejos y hablar con nativos con fluidez.' },
+  { id: 'C1', zone: 5, name: 'Dominio operativo eficaz', detail: 'Expresarte con soltura y precisión, captar lo implícito y la ironía, y usar el inglés en el trabajo o la universidad.' },
 ];
 
-/**
- * Nombre de la línea en el plano: su número de orden (1, 2, 3…) o el que lleve la línea
- * (3bis, las letras del RER, T1…).
- */
-export const lineNumber = (unitIdx: number) => UNITS[unitIdx]?.line ?? String(unitIdx + 1);
+/** Nombre de la línea en el plano: Victoria, Hammersmith & City, DLR. */
+export const lineName = (unitIdx: number) => UNITS[unitIdx]?.line ?? '';
+/** Su abreviatura de tres letras, para la insignia y el código de estación (VIC·01). */
+export const lineCode = (unitIdx: number) => TUBE_LINE[lineName(unitIdx)]?.code ?? lineName(unitIdx).slice(0, 3).toUpperCase();
 
 /**
  * Frases de todas las líneas por id. Se rellena al cargar el texto (loadLines): la ruta solo
@@ -87,21 +79,6 @@ const TEXT: Record<string, () => Promise<{ default: LineText }>> = {
 let loading: Promise<void> | null = null;
 let ready = false;
 
-/** Líneas con forma en femenino (frases, respuestas y turnos), para cambiarlas de golpe. */
-const GENDERED: Line[] = [];
-let gender: Gender = 'm';
-
-/**
- * Pone en el género de quien aprende las frases que concuerdan con él («je suis allée»). Se
- * puede llamar antes de cargar el texto: se aplica al cargarlo.
- */
-export function setGender(g: Gender) {
-  if (g === gender) return;
-  gender = g;
-  for (const line of GENDERED) applyGender(line, g);
-}
-
-const refLines = (refs: LineRef[]) => refs.filter((r): r is Line => typeof r !== 'string');
 /** Ya está cargado el texto de las líneas (se puede generar cualquier lección). */
 export const linesReady = () => ready;
 
@@ -123,19 +100,11 @@ export function loadLines(): Promise<void> {
           PHRASE_UNIT[p.id] = unit.id;
         }
         for (const [id, spoken] of Object.entries(text.oral ?? {})) if (PHRASES[id]) PHRASES[id].oral = spoken;
-        for (const [id, fem] of Object.entries(text.fem ?? {})) if (PHRASES[id]) PHRASES[id].fem = fem;
         for (const l of unit.lessons) {
           if (text.respond[l.id]) l.respond = text.respond[l.id];
           if (l.conversation) l.conversation.turns = text.turns[l.id] ?? [];
         }
-        const lines: Line[] = [
-          ...text.phrases,
-          ...Object.values(text.respond).flat().flatMap((r) => refLines([r.npc, r.answer, ...r.wrong])),
-          ...Object.values(text.turns).flat().flatMap((t) => refLines('npc' in t ? [t.npc] : [t.me.answer, ...t.me.wrong])),
-        ];
-        GENDERED.push(...lines.filter((x) => x.fem));
       });
-      for (const line of GENDERED) applyGender(line, gender);
       ready = true;
     },
     (e) => {

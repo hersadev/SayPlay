@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u21.text.ts. */
 export const u21: Unit = {
   id: 'u21',
-  line: 'E',
+  line: 'Brighton',
   title: 'Las noticias',
-  titleFr: 'Les infos',
+  titleEn: 'Les infos',
   description: 'Cuenta una noticia, repite lo que dijo alguien y enlaza tus ideas.',
-  color: '#b3478f',
+  color: '#0077B6',
   level: 'B1',
   can: ['Contar una noticia que has leído u oído', 'Repetir en pasado lo que dijo alguien', 'Cambiar los tiempos en estilo indirecto (est → était, viendra → viendrait)', 'Enlazar ideas con donc, pourtant, alors que y en plus'],
   phrases: [],

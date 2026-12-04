@@ -13,25 +13,25 @@ export function levelProgress(xp: number): [number, number] {
   return [xp - xpForLevel(n), xpForLevel(n + 1) - xpForLevel(n)];
 }
 
-/** Rangos por nivel, como un viaje: de turista a miembro de la Academia francesa. */
-const RANKS: { fr: string; es: string }[] = [
-  { fr: 'Touriste', es: 'turista' },
-  { fr: 'Visiteur', es: 'visitante' },
-  { fr: 'Voyageur', es: 'viajero' },
-  { fr: 'Passager', es: 'pasajero' },
-  { fr: 'Habitué', es: 'cliente habitual' },
-  { fr: 'Navetteur', es: 'el que va y viene cada día' },
-  { fr: 'Résident', es: 'residente' },
-  { fr: 'Voisin', es: 'vecino del barrio' },
-  { fr: 'Parisien', es: 'parisino de adopción' },
-  { fr: 'Francophone', es: 'francohablante' },
-  { fr: 'Bilingue', es: 'bilingüe' },
-  { fr: 'Polyglotte', es: 'políglota' },
-  { fr: 'Académicien', es: 'miembro de la Academia' },
+/** Rangos por nivel, como un viaje: de turista a Londres de toda la vida y más allá. */
+const RANKS: { en: string; es: string }[] = [
+  { en: 'Tourist', es: 'turista' },
+  { en: 'Visitor', es: 'visitante' },
+  { en: 'Traveller', es: 'viajero' },
+  { en: 'Passenger', es: 'pasajero' },
+  { en: 'Regular', es: 'cliente habitual' },
+  { en: 'Commuter', es: 'el que va y viene cada día' },
+  { en: 'Resident', es: 'residente' },
+  { en: 'Neighbour', es: 'vecino del barrio' },
+  { en: 'Londoner', es: 'londinense de adopción' },
+  { en: 'Local', es: 'uno más del barrio' },
+  { en: 'Bilingual', es: 'bilingüe' },
+  { en: 'Polyglot', es: 'políglota' },
+  { en: 'Wordsmith', es: 'maestro de la palabra' },
 ];
 
-/** Rango de un nivel: el nombre en francés y lo que significa. Pasado el último, sigue siendo el último. */
-export function rankOf(level: number): { fr: string; es: string } {
+/** Rango de un nivel: el nombre en inglés y lo que significa. Pasado el último, sigue siendo el último. */
+export function rankOf(level: number): { en: string; es: string } {
   return RANKS[Math.min(Math.max(level, 1), RANKS.length) - 1];
 }
 

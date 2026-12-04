@@ -32,20 +32,35 @@ redacciones de examen con lista para revisar y modelo.
 El contenido de francés se queda como andamio: quitarlo antes de adaptar el motor rompería
 `verify`. Se sustituye en las fases 1 y 2.
 
-## Fase 1 · Adaptar el motor al inglés
+## Fase 1 · Adaptar el motor al inglés ✅
 
-| Pieza | Cambio |
-|---|---|
-| `speech` / `recognition` | Voz y reconocimiento `en-GB` |
-| `answer.ts` | Fuera las tildes y la tipografía francesa (espacio fino antes de `? ! : ;`). Contracciones equivalentes (*I'm* = *I am*, *don't* = *do not*). Ortografía americana aceptada al escribir, con aviso («En británico: colour») |
-| Género | Fuera `fem`, `GENDER=f` y `AccentKeys`. Si hace falta, el femenino solo cambia la traducción |
-| Vocabulario | Sin artículo ni género: categoría (n., v., adj., phr. v.) y sílaba tónica marcada (*phoTOgraphy*) |
-| `verbs.ts` → formas verbales | Verbos irregulares (*go – went – gone*) y tiempos con sujeto (*-s* de 3.ª persona, *do/does/did*, *have/has*) |
-| Tipos | El campo `fr` de fichas y líneas pasa a `en` |
-| `line.ts` | Nombres de línea como `Bakerloo`; zonas 1–5 |
-| Tema visual | Colores reales de las líneas, **sin** el roundel, la tipografía Johnston, el diseño del plano oficial ni «Oyster» (marcas de TfL). El salvavidas de la racha es un **paraguas** |
-| Textos de la interfaz | «francés» → «inglés», DELF → Cambridge, rangos, ánimos y textos para compartir |
-| `verify` | Fuera las reglas del francés; dentro las del inglés |
+- [x] **Voz y reconocimiento** en `en-GB` (si no hay voz británica, una de Irlanda o Australia
+      antes que la americana).
+- [x] **Corrección** (`answer.ts`): fuera las tildes y la tipografía francesa. Las contracciones
+      valen igual que la forma entera (*I'm* = *I am*, *don't* = *do not*, *can't* = *cannot*;
+      *'s* y *'d* con sus dos lecturas). La ortografía americana se acepta con aviso
+      («En británico: colour»).
+- [x] **Género** fuera: sin `fem`, sin `GENDER=f` ni ajuste en el perfil, y sin teclas de tildes.
+- [x] **Vocabulario** sin artículo: categoría (*n., v., adj., phr. v.*…) y sílaba tónica entre
+      corchetes al escribirla (`pho[to]graphy`), que se enseña como *phoTOgraphy*.
+- [x] **Formas verbales**: un verbo se escribe por sus partes (`go/went/gone`) y las seis formas
+      salen solas en nueve tiempos (del *present simple* al *would*), en afirmativa, negativa
+      (*don't/doesn't/didn't*) y pregunta (hueco en *Do/Does/Did*). Los irregulares enseñan su
+      serie (*go – went – gone*) y las opciones incorrectas salen de los errores típicos
+      (*goes* por *go*, *has went*, *didn't went*).
+- [x] **Tipos**: el campo `fr` pasa a `en`.
+- [x] **Líneas**: nombres reales (`data/tube.ts`) con abreviatura de tres letras para la insignia
+      (VIC·01) y los colores del estándar de TfL; zonas 1–5 con el C1. Insignia rectangular, sin
+      roundel. El salvavidas de la racha es un **paraguas**.
+- [x] **Textos**: interfaz en inglés donde era francés, Cambridge en lugar de DELF, rangos
+      (*Tourist* → *Wordsmith*), ánimos, logros, tarjetas para compartir e iconos.
+- [x] **verify**: reglas del inglés (contracciones, ortografía, palabras, verbos de prueba en todos
+      los tiempos y modos, nombres y colores de las líneas).
+
+El andamio en francés sigue en pie hasta la fase 2, con los nombres y colores de Londres. Sus
+verbos se han quitado (los nuevos llegan con cada línea) y sus palabras llevan una categoría
+provisional. Las redacciones conservan los largos del DELF hasta que lleguen las de Cambridge
+(fase 4).
 
 ## Fase 2 · Zona 1 (A1), corta, y primera versión pública
 

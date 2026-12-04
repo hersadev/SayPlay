@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { lineNumber, UNITS } from '../data';
+import { lineCode, lineName, UNITS } from '../data';
 import { LineMark } from '../components/ui';
 import { personalize } from '../engine/cheer';
 import { unitVars } from '../engine/contrast';
@@ -16,7 +16,7 @@ export function LineExam({ unitId, onExit }: { unitId: string; onExit: () => voi
   const { progress } = useStore();
   const idx = UNITS.findIndex((u) => u.id === unitId);
   const unit = UNITS[idx];
-  const letter = lineNumber(idx);
+  const letter = lineName(idx);
   const [phase, setPhase] = useState<'intro' | 'exam' | { failed: number }>('intro');
   const [attempt, setAttempt] = useState(0);
   // Uno nuevo en cada intento: repetir no sirve para aprenderse las preguntas.
@@ -41,12 +41,12 @@ export function LineExam({ unitId, onExit }: { unitId: string; onExit: () => voi
       <div className="complete-body">
         <div className="milestone">
           <span className="milestone-badge" aria-hidden="true">
-            <LineMark name={letter} />
+            <LineMark name={lineCode(idx)} />
           </span>
           {phase === 'intro' ? (
             <>
-              <small className="milestone-kicker" lang="fr">
-                {unit.titleFr} · Examen
+              <small className="milestone-kicker" lang="en">
+                {unit.titleEn} · Exam
               </small>
               <h1>¿Ya sabes esto? Salta la línea</h1>
               <p className="muted">
@@ -57,8 +57,8 @@ export function LineExam({ unitId, onExit }: { unitId: string; onExit: () => voi
             </>
           ) : (
             <>
-              <small className="milestone-kicker" lang="fr">
-                Non validé
+              <small className="milestone-kicker" lang="en">
+                Not passed
               </small>
               <h1>{personalize('Esta vez no{n}', progress.name)}</h1>
               <p className="muted">

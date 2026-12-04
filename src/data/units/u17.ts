@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u17.text.ts. */
 export const u17: Unit = {
   id: 'u17',
-  line: 'A',
+  line: 'Weaver',
   title: 'Buscar trabajo',
-  titleFr: 'Chercher du travail',
+  titleEn: 'Chercher du travail',
   description: 'Habla de tu formación y tu experiencia, y sal airoso de una entrevista de trabajo.',
-  color: '#e2231a',
+  color: '#9B0058',
   level: 'B1',
   can: ['Hablar de tu formación y tu experiencia', 'Responder en una entrevista de trabajo', 'Pedir y preguntar con el condicional de cortesía', 'Situar en el tiempo con depuis, il y a y pendant'],
   phrases: [],

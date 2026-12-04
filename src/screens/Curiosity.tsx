@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FrLine, SpeakButton } from '../components/ui';
+import { EnLine, SpeakButton } from '../components/ui';
 import { curiosityById, CURIOSITY_COLOR as COLOR } from '../data/curiosities';
 import { unitVars } from '../engine/contrast';
 import { buildCuriosityPractice, curiosityPhrases } from '../engine/curiosityBuilder';
@@ -27,8 +27,8 @@ export function CuriosityReader({ id, onExit }: { id: string; onExit: () => void
           ←
         </button>
         <div>
-          <div className="unit-kicker" lang="fr">
-            Curiosidad · {c.titleFr}
+          <div className="unit-kicker" lang="en">
+            Curiosidad · {c.titleEn}
           </div>
           <h1>{c.title}</h1>
         </div>
@@ -51,7 +51,7 @@ export function CuriosityReader({ id, onExit }: { id: string; onExit: () => void
               <li key={p.id}>
                 <SpeakButton line={p} withSlow={false} />
                 <div>
-                  <FrLine line={p} size="sm" />
+                  <EnLine line={p} size="sm" />
                   <div className="muted small">{p.es}</div>
                 </div>
               </li>

@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u18.text.ts. */
 export const u18: Unit = {
   id: 'u18',
-  line: 'B',
+  line: 'Suffragette',
   title: 'En la oficina',
-  titleFr: 'Au bureau',
+  titleEn: 'Au bureau',
   description: 'Escribe correos de trabajo, muévete por la oficina y pide ayuda a tus compañeros.',
-  color: '#5291ce',
+  color: '#18A95D',
   level: 'B1',
   can: ['Unir frases con qui, que, dont y où', 'Escribir un correo de trabajo formal', 'Pedir un favor a un compañero', 'Elegir entre tu y vous en el trabajo'],
   phrases: [],

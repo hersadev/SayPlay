@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u20.text.ts. */
 export const u20: Unit = {
   id: 'u20',
-  line: 'D',
+  line: 'Oxford',
   title: 'Reclamar',
-  titleFr: 'Ça ne va pas !',
+  titleEn: 'Ça ne va pas !',
   description: 'Devuelve lo que no funciona y reclama en la tienda, al banco o a tu compañía de teléfono.',
-  color: '#3aa335',
+  color: '#002147',
   level: 'B1',
   can: ['Presentar una reclamación en una tienda o por teléfono', 'Explicar lo que había pasado antes con el plus-que-parfait', 'Repetir lo que dice otra persona (il dit que…, elle demande si…)', 'Pedir un reembolso o un cambio'],
   phrases: [],

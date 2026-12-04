@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u16.text.ts. */
 export const u16: Unit = {
   id: 'u16',
-  line: '7bis',
+  line: 'Windrush',
   title: 'Contar una historia',
-  titleFr: 'Raconter une histoire',
+  titleEn: 'Raconter une histoire',
   description: 'Cuenta algo que te pasó, con su contexto, y reacciona a lo que te cuentan.',
-  color: '#45ad82',
+  color: '#DC241F',
   level: 'A2',
   can: ['Contar una anécdota con su contexto', 'Elegir entre imparfait y passé composé', 'Usar y para no repetir un lugar', 'Reaccionar a una historia', 'Decir lo que acaba de pasar (venir de) y lo que estaba pasando (en train de)'],
   phrases: [],

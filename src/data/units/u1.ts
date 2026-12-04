@@ -6,10 +6,11 @@ import type { Unit } from '../../types';
  */
 export const u1: Unit = {
   id: 'u1',
+  line: 'Victoria',
   title: 'Saludos',
-  titleFr: 'Bonjour !',
+  titleEn: 'Bonjour !',
   description: 'Saluda, da las gracias y despídete como en Francia.',
-  color: '#ffcd00',
+  color: '#0098D4',
   level: 'A1',
   can: ['Saludar y despedirme', 'Preguntar qué tal y contestar', 'Dar las gracias y pedir perdón', 'Elegir entre tu y vous'],
   phrases: [],

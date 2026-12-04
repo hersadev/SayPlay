@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -19,26 +19,26 @@ const text: LineText = {
     P('u13-cheveux', 'J’avais les cheveux {longs|long|longues} .', 'Tenía el pelo largo', 'Les cheveux (el pelo) va en plural, así que el adjetivo también: longs.'),
     P('u13-quelage', 'Tu avais quel âge ?', '¿Cuántos años tenías?', 'La edad en el pasado también va en imparfait: j’avais dix ans.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u13-w-maitresse', 'la maîtresse', 'la maestra', 'La de primaria. El maestro es le maître.'),
-    W('u13-w-cahier', 'le cahier', 'el cuaderno'),
-    W('u13-w-stylo', 'le stylo', 'el bolígrafo'),
-    W('u13-w-crayon', 'le crayon', 'el lápiz'),
-    W('u13-w-recreation', 'la récréation', 'el recreo', 'En la calle, «la récré».'),
-    W('u13-w-cour', 'la cour', 'el patio', '«Dans la cour de l’école».'),
-    W('u13-w-cartable', 'le cartable', 'la cartera del colegio', 'La de cuero que se lleva a la espalda o en la mano.'),
-    W('u13-w-devoirs', 'les devoirs', 'los deberes', 'Masculino plural: «faire ses devoirs».'),
-    W('u13-w-note', 'la note', 'la nota', 'En Francia, sobre 20.'),
-    W('u13-w-copain', 'le copain', 'el colega', 'Coloquial. En femenino, la copine. «Mon copain» también es «mi novio».'),
-    W('u13-w-jouet', 'le jouet', 'el juguete'),
-    W('u13-w-poupee', 'la poupée', 'la muñeca', 'La de juguete. La del brazo es le poignet.'),
-    W('u13-w-ballon', 'le ballon', 'el balón'),
-    W('u13-w-jeu', 'le jeu', 'el juego', 'En plural, les jeux.'),
-    W('u13-w-souvenir', 'le souvenir', 'el recuerdo', 'También el recuerdo que se compra en un viaje.'),
-    W('u13-w-grimper', 'grimper', 'trepar', '«Grimper aux arbres»: trepar a los árboles.'),
-    W('u13-w-secacher', 'se cacher', 'esconderse', '«Jouer à cache-cache»: jugar al escondite.'),
-    W('u13-w-campagne', 'la campagne', 'el campo', 'El de fuera de la ciudad. Un campo de fútbol es un terrain.'),
-    W('u13-w-village', 'le village', 'el pueblo'),
-    W('u13-w-grenier', 'le grenier', 'el desván'),
+    W('u13-w-maitresse', 'la maîtresse', 'la maestra', 'n.', 'La de primaria. El maestro es le maître.'),
+    W('u13-w-cahier', 'le cahier', 'el cuaderno', 'n.'),
+    W('u13-w-stylo', 'le stylo', 'el bolígrafo', 'n.'),
+    W('u13-w-crayon', 'le crayon', 'el lápiz', 'n.'),
+    W('u13-w-recreation', 'la récréation', 'el recreo', 'n.', 'En la calle, «la récré».'),
+    W('u13-w-cour', 'la cour', 'el patio', 'n.', '«Dans la cour de l’école».'),
+    W('u13-w-cartable', 'le cartable', 'la cartera del colegio', 'n.', 'La de cuero que se lleva a la espalda o en la mano.'),
+    W('u13-w-devoirs', 'les devoirs', 'los deberes', 'n.', 'Masculino plural: «faire ses devoirs».'),
+    W('u13-w-note', 'la note', 'la nota', 'n.', 'En Francia, sobre 20.'),
+    W('u13-w-copain', 'le copain', 'el colega', 'n.', 'Coloquial. En femenino, la copine. «Mon copain» también es «mi novio».'),
+    W('u13-w-jouet', 'le jouet', 'el juguete', 'n.'),
+    W('u13-w-poupee', 'la poupée', 'la muñeca', 'n.', 'La de juguete. La del brazo es le poignet.'),
+    W('u13-w-ballon', 'le ballon', 'el balón', 'n.'),
+    W('u13-w-jeu', 'le jeu', 'el juego', 'n.', 'En plural, les jeux.'),
+    W('u13-w-souvenir', 'le souvenir', 'el recuerdo', 'n.', 'También el recuerdo que se compra en un viaje.'),
+    W('u13-w-grimper', 'grimper', 'trepar', 'v.', '«Grimper aux arbres»: trepar a los árboles.'),
+    W('u13-w-secacher', 'se cacher', 'esconderse', 'v.', '«Jouer à cache-cache»: jugar al escondite.'),
+    W('u13-w-campagne', 'la campagne', 'el campo', 'n.', 'El de fuera de la ciudad. Un campo de fútbol es un terrain.'),
+    W('u13-w-village', 'le village', 'el pueblo', 'n.'),
+    W('u13-w-grenier', 'le grenier', 'el desván', 'n.'),
   ],
   respond: {
     'u13-l1': [
@@ -54,7 +54,7 @@ const text: LineText = {
       { context: 'De pequeño vivías en el campo.', npc: L('Et maintenant , tu habites où ?', 'Y ahora, ¿dónde vives?'), answer: 'u13-maintenant', wrong: ['u13-petit', 'u10-hier'] },
     ],
     'u13-l4': [
-      { npc: L('Tu étais comment , petit ?', '¿Cómo eras de pequeño?', F('Tu étais comment , petite ?', '¿Cómo eras de pequeña?')), answer: 'u13-timide', wrong: ['u5-fatigue', 'u4-grand'] },
+      { npc: L('Tu étais comment , petit ?', '¿Cómo eras de pequeño?'), answer: 'u13-timide', wrong: ['u5-fatigue', 'u4-grand'] },
       {
         context: 'Te enseñan una foto antigua: llevabas melena.',
         npc: L('C’est toi , sur la photo ?', '¿Eres tú el de la foto?'),
@@ -65,13 +65,8 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u13-maison': { fr: 'On avait une grande maison .', note: 'Al hablar, nous casi no se usa: se dice on, con el verbo como para il.' },
-    'u13-avant': { fr: 'Avant , y avait pas de portables .', note: 'Il y avait se queda en «y avait», y el ne desaparece.' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u13-petit': F('Quand {j’étais|j’ai_été|je_suis} petite , j’habitais à Valence .', 'Cuando era pequeña vivía en Valencia'),
-    'u13-timide': F(null, 'Era muy tímida'),
+    'u13-maison': { en: 'On avait une grande maison .', note: 'Al hablar, nous casi no se usa: se dice on, con el verbo como para il.' },
+    'u13-avant': { en: 'Avant , y avait pas de portables .', note: 'Il y avait se queda en «y avait», y el ne desaparece.' },
   },
   turns: {
     'u13-c': [

@@ -10,9 +10,9 @@ import { reviewIds } from '../engine/reviewItems';
 import { STORIES } from '../data/stories';
 import { challengeStatus, duePhrases, examLine } from '../engine/progress';
 import { MAX_FREEZES, practicedToday, visibleStreak } from '../engine/streak';
-import { CloverSlots } from '../components/CloverSlots';
-import { challengeNote } from '../components/cloverText';
-import { LESSON_UNIT, LESSONS, LEVELS, lineNumber, UNITS } from '../data';
+import { UmbrellaSlots } from '../components/UmbrellaSlots';
+import { challengeNote } from '../components/umbrellaText';
+import { LESSON_UNIT, LESSONS, LEVELS, lineCode, lineName, UNITS } from '../data';
 import { cleanName, greeting, NAME_MAX } from '../engine/cheer';
 import { dayKey } from '../engine/dates';
 import type { Lesson } from '../types';
@@ -26,7 +26,7 @@ import { unitTextStyle, unitVars } from '../engine/contrast';
 const DailyCard = deferred(() => import('../components/DailyCard'), (m) => m.DailyCard);
 
 /** Cada lección es una estación numerada de su línea: 1·01, 1·02… */
-export const stationCode = (unitIdx: number, lessonIdx: number) => `${lineNumber(unitIdx)}·${String(lessonIdx + 1).padStart(2, '0')}`;
+export const stationCode = (unitIdx: number, lessonIdx: number) => `${lineCode(unitIdx)}·${String(lessonIdx + 1).padStart(2, '0')}`;
 
 function lessonSubtitle(l: Lesson) {
   if (l.kind === 'conversation') return `Conversación con ${l.conversation!.partner.name}`;
@@ -129,7 +129,7 @@ export function Home() {
             <span className="review-mark" aria-hidden="true">🎫</span>
             <span className="grow">
               <small>¿Ya sabes esto? Si apruebas, saltas la línea</small>
-              <strong>Examen de la línea {lineNumber(examIdx)}</strong>
+              <strong>Examen de la línea {lineName(examIdx)}</strong>
             </span>
             <span className="next-go">Saltar →</span>
           </button>
@@ -156,7 +156,7 @@ export function Home() {
         <span aria-hidden="true">👄</span>
         <span className="grow">
           <strong>Pronunciación</strong>
-          <small className="muted">Letras mudas, la e que desaparece, las nasales y la liaison. Con audio y ejercicios de oído.</small>
+          <small className="muted">La schwa, las letras que no suenan, la h y las terminaciones -s y -ed. Con audio y ejercicios de oído.</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>
@@ -192,12 +192,12 @@ export function Home() {
         const zoneDone = units.reduce((n, u) => n + u.lessons.filter((l) => progress.completed[l.id]).length, 0);
         const isOpen = openZones.has(level.id);
         return (
-          <section key={level.id} className={`zone ${units.length ? '' : 'zone-soon'} ${isOpen ? 'zone-open' : ''}`} aria-label={`Zona ${level.id}`}>
+          <section key={level.id} className={`zone ${units.length ? '' : 'zone-soon'} ${isOpen ? 'zone-open' : ''}`} aria-label={`Zona ${level.zone}, ${level.id}`}>
             <button type="button" className="zone-head" aria-expanded={isOpen} aria-controls={`zona-${level.id}`} onClick={() => toggleZone(level.id)}>
               <span className="zone-chip">{level.id}</span>
               <span className="grow">
                 <strong>
-                  Zona {level.id} · {level.name}
+                  Zona {level.zone} · {level.name}
                 </strong>
                 <small className="muted">{level.detail}</small>
                 {total > 0 && (
@@ -218,11 +218,11 @@ export function Home() {
           <section key={unit.id} className="line" style={unitVars(unit.color)}>
             <header className="line-head">
               <span className="line-badge">
-                <LineMark name={lineNumber(ui)} />
+                <LineMark name={lineCode(ui)} />
               </span>
               <div className="grow">
                 <div className="line-name">
-                  Línea {lineNumber(ui)} · <span lang="fr">{unit.titleFr}</span>
+                  Línea {lineName(ui)} · <span lang="en">{unit.titleEn}</span>
                 </div>
                 <h2>{unit.title}</h2>
                 <p className="muted small">{unit.description}</p>
@@ -383,7 +383,7 @@ function Greeting() {
   const g = greeting(progress.name);
   return (
     <p className="greeting">
-      <b lang="fr">{g.fr}</b>
+      <b lang="en">{g.en}</b>
       <span>{g.es}</span>
     </p>
   );
@@ -437,8 +437,8 @@ function BasicsPrompt() {
     <div className="basics-prompt" role="region" aria-label="Pronunciación">
       <span className="basics-prompt-mark" aria-hidden="true">👄</span>
       <div className="grow">
-        <strong>¿Nuevo en francés? Empieza por aquí</strong>
-        <p>Por qué no se pronuncian la mitad de las letras, las vocales nasales y la r. Cinco minutos, con audio.</p>
+        <strong>¿Nuevo en inglés? Empieza por aquí</strong>
+        <p>Por qué el inglés no se lee como se escribe, la schwa y la h que suena. Cinco minutos, con audio.</p>
         <div className="row">
           <button type="button" className="btn btn-ink btn-sm" onClick={() => navigate('/basicos')}>
             Pronunciación
@@ -470,12 +470,12 @@ function SideWidgets() {
       </section>
       <section className="card">
         <div className="side-title">
-          <h3>Tréboles</h3>
+          <h3>Paraguas</h3>
           <span className="muted small">
             {progress.streak.freezes}/{MAX_FREEZES}
           </span>
         </div>
-        <CloverSlots count={progress.streak.freezes} />
+        <UmbrellaSlots count={progress.streak.freezes} />
         {challenge === 'available' ? (
           <button type="button" className="btn btn-secondary btn-block btn-sm" onClick={() => navigate('/desafio')}>
             Desafío: 10 seguidas sin fallar

@@ -144,7 +144,7 @@ async function frame(ctx: CanvasRenderingContext2D) {
   ctx.fillText('On parle français ?', W / 2, H - 200);
   ctx.fillStyle = INK;
   ctx.font = font(700, 36);
-  ctx.fillText('Aprende francés jugando, gratis', W / 2, H - 140);
+  ctx.fillText('Aprende inglés jugando, gratis', W / 2, H - 140);
   ctx.fillStyle = MUTED;
   ctx.font = font(500, 30);
   ctx.fillText(appUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, H - 92);
@@ -190,7 +190,7 @@ function drawTicket(ctx: CanvasRenderingContext2D, c: Extract<ShareCard, { kind:
   }
   lines.forEach((line, n) => ctx.fillText(line, x + pad, firstY + n * lineH));
 
-  stamp(ctx, x + w - 150, y + 150, 230, c.perfect ? 'SANS FAUTE' : 'VALIDÉ', c.perfect ? SHU : BLUE);
+  stamp(ctx, x + w - 150, y + 150, 230, c.perfect ? 'FLAWLESS' : 'PASSED', c.perfect ? SHU : BLUE);
 
   // Línea de corte, con las muescas de un billete troquelado.
   ctx.save();
@@ -237,7 +237,7 @@ function drawTicket(ctx: CanvasRenderingContext2D, c: Extract<ShareCard, { kind:
   } else if (c.perfect) {
     ctx.fillStyle = MUTED;
     ctx.font = font(600, 34);
-    ctx.fillText('Sans faute: sin un solo fallo', W / 2, y + h + 90);
+    ctx.fillText('Flawless: sin un solo fallo', W / 2, y + h + 90);
   }
 }
 
@@ -265,16 +265,16 @@ function drawStreak(ctx: CanvasRenderingContext2D, days: number) {
   ctx.fillText(`${days} días seguidos`, W / 2, cy + 260);
   ctx.fillStyle = MUTED;
   ctx.font = font(600, 38);
-  ctx.fillText('aprendiendo francés', W / 2, cy + 320);
+  ctx.fillText('aprendiendo inglés', W / 2, cy + 320);
 
   stamp(ctx, W - 230, 360, 200, 'BRAVO');
 }
 
 function shareText(c: ShareCard, url: string): string {
-  if (c.kind === 'streak') return `Llevo ${c.days} días seguidos aprendiendo francés con SayPlay. ¿Te apuntas? ${url}`;
+  if (c.kind === 'streak') return `Llevo ${c.days} días seguidos aprendiendo inglés con SayPlay. ¿Te apuntas? ${url}`;
   const pct = Math.round(c.accuracy * 100);
   const how = c.perfect ? 'sin un solo fallo' : `con un ${pct} % de precisión`;
-  return `«${c.title}»: ${c.label.toLowerCase()} en SayPlay, ${how}. Aprende francés jugando, gratis: ${url}`;
+  return `«${c.title}»: ${c.label.toLowerCase()} en SayPlay, ${how}. Aprende inglés jugando, gratis: ${url}`;
 }
 
 /** Dibuja la imagen y prepara el texto. Devuelve null si el navegador no puede dibujarla. */

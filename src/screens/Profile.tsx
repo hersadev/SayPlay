@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { recognitionSupported } from '../services/recognition';
 import { StreakWeek } from '../components/StreakWeek';
-import { CloverIcon, ProgressBar, Sheet, StreakBadge, Toggle } from '../components/ui';
+import { UmbrellaIcon, ProgressBar, Sheet, StreakBadge, Toggle } from '../components/ui';
 import { VoiceCheck } from '../components/VoiceCheck';
 import { isWord, LESSONS, LEVELS, learnedPhrases, UNITS } from '../data';
 import { cleanName, NAME_MAX } from '../engine/cheer';
@@ -47,20 +47,20 @@ export function Profile() {
         <span className="rank-seal">{level}</span>
         <div className="grow">
           <small className="muted">{progress.name ? `${progress.name} · ` : ''}Nivel {level}</small>
-          <h2 lang="fr">{rank.fr}</h2>
+          <h2 lang="en">{rank.en}</h2>
           <ProgressBar value={inLevel / levelSize} />
           <small className="muted">
             {inLevel}/{levelSize} puntos para el nivel {level + 1}
-            {nextRank.fr !== rank.fr && (
+            {nextRank.en !== rank.en && (
               <>
                 {' '}
-                (<span lang="fr">{nextRank.fr}</span>)
+                (<span lang="en">{nextRank.en}</span>)
               </>
             )}
           </small>
         </div>
         <p className="muted small rank-note">
-          <span lang="fr">{rank.fr}</span> ({rank.es}) es tu rango: sube con los puntos que ganas practicando. Las zonas de la ruta marcan el temario del MCER que has recorrido.
+          <span lang="en">{rank.en}</span> ({rank.es}) es tu rango: sube con los puntos que ganas practicando. Las zonas de la ruta marcan el temario del MCER que has recorrido.
         </p>
       </div>
 
@@ -73,16 +73,16 @@ export function Profile() {
         <div><dt>Lecciones</dt><dd>{done}/{LESSONS.length}</dd></div>
         <div><dt>Frases aprendidas</dt><dd>{learnedPhrases(progress.completed).filter((id) => !isWord(id)).length}</dd></div>
         <div><dt>Palabras de vocabulario</dt><dd>{learnedPhrases(progress.completed).filter(isWord).length}</dd></div>
-        <div><dt>Tréboles</dt><dd><CloverIcon /> {progress.streak.freezes}/{MAX_FREEZES}</dd></div>
+        <div><dt>Paraguas</dt><dd><UmbrellaIcon /> {progress.streak.freezes}/{MAX_FREEZES}</dd></div>
       </dl>
 
       <div className="card">
         <h3>Esta semana</h3>
         <StreakWeek />
         <p className="muted small">
-          Un <b>trébol de cuatro hojas</b> da buena suerte: si un día no practicas, se gasta solo y la racha sigue viva (máximo 3).
-          Se desbloquean al completar las líneas 1 y 2; desde entonces ganas uno cada 18 días seguidos. Si no te queda ninguno, también
-          puedes conseguirlo con el desafío de 10 preguntas seguidas (toca el trébol de arriba), como mucho uno cada 4 días.
+          En Londres nunca se sale sin <b>paraguas</b>: si un día no practicas, se gasta uno solo y la racha sigue viva (máximo 3).
+          Se desbloquean al completar las dos primeras líneas; desde entonces ganas uno cada 18 días seguidos. Si no te queda ninguno, también
+          puedes conseguirlo con el desafío de 10 preguntas seguidas (toca el paraguas de arriba), como mucho uno cada 4 días.
         </p>
       </div>
 
@@ -108,7 +108,7 @@ export function Profile() {
           <span className="basics-link-icon" aria-hidden="true">👄</span>
           <span className="grow">
             <strong>Pronunciación</strong>
-            <small>Letras que no suenan, vocales nasales, la liaison y la r francesa</small>
+            <small>La schwa, las letras que no suenan, la h y las terminaciones -s y -ed</small>
           </span>
           <span aria-hidden="true">→</span>
         </button>
@@ -126,27 +126,6 @@ export function Profile() {
                 aria-checked={progress.settings.theme === value}
                 className={`theme-opt ${progress.settings.theme === value ? 'selected' : ''}`}
                 onClick={() => setSetting('theme', value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="setting">
-          <span>
-            <strong>Hablas de ti en</strong>
-            <small>Las frases concuerdan contigo: {progress.settings.gender === 'f' ? '«je suis allée», «je suis fatiguée»' : '«je suis allé», «je suis fatigué»'}</small>
-          </span>
-          <div className="theme-options" role="radiogroup" aria-label="Hablas de ti en">
-            {GENDERS.map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={progress.settings.gender === value}
-                className={`theme-opt ${progress.settings.gender === value ? 'selected' : ''}`}
-                // Alex, el de las historias, eres tú: su voz cambia contigo (se puede cambiar aparte).
-                onClick={() => update((p) => ({ ...p, settings: { ...p.settings, gender: value, heroVoice: value } }))}
               >
                 {label}
               </button>
@@ -177,7 +156,7 @@ export function Profile() {
           checked={progress.settings.hardConversations}
           onChange={(v) => setSetting('hardConversations', v)}
         />
-        <Toggle label="Voz francesa" detail="Leer en voz alta frases y ejercicios de escucha" checked={progress.settings.voice} onChange={(v) => setSetting('voice', v)} />
+        <Toggle label="Voz inglesa" detail="Leer en voz alta frases y ejercicios de escucha" checked={progress.settings.voice} onChange={(v) => setSetting('voice', v)} />
         {paused && (
           <div className="paused-line">
             <span>
@@ -279,14 +258,14 @@ export function Profile() {
             <div><dt>Puntos</dt><dd>{pendingImport.progress.xp} <small className="muted">(ahora {progress.xp})</small></dd></div>
             <div><dt>Lecciones</dt><dd>{completedCount(pendingImport.progress)}/{LESSONS.length} <small className="muted">(ahora {done})</small></dd></div>
             <div><dt>Racha</dt><dd>{pendingImport.progress.streak.current} {pendingImport.progress.streak.current === 1 ? 'día' : 'días'}</dd></div>
-            <div><dt>Tréboles</dt><dd><CloverIcon /> {pendingImport.progress.streak.freezes}/{MAX_FREEZES}</dd></div>
+            <div><dt>Paraguas</dt><dd><UmbrellaIcon /> {pendingImport.progress.streak.freezes}/{MAX_FREEZES}</dd></div>
           </dl>
           {pendingImport.lost > 0 && (
             <p className="note-line">La racha de {pendingImport.lost} días de la copia se cortó porque han pasado días sin practicar.</p>
           )}
           {pendingImport.usedFreezes > 0 && (
             <p className="note-line">
-              Se {pendingImport.usedFreezes > 1 ? 'han gastado' : 'ha gastado'} {pendingImport.usedFreezes === 1 ? 'trébol' : 'tréboles'} para cubrir los días sin practicar desde la copia.
+              Se {pendingImport.usedFreezes > 1 ? 'han gastado' : 'ha gastado'} {pendingImport.usedFreezes === 1 ? 'paraguas' : 'paraguas'} para cubrir los días sin practicar desde la copia.
             </p>
           )}
           <p className="muted">Tu progreso actual en este dispositivo se perderá.</p>
@@ -326,11 +305,6 @@ export function Profile() {
   );
 }
 
-const GENDERS: [Settings['gender'], string][] = [
-  ['f', 'Femenino'],
-  ['m', 'Masculino'],
-];
-
 const HERO_VOICES: [Settings['heroVoice'], string][] = [
   ['f', 'Femenina'],
   ['m', 'Masculina'],
@@ -352,7 +326,7 @@ function LevelProgress() {
   const { progress } = useStore();
   return (
     <div className="card">
-      <h3>Camino al B2</h3>
+      <h3>Camino al C1</h3>
       <ul className="level-list">
         {LEVELS.map((lv) => {
           const lessons = UNITS.filter((u) => u.level === lv.id).flatMap((u) => u.lessons);
@@ -377,7 +351,7 @@ function LevelProgress() {
           );
         })}
       </ul>
-      <p className="muted small">El B1 y el B2 son los niveles del DELF que buscas. Cada zona recorre el temario de su nivel; para el examen, súmale escuchar, leer y escribir textos más largos.</p>
+      <p className="muted small">Del B1 al C1 son los niveles de los exámenes de Cambridge (PET, First y Advanced). Cada zona recorre el temario de su nivel; para el examen, súmale escuchar, leer y escribir textos más largos.</p>
     </div>
   );
 }

@@ -1,9 +1,9 @@
-// Genera los iconos PNG de la app sin dependencias: un bocadillo con los colores de la
-// bandera francesa sobre azul marino. Uso: npm run icons
+// Genera los iconos PNG de la app sin dependencias: un bocadillo con una bandera británica
+// simplificada (aspas y cruz) sobre azul marino. Uso: npm run icons
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-const BLUE = [47, 111, 214];
+const BLUE = [1, 33, 105];
 const WHITE = [255, 253, 247];
 const RED = [214, 40, 57];
 const BG = [20, 33, 61];
@@ -80,9 +80,13 @@ function icon(size, { maskable }) {
   return png(size, (x, y) => {
     if (!maskable && !inRoundRect(x, y, 0.22)) return null;
     if (bubble(x, y, r)) {
-      // Tres franjas verticales dentro del bocadillo: azul, blanco y rojo.
-      const t = (x - (0.5 - r)) / (2 * r);
-      return [...(t < 1 / 3 ? BLUE : t < 2 / 3 ? WHITE : RED), 1];
+      // Dentro del bocadillo, la bandera simplificada: cruz roja con borde blanco sobre las aspas.
+      const u = (x - 0.5) / r, v = (y - 0.47) / r;
+      if (Math.abs(u) < 0.17 || Math.abs(v) < 0.17) return [...RED, 1];
+      if (Math.abs(u) < 0.3 || Math.abs(v) < 0.3) return [...WHITE, 1];
+      if (Math.abs(u - v) < 0.09 || Math.abs(u + v) < 0.09) return [...RED, 1];
+      if (Math.abs(u - v) < 0.24 || Math.abs(u + v) < 0.24) return [...WHITE, 1];
+      return [...BLUE, 1];
     }
     return [...BG, 1];
   });

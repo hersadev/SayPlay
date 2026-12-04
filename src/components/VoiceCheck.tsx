@@ -1,16 +1,16 @@
 import { VOICE_SAMPLE } from '../data/speechText';
-import { hasFrenchVoice, speakText, speechSupported, useFrenchVoice } from '../services/speech';
+import { hasEnglishVoice, speakText, speechSupported, useEnglishVoice } from '../services/speech';
 
-/** Prueba de la voz francesa y, si el dispositivo no tiene, cómo instalarla. */
+/** Prueba de la voz inglesa y, si el dispositivo no tiene, cómo instalarla. */
 export function VoiceCheck() {
-  useFrenchVoice(); // se vuelve a pintar cuando el sistema carga sus voces
-  const ok = hasFrenchVoice();
+  useEnglishVoice(); // se vuelve a pintar cuando el sistema carga sus voces
+  const ok = hasEnglishVoice();
   if (!speechSupported()) {
     return <p className="voice-status bad">Este navegador no puede leer en voz alta. Prueba con Chrome o Safari.</p>;
   }
   return (
     <div className="voice-check">
-      <p className={`voice-status ${ok ? 'ok' : 'warn'}`}>{ok ? 'Voz francesa disponible' : 'No encuentro una voz francesa en este dispositivo'}</p>
+      <p className={`voice-status ${ok ? 'ok' : 'warn'}`}>{ok ? 'Voz inglesa disponible' : 'No encuentro una voz inglesa en este dispositivo'}</p>
       <div className="row">
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => speakText(VOICE_SAMPLE, { force: true })}>
           Probar la voz
@@ -21,13 +21,13 @@ export function VoiceCheck() {
       </div>
       {!ok && (
         <details className="voice-help" open>
-          <summary>Cómo activar la voz francesa</summary>
+          <summary>Cómo activar la voz inglesa</summary>
           <ol>
             <li>
-              <b>Android:</b> Ajustes → Sistema → Idiomas → Salida de texto a voz → Servicios de voz de Google ⚙️ → Instalar datos de voz → <b>Francés (Francia)</b>.
+              <b>Android:</b> Ajustes → Sistema → Idiomas → Salida de texto a voz → Servicios de voz de Google ⚙️ → Instalar datos de voz → <b>Inglés (Reino Unido)</b>.
             </li>
             <li>
-              <b>iPhone:</b> Ajustes → Accesibilidad → Contenido leído → Voces → <b>Francés</b>, y descarga una voz (Amélie o Thomas suenan muy bien).
+              <b>iPhone:</b> Ajustes → Accesibilidad → Contenido leído → Voces → <b>Inglés</b> → <b>Inglés (Reino Unido)</b>, y descarga una voz (Daniel o Kate suenan muy bien).
             </li>
           </ol>
         </details>

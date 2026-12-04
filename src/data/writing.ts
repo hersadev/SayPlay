@@ -13,7 +13,7 @@ import type { Cefr } from '../types';
 export interface WritingMeta {
   id: string;
   title: string;
-  titleFr: string;
+  titleEn: string;
   emoji: string;
   /** Tipo de texto, como lo llama el examen: postal, correo, invitación… */
   genre: string;
@@ -27,7 +27,7 @@ export interface WritingMeta {
 /** El texto de una redacción, en data/writingTexts.ts: va en el trozo de su pantalla. */
 export interface WritingText {
   /** La consigna en francés, como en el examen. */
-  promptFr: string;
+  promptEn: string;
   /** La consigna en español. */
   prompt: string;
   /** Preguntas para revisar el propio texto antes de darlo por terminado. */
@@ -43,7 +43,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w1',
     title: 'Me presento',
-    titleFr: 'Je me présente',
+    titleEn: 'Je me présente',
     emoji: '👋',
     genre: 'Mensaje en un foro',
     level: 'A1',
@@ -53,7 +53,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w2',
     title: 'Un día normal',
-    titleFr: 'Une journée normale',
+    titleEn: 'Une journée normale',
     emoji: '⏰',
     genre: 'Mensaje a un amigo',
     level: 'A1',
@@ -63,7 +63,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w3',
     title: 'Un plan para el sábado',
-    titleFr: 'Un plan pour samedi',
+    titleEn: 'Un plan pour samedi',
     emoji: '🥾',
     genre: 'Invitación',
     level: 'A1',
@@ -73,7 +73,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w4',
     title: 'Una postal de vacaciones',
-    titleFr: 'Une carte postale',
+    titleEn: 'Une carte postale',
     emoji: '🏖️',
     genre: 'Postal',
     level: 'A2',
@@ -83,7 +83,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w5',
     title: 'Mi fin de semana',
-    titleFr: 'Mon week-end',
+    titleEn: 'Mon week-end',
     emoji: '🚲',
     genre: 'Correo a una amiga',
     level: 'A2',
@@ -93,7 +93,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w6',
     title: 'Mi piso nuevo',
-    titleFr: 'Mon nouvel appartement',
+    titleEn: 'Mon nouvel appartement',
     emoji: '🏠',
     genre: 'Correo a un amigo',
     level: 'A2',
@@ -103,7 +103,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w7',
     title: 'Una fiesta de fin de curso',
-    titleFr: 'Une fête de fin d’année',
+    titleEn: 'Une fête de fin d’année',
     emoji: '🎉',
     genre: 'Invitación',
     level: 'A2',
@@ -113,7 +113,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w8',
     title: 'Un día en que todo salió mal',
-    titleFr: 'Une journée catastrophique',
+    titleEn: 'Une journée catastrophique',
     emoji: '🌧️',
     genre: 'Relato en un foro',
     level: 'A2',
@@ -123,7 +123,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w9',
     title: '¿Coches fuera del centro?',
-    titleFr: 'Des villes sans voitures ?',
+    titleEn: 'Des villes sans voitures ?',
     emoji: '🚗',
     genre: 'Opinión en un foro',
     level: 'B1',
@@ -133,7 +133,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w10',
     title: 'Una reclamación',
-    titleFr: 'Une lettre de réclamation',
+    titleEn: 'Une lettre de réclamation',
     emoji: '📦',
     genre: 'Correo formal',
     level: 'B1',
@@ -143,7 +143,7 @@ export const WRITING: WritingMeta[] = [
   {
     id: 'w11',
     title: 'Si me tocara un millón',
-    titleFr: 'Si je gagnais un million',
+    titleEn: 'Si je gagnais un million',
     emoji: '💶',
     genre: 'Artículo para una revista',
     level: 'B1',

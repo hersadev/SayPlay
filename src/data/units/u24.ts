@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u24.text.ts. */
 export const u24: Unit = {
   id: 'u24',
-  line: 'T3a',
+  line: 'Edinburgh',
   title: 'Cine y lectura',
-  titleFr: 'Ciné et lecture',
+  titleEn: 'Ciné et lecture',
   description: 'Recomienda una película o un libro, cuenta de qué va y di qué te ha gustado.',
-  color: '#b14a0f',
+  color: '#3F4E8C',
   level: 'B1',
   can: ['Recomendar una película o un libro', 'Contar de qué trata una historia', 'Destacar lo que te gusta con ce qui y ce que', 'Preguntar y relacionar con lequel, laquelle y auquel'],
   phrases: [],

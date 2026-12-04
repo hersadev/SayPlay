@@ -1,5 +1,5 @@
 /**
- * Reconocimiento de voz en francés (Web Speech API), para los ejercicios de hablar.
+ * Reconocimiento de voz en inglés británico (Web Speech API), para los ejercicios de hablar.
  * En Chrome (Android y escritorio) funciona con conexión: el audio se procesa en
  * los servidores del navegador. Firefox no lo tiene.
  */
@@ -128,7 +128,7 @@ export function recognize(): { result: Promise<string[]>; abort: () => void } {
     if (aborted) throw new RecognitionError('aborted');
     const r = new Ctor();
     rec = r;
-    r.lang = 'fr-FR';
+    r.lang = 'en-GB';
     r.interimResults = false;
     r.maxAlternatives = 5;
     r.continuous = false;

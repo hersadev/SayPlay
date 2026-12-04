@@ -3,7 +3,7 @@ import type { Exercise, Line } from '../types';
 import { shuffle, type Rng } from './random';
 import { PAIRS_LENGTH } from './sizes';
 
-const asLine = (p: PairOption): Line => ({ tokens: [{ fr: p.fr }], es: p.es });
+const asLine = (p: PairOption): Line => ({ tokens: [{ en: p.en }], es: p.es });
 
 /**
  * «¿Cuál has oído?»: se oye una de las opciones de un par mínimo y hay que elegirla.

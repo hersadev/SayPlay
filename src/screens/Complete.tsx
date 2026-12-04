@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StreakWeek } from '../components/StreakWeek';
-import { Stamp, CloverIcon, LineMark } from '../components/ui';
-import { LEVELS, lineNumber, UNITS } from '../data';
+import { Stamp, UmbrellaIcon, LineMark } from '../components/ui';
+import { LEVELS, lineCode, lineName, UNITS } from '../data';
 import { achievementById } from '../data/achievements';
 import { personalize, sessionCheer, streakCheer } from '../engine/cheer';
 import type { Milestone, SessionResult, SessionSummary } from '../engine/progress';
@@ -82,24 +82,24 @@ export function Complete({
                 </div>
               </dl>
               <div className="ticket-stamp">
-                <Stamp text={summary.perfect ? 'Sans faute' : 'Validé'} size={84} animate />
+                <Stamp text={summary.perfect ? 'Flawless' : 'Passed'} size={84} animate />
               </div>
             </div>
             <p className="stamp-caption">
               {summary.perfect ? (
                 <>
-                  <b lang="fr">Sans faute</b>: sin un solo fallo.
+                  <b lang="en">Flawless</b>: sin un solo fallo.
                 </>
               ) : (
                 <>
-                  <b lang="fr">Validé</b>: billete validado, {kind === 'exam' ? 'examen aprobado' : kind === 'writing' ? 'texto terminado' : 'estación superada'}.
+                  <b lang="en">Passed</b>: billete validado, {kind === 'exam' ? 'examen aprobado' : kind === 'writing' ? 'texto terminado' : 'estación superada'}.
                 </>
               )}
             </p>
             <div className="cheer">
-              {cheer.fr && (
-                <span className="cheer-fr">
-                  <b lang="fr">{cheer.fr}</b>
+              {cheer.en && (
+                <span className="cheer-en">
+                  <b lang="en">{cheer.en}</b>
                 </span>
               )}
               <p>{cheer.es}</p>
@@ -114,7 +114,7 @@ export function Complete({
             {summary.goalReachedNow &&<p className="note-line">{personalize('Objetivo del día cumplido{n}.', name)}</p>}
             {summary.levelAfter > summary.levelBefore && (
               <p className="note-line">
-                Nuevo rango: <b lang="fr">{rankOf(summary.levelAfter).fr}</b> ({rankOf(summary.levelAfter).es})
+                Nuevo rango: <b lang="en">{rankOf(summary.levelAfter).en}</b> ({rankOf(summary.levelAfter).es})
               </p>
             )}
           </>
@@ -125,14 +125,14 @@ export function Complete({
             <div className="streak-hero">
               <span className="streak-hero-mark" aria-hidden="true">🔥</span>
               <span className="streak-hero-number">{summary.streak}</span>
-              <span className="streak-hero-unit" lang="fr">{summary.streak === 1 ? 'jour' : 'jours'}</span>
+              <span className="streak-hero-unit" lang="en">{summary.streak === 1 ? 'day' : 'days'}</span>
             </div>
             <h1>{summary.streak === 1 ? 'Primer día del viaje' : `${summary.streak} días seguidos`}</h1>
             <p className="muted">{streakCheer(summary.streak, name)}</p>
             <StreakWeek />
             {summary.earnedFreeze && (
               <p className="note-line">
-                <CloverIcon /> Has ganado un trébol: protegerá tu racha si un día no puedes practicar (tienes {progress.streak.freezes}).
+                <UmbrellaIcon /> Has ganado un paraguas: protegerá tu racha si un día no puedes practicar (tienes {progress.streak.freezes}).
               </p>
             )}
           </>
@@ -172,7 +172,7 @@ export function Complete({
               accuracy: summary.accuracy,
               time,
               perfect: summary.perfect,
-              rank: summary.levelAfter > summary.levelBefore ? `${rankOf(summary.levelAfter).fr} (${rankOf(summary.levelAfter).es})` : undefined,
+              rank: summary.levelAfter > summary.levelBefore ? `${rankOf(summary.levelAfter).en} (${rankOf(summary.levelAfter).es})` : undefined,
             }}
           />
         )}
@@ -256,16 +256,16 @@ function MilestoneView({ milestone: m, name }: { milestone: Milestone; name: str
     return (
       <div className="milestone" style={unitVars(unit.color)}>
         <span className="milestone-badge pop-in">
-          <LineMark name={lineNumber(idx)} />
+          <LineMark name={lineCode(idx)} />
         </span>
-        <small className="milestone-kicker" lang="fr">
-          {unit.titleFr} · Terminus
+        <small className="milestone-kicker" lang="en">
+          {unit.titleEn} · End of the line
         </small>
-        <h1>{personalize(`¡Línea ${lineNumber(idx)} completada{n}!`, name)}</h1>
+        <h1>{personalize(`¡Línea ${lineName(idx)} completada{n}!`, name)}</h1>
         <p className="muted">Has recorrido todas las estaciones de «{unit.title}». Lo que has aprendido aquí ya viaja contigo.</p>
         {next ? (
           <p className="note-line">
-            Siguiente parada: Línea {lineNumber(idx + 1)} · {next.title}
+            Siguiente parada: Línea {lineName(idx + 1)} · {next.title}
           </p>
         ) : null}
       </div>
@@ -282,7 +282,7 @@ function MilestoneView({ milestone: m, name }: { milestone: Milestone; name: str
           Has recorrido el temario del {level.id} ({level.name.toLowerCase()}): {level.detail.charAt(0).toLowerCase() + level.detail.slice(1)}
         </p>
         <p className="note-line">
-          Para que se quede, sigue con el repaso y escucha y lee francés de verdad: el nivel llega con el uso.
+          Para que se quede, sigue con el repaso y escucha y lee inglés de verdad: el nivel llega con el uso.
           {next && <> Siguiente zona: {next.id} · {next.name}.</>}
         </p>
       </div>
@@ -291,16 +291,16 @@ function MilestoneView({ milestone: m, name }: { milestone: Milestone; name: str
   if (m.kind === 'route')
     return (
       <div className="milestone">
-        <Stamp text="Terminus" size={110} animate />
+        <Stamp text="The End" size={110} animate />
         <h1>{personalize('¡Has recorrido todas las líneas{n}!', name)}</h1>
         <p className="muted">
-          <b lang="fr">Félicitations !</b> Has completado la ruta entera. Sigue repasando y leyendo historias para no oxidarte.
+          <b lang="en">Congratulations!</b> Has completado la ruta entera. Sigue repasando y leyendo historias para no oxidarte.
         </p>
       </div>
     );
   return (
     <div className="milestone">
-      <Stamp text="Fin" size={110} tone="blue" animate />
+      <Stamp text="The End" size={110} tone="blue" animate />
       <h1>{personalize('¡Has leído todas las historias{n}!', name)}</h1>
       <p className="muted">Puedes volver a cualquiera cuando quieras para escucharla otra vez.</p>
     </div>

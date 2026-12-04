@@ -1,6 +1,6 @@
 /** Una ficha de una frase en francés: una palabra (o grupo fijo, como «s'il vous plaît»). */
 export interface Token {
-  fr: string;
+  en: string;
   /** Signo de puntuación: se muestra, pero no es una ficha al construir frases. */
   punct?: boolean;
   /** Significado de la palabra (glosario de las historias). */
@@ -16,25 +16,6 @@ export interface Token {
 export interface Line {
   tokens: Token[];
   es: string;
-  /**
-   * Cómo es la línea si quien habla de sí mismo (o a quien se habla) es mujer: «Je suis
-   * allée», «Tu as l’air fatiguée». Se muestra cuando el perfil está en femenino (ver
-   * data/gender.ts); la forma escrita en tokens y es es la masculina.
-   */
-  fem?: GenderForm;
-}
-
-/** Género gramatical de quien aprende: con él concuerdan las frases en primera persona. */
-export type Gender = 'f' | 'm';
-
-/** Lo que cambia de una línea en femenino; lo que falta es igual que en masculino. */
-export interface GenderForm {
-  tokens?: Token[];
-  es?: string;
-  note?: string;
-  /** Otras formas que valen en femenino (la masculina vale siempre, como antes). */
-  accept?: string[];
-  oral?: Spoken;
 }
 
 /** Frase que se aprende: tiene id para seguir su progreso. */
@@ -46,7 +27,14 @@ export interface Phrase extends Line {
   accept?: string[];
   /** Cómo se dice de verdad al hablar, si cambia mucho de la forma escrita (ver LineText.oral). */
   oral?: Spoken;
+  /** Palabra de vocabulario: su categoría (n., v., adj., phr. v.…). */
+  pos?: Pos;
+  /** Palabra de vocabulario de más de una sílaba: con la tónica en mayúsculas (phoTOgraphy). */
+  stress?: string;
 }
+
+/** Categoría de una palabra de vocabulario, como en los diccionarios. */
+export type Pos = 'n.' | 'v.' | 'phr. v.' | 'adj.' | 'adv.' | 'prep.' | 'conj.' | 'pron.' | 'excl.';
 
 /**
  * El francés que se oye en la calle: «Y a un balcon ?» por «Il y a un balcon ?». No se pide
@@ -54,7 +42,7 @@ export interface Phrase extends Line {
  */
 export interface Spoken {
   /** La frase como se dice, en la notación de las frases (signos separados por espacios). */
-  fr: string;
+  en: string;
   /** Qué cambia y por qué. */
   note: string;
 }
@@ -112,12 +100,12 @@ export interface Lesson {
   conversation?: Conversation;
   /**
    * Verbos ya vistos (ids de data/verbs.ts) que se conjugan en esta lección cuando no presenta
-   * ninguno: «Tu veux venir ?» repasa vouloir, pouvoir y devoir.
+   * ninguno: «Shall we go out?» repasa want, can y have to.
    */
   drill?: string[];
   /**
    * Grupos de pares mínimos (ids de data/pairs.ts) que se oyen en esta lección: dos rondas de
-   * «¿Cuál has oído?» (si hay audio). La del imparfait entrena j’ai parlé / je parlais.
+   * «¿Cuál has oído?» (si hay audio): la del pasado entrena work / worked.
    */
   ear?: string[];
 }
@@ -132,33 +120,29 @@ export interface LineText {
   turns: Record<string, Turn[]>;
   /** «Así se dice de verdad»: la forma hablada de algunas frases de la línea, por id. */
   oral?: Record<string, Spoken>;
-  /** Frases que cambian si quien habla es mujer, por id (ver Line.fem). */
-  fem?: Record<string, GenderForm>;
 }
 
 export interface GuideSection {
   title: string;
   body: string;
-  examples?: { fr: string; es: string }[];
+  examples?: { en: string; es: string }[];
 }
 
 /** Niveles del Marco Común Europeo (MCER) que cubre la ruta. */
-export type Cefr = 'A1' | 'A2' | 'B1' | 'B2';
+export type Cefr = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
 
 export interface Unit {
   id: string;
   title: string;
-  /** Título en francés, como el nombre de la línea en el plano. */
-  titleFr: string;
+  /** Título en inglés («Hello!»), junto al nombre de la línea en el plano. */
+  titleEn: string;
   description: string;
+  /** El color de su línea en data/tube.ts. */
   color: string;
   /** Nivel del MCER al que pertenece la línea. */
   level: Cefr;
-  /**
-   * Nombre de la línea en el plano cuando no es su número de orden: '3bis', 'A' (RER), 'T1'
-   * (tranvía). Sin él, la línea se numera por su posición: 1, 2, 3…
-   */
-  line?: string;
+  /** Nombre de la línea en el plano, uno de data/tube.ts: 'Victoria', 'Hammersmith & City', 'DLR'. */
+  line: string;
   /** Lo que trabaja la línea, como los descriptores «puedo…» del MCER (se ve en la ruta y en la guía). */
   can: string[];
   /** Vacío hasta que se carga el texto de las líneas (loadLines). */
@@ -167,32 +151,48 @@ export interface Unit {
   /* La guía de gramática va aparte: data/guides.ts. */
 }
 
-// ---------- Conjugación ----------
+// ---------- Formas verbales ----------
 
 /**
- * Tiempos que se conjugan en la ruta. pc = passé composé y pqp = plus-que-parfait (los dos
- * compuestos: auxiliar + participio). El subjuntivo se practica con que delante: «Il faut que je parte».
+ * Tiempos que se conjugan en la ruta: present simple, past simple, present continuous, past
+ * continuous, present perfect (simple y continuous), past perfect y los modales will y would.
  */
-export type Tense = 'present' | 'pc' | 'imparfait' | 'futur' | 'conditionnel' | 'subjonctif' | 'pqp';
+export type Tense = 'present' | 'past' | 'continuous' | 'pastContinuous' | 'perfect' | 'perfectContinuous' | 'pastPerfect' | 'will' | 'would';
+
+/** Afirmativa, negativa (don’t go, hasn’t gone) o pregunta (Does she go…?, con el auxiliar en el hueco). */
+export type VerbMode = 'affirmative' | 'negative' | 'question';
+
+/** Las partes de un verbo: go – went – gone, más la -s de la 3.ª persona y la -ing. */
+export interface VerbParts {
+  base: string;
+  third: string;
+  past: string;
+  pp: string;
+  ing: string;
+  /** El pasado o el participio no terminan en -ed: se aprende la serie (go – went – gone). */
+  irregular: boolean;
+}
 
 /** Un verbo en un tiempo, con su tabla y la frase en la que se practica (data/verbs.ts). */
 export interface Verb {
   id: string;
   /** Lección en la que se presenta su tabla. */
   lesson: string;
+  /** Infinitivo sin to: go, be, get up. */
   inf: string;
   /** Significado del infinitivo. */
   es: string;
   tense: Tense;
-  /** Las seis formas sin sujeto (je, tu, il, nous, vous, ils). En los tiempos compuestos, las del auxiliar. */
-  forms: string[];
-  /** Tiempos compuestos (passé composé, plus-que-parfait): auxiliar y participio (en masculino singular). */
-  aux?: 'avoir' | 'être';
-  pp?: string;
+  mode: VerbMode;
+  parts: VerbParts;
   /**
-   * Lo que va delante del sujeto («Avant ,»), en la notación de las frases. En subjuntivo, lo que
-   * lo pide, sin el que («Il faut»).
+   * Lo que va en el hueco para cada persona (I, you, he/she, we, you, they), sale de las partes:
+   * goes, has gone, don’t go. En una pregunta, el auxiliar (do, does, have…).
    */
+  forms: string[];
+  /** En una pregunta, lo que sigue al sujeto antes de rest: go, gone, going (vacío con be: «Are you…?»). */
+  main?: string;
+  /** Lo que va delante del sujeto («Yesterday ,»), en la notación de las frases. */
   lead?: string;
   /** Lo que sigue al verbo, en la notación de las frases. Vale para las seis personas. */
   rest: string;
@@ -205,7 +205,7 @@ export interface Verb {
 export type Exercise =
   | { type: 'intro'; phrase: Phrase }
   | { type: 'pickMeaning'; line: Line; options: string[]; answer: string; phraseId?: string }
-  | { type: 'pickFrench'; es: string; options: Line[]; answer: number; phraseId?: string }
+  | { type: 'pickEnglish'; es: string; options: Line[]; answer: number; phraseId?: string }
   | { type: 'listen'; line: Line; options: Line[]; answer: number; phraseId?: string }
   | { type: 'build'; es: string; line: Line; tiles: Token[]; phraseId?: string }
   /** Completar el hueco: una ficha marcada como hueco, con sus opciones. */
@@ -214,7 +214,7 @@ export type Exercise =
   | { type: 'dictation'; line: Line; tiles: Token[]; phraseId?: string }
   /** ¿Verdadero o falso?: ¿la frase significa lo que dice la tarjeta? */
   | { type: 'trueFalse'; line: Line; es: string; answer: boolean; phraseId?: string }
-  | { type: 'match'; pairs: { fr: Line; es: string; phraseId?: string }[] }
+  | { type: 'match'; pairs: { en: Line; es: string; phraseId?: string }[] }
   | { type: 'respond'; npc: Line; context?: string; options: Line[]; answer: number; phraseId?: string }
   | { type: 'conversation'; conversation: ResolvedConversation }
   /** Escribir la frase con el teclado. */
@@ -222,24 +222,23 @@ export type Exercise =
   /** Decir la frase en voz alta. Si no se puede hablar ahora, se cambia por `fallback`. */
   | { type: 'speak'; line: Phrase; fallback: Exercise; phraseId?: string }
   /**
-   * «¿Cuál has oído?»: suena `line`, una de las opciones de un par mínimo (tu / tout).
+   * «¿Cuál has oído?»: suena `line`, una de las opciones de un par mínimo (ship / sheep).
    * `tip` dice qué hay que escuchar y se ve al corregir.
    */
   | { type: 'pair'; line: Line; options: { line: Line; ipa: string }[]; answer: number; tip: string }
   /** Presentación de la tabla de un verbo. */
   | { type: 'conjTable'; verb: Verb }
   /**
-   * Conjugar: «Nous ___ le métro.» con el infinitivo a la vista. Con `options` se elige la forma;
-   * sin ellas, se escribe. `line` es la frase entera, para oírla y para la solución.
+   * Conjugar: «She ___ to work by bus.» con el infinitivo a la vista. Con `options` se elige la
+   * forma; sin ellas, se escribe. `line` es la frase entera, para oírla y para la solución.
    */
   | {
       type: 'conjugate';
       verb: Verb;
-      /** Persona: 0 je … 5 ils. */
+      /** Persona: 0 I, 1 you, 2 he/she, 3 we, 4 you (plural), 5 they. */
       slot: number;
-      /** Lo que va antes del hueco («Avant, nous») y si va pegado a él (j’). */
+      /** Lo que va antes del hueco («Yesterday, we») y después. */
       before: string;
-      elided: boolean;
       after: string;
       answer: string;
       options?: string[];
@@ -282,7 +281,7 @@ export type StoryStep =
 export interface StoryMeta {
   id: string;
   title: string;
-  titleFr: string;
+  titleEn: string;
   emoji: string;
   summary: string;
   /** Lección que hay que completar para desbloquearla. */

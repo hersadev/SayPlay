@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { FrLine, Loading, SpeakButton } from '../components/ui';
-import { frText } from '../data/line';
+import { EnLine, Loading, SpeakButton } from '../components/ui';
+import { enText } from '../data/line';
 import { loadGuide } from '../data/guides';
 import type { GuideSection } from '../types';
 import { LESSON_UNIT, UNITS } from '../data';
-import { TENSE_LABEL, VERBS } from '../data/verbs';
-import { ConjTable } from '../components/ConjTable';
+import { VERBS } from '../data/verbs';
+import { tenseLabel } from '../engine/conjugation';
+import { ConjTable, VerbParts } from '../components/ConjTable';
 import { SpokenNote } from '../components/SpokenNote';
 import { goBack, navigate } from '../state/router';
 import { unitVars } from '../engine/contrast';
@@ -58,10 +59,10 @@ export function Guide({ unitId }: { unitId: string }) {
           <h3>{g.title}</h3>
           <p>{g.body}</p>
           {g.examples?.map((e) => (
-            <div key={e.fr} className="example">
+            <div key={e.en} className="example">
               <div className="example-row">
-                <div lang="fr" className="example-fr grow">{e.fr}</div>
-                <SpeakButton line={{ tokens: [{ fr: e.fr }], es: e.es }} small withSlow={false} />
+                <div lang="en" className="example-en grow">{e.en}</div>
+                <SpeakButton line={{ tokens: [{ en: e.en }], es: e.es }} small withSlow={false} />
               </div>
               <div className="muted small">{e.es}</div>
             </div>
@@ -72,11 +73,11 @@ export function Guide({ unitId }: { unitId: string }) {
 
       {verbs.length > 0 && (
         <div className="card">
-          <h3>Verbos de esta línea</h3>
+          <h3>Formas verbales de esta línea</h3>
           {verbs.map((v) => (
             <div key={v.id} className="guide-verb">
               <div className="guide-verb-head">
-                <strong lang="fr">{v.inf}</strong> <span className="muted">{v.es} · {TENSE_LABEL[v.tense]}</span>
+                <strong lang="en">{v.inf}</strong> <span className="muted">{v.es} · {tenseLabel(v)}</span> <VerbParts verb={v} />
               </div>
               <ConjTable verb={v} />
               <p className="muted small">{v.note}</p>
@@ -91,7 +92,7 @@ export function Guide({ unitId }: { unitId: string }) {
           <p>Lo que se oye en la calle no siempre es lo que se escribe. Para escribir, la forma de la lección; para entender a la gente, esta.</p>
           {spoken.map((p) => (
             <div key={p.id} className="example">
-              <div lang="fr" className="muted small">{frText(p)}</div>
+              <div lang="en" className="muted small">{enText(p)}</div>
               <SpokenNote phrase={p} compact />
             </div>
           ))}
@@ -102,7 +103,7 @@ export function Guide({ unitId }: { unitId: string }) {
         <span aria-hidden="true">👄</span>
         <span className="grow">
           <strong>Pronunciación</strong>
-          <small className="muted">Letras que no suenan, la liaison, los pares mínimos y el francés de la calle</small>
+          <small className="muted">La schwa, las letras que no suenan, los pares mínimos y el inglés de la calle</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>
@@ -114,7 +115,7 @@ export function Guide({ unitId }: { unitId: string }) {
             <li key={p.id}>
               <SpeakButton line={p} withSlow={false} />
               <div>
-                <FrLine line={p} size="sm" />
+                <EnLine line={p} size="sm" />
                 <div className="muted small">{p.es}</div>
               </div>
             </li>

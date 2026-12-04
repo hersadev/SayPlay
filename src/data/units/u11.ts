@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u11.text.ts. */
 export const u11: Unit = {
   id: 'u11',
+  line: 'Waterloo & City',
   title: 'En el médico',
-  titleFr: 'Chez le médecin',
+  titleEn: 'Chez le médecin',
   description: 'Pide cita, explica qué te duele y entiende lo que te aconseja el médico.',
-  color: '#704b1c',
+  color: '#95CDBA',
   level: 'A2',
   can: ['Pedir cita con el médico', 'Decir qué me duele (avoir mal à)', 'Describir síntomas y decir desde cuándo (depuis)', 'Entender consejos: il faut y el imperativo'],
   phrases: [],

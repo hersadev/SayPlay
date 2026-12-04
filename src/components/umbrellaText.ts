@@ -11,12 +11,12 @@ export function challengeNote(status: ChallengeStatus, p: Progress): string | nu
     case 'available':
       return null;
     case 'locked':
-      return 'Los tréboles se desbloquean al completar las líneas 1 y 2 de la ruta.';
-    case 'hasClover':
-      return 'El desafío solo está disponible cuando no te queda ningún trébol.';
+      return 'Los paraguas se desbloquean al completar las dos primeras líneas de la ruta.';
+    case 'hasUmbrella':
+      return 'El desafío solo está disponible cuando no te queda ningún paraguas.';
     case 'cooldown': {
       const from = challengeAvailableFrom(p);
-      return `Solo se puede ganar un trébol con el desafío cada ${CHALLENGE_COOLDOWN_DAYS} días. Vuelve el ${from ? longDate(from) : 'próximo día'}.`;
+      return `Solo se puede ganar un paraguas con el desafío cada ${CHALLENGE_COOLDOWN_DAYS} días. Vuelve el ${from ? longDate(from) : 'próximo día'}.`;
     }
     case 'failedToday':
       return 'Hoy ya has usado tu intento del desafío. Vuelve mañana para intentarlo otra vez.';

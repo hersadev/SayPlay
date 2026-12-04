@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u7.text.ts. */
 export const u7: Unit = {
   id: 'u7',
+  line: 'Jubilee',
   title: 'De compras',
-  titleFr: 'Faire les courses',
+  titleEn: 'Faire les courses',
   description: 'Compra en el mercado, busca ropa de tu talla y pregunta el precio.',
-  color: '#fa9aba',
+  color: '#A0A5A9',
   level: 'A1',
   can: ['Pedir cantidades en el mercado (un kilo de…)', 'Hablar de ropa y colores', 'Usar ce, cet, cette y ces', 'Decir que algo es demasiado caro o grande (trop)'],
   phrases: [],

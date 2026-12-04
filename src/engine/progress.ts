@@ -6,7 +6,7 @@ import { addDays, dayKey, diffDays } from './dates';
 import { INTERVALS, isDue, overdue, reschedule, type Schedule } from './srs';
 import { addFreeze, emptyStreak, reconcile, registerActivity, type StreakState } from './streak';
 import { FULL_XP_TIMES, levelOf, sessionXp } from './xp';
-import type { Cefr, Gender, Unit, Voice } from '../types';
+import type { Cefr, Unit, Voice } from '../types';
 
 export interface Settings {
   voice: boolean;
@@ -25,8 +25,6 @@ export interface Settings {
   theme: 'auto' | 'light' | 'dark';
   /** Voz con la que habla Alex, el protagonista de las historias. */
   heroVoice: Voice;
-  /** Cómo hablas de ti: con él concuerdan las frases («je suis allé» o «je suis allée»). */
-  gender: Gender;
   /**
    * Conversaciones en modo difícil: tu turno se dice en voz alta o se escribe, sin opciones
    * (que siguen a mano si no sale).
@@ -77,11 +75,11 @@ export interface Progress {
   stats: Record<string, PhraseStat>;
   achievements: Record<string, string>;
   /**
-   * Día (YYYY-MM-DD) en que se gastó el intento del desafío del trébol: se marca al empezarlo,
+   * Día (YYYY-MM-DD) en que se gastó el intento del desafío del paraguas: se marca al empezarlo,
    * así que fallar o abandonar impide repetirlo hasta el día siguiente.
    */
   challengeFailedOn: string | null;
-  /** Día en que se ganó el último trébol con el desafío (hay que esperar CHALLENGE_COOLDOWN_DAYS). */
+  /** Día en que se ganó el último paraguas con el desafío (hay que esperar CHALLENGE_COOLDOWN_DAYS). */
   challengeWonOn: string | null;
   counters: {
     lessons: number;
@@ -91,7 +89,7 @@ export interface Progress {
     early: number;
     night: number;
     stories: number;
-    /** Tréboles ganados superando el desafío. */
+    /** Paraguas ganados superando el desafío. */
     challenges: number;
   };
   settings: Settings;
@@ -110,10 +108,10 @@ export function examLine(completed: Record<string, unknown>): Unit | null {
   return unit && unit.lessons.some((l) => !completed[l.id] && l.phrases?.length) ? unit : null;
 }
 
-/** Líneas completas que hacen falta para poder conseguir tréboles (la 1 y la 2). */
-export const LINES_FOR_CLOVER = 2;
+/** Líneas completas que hacen falta para poder conseguir paraguas (las dos primeras). */
+export const LINES_FOR_UMBRELLA = 2;
 export const linesCompleted = (completed: Record<string, unknown>) => UNITS.filter((u) => u.lessons.every((l) => completed[l.id])).length;
-export const canEarnClover = (p: Pick<Progress, 'completed'>) => linesCompleted(p.completed) >= LINES_FOR_CLOVER;
+export const canEarnUmbrella = (p: Pick<Progress, 'completed'>) => linesCompleted(p.completed) >= LINES_FOR_UMBRELLA;
 
 export const GOALS = [
   { xp: 10, label: 'Paseo', detail: '1 lección al día' },
@@ -151,7 +149,6 @@ export function initialProgress(): Progress {
       micPausedUntil: 0,
       theme: 'auto',
       heroVoice: 'f',
-      gender: 'm',
       hardConversations: false,
     },
     writings: {},
@@ -304,8 +301,8 @@ export function applySession(p: Progress, r: SessionResult): { progress: Progres
     stats = scheduleSkipped(stats, r.skipLessons, r.phrases, today);
   }
 
-  // El trébol de cada FREEZE_EVERY días de racha solo se gana con las líneas 1 y 2 completas.
-  const activity = registerActivity(p.streak, today, canEarnClover({ completed }));
+  // El paraguas de cada FREEZE_EVERY días de racha solo se gana con las dos primeras líneas completas.
+  const activity = registerActivity(p.streak, today, canEarnUmbrella({ completed }));
 
   const hour = r.finishedAt.getHours();
   const next: Progress = {
@@ -398,9 +395,9 @@ export function unlockAchievements(p: Progress, at: Date): { progress: Progress;
   return { progress: { ...p, achievements }, ids };
 }
 
-/** Desafío del trébol superado: un trébol más (hasta el máximo). */
+/** Desafío del paraguas superado: un paraguas más (hasta el máximo). */
 export function applyChallengeWin(p: Progress, at = new Date()): { progress: Progress; newAchievements: string[]; earned: boolean } {
-  const earned = canEarnClover(p) && p.streak.freezes === 0 && !challengeAvailableFrom(p, at);
+  const earned = canEarnUmbrella(p) && p.streak.freezes === 0 && !challengeAvailableFrom(p, at);
   const next: Progress = {
     ...p,
     challengeWonOn: earned ? dayKey(at) : p.challengeWonOn,
@@ -418,28 +415,28 @@ export function reconcileOnOpen(p: Progress, now = new Date()): { progress: Prog
   return { progress: { ...p, streak: r.streak }, usedFreezes: r.usedFreezes, lost: r.lost };
 }
 
-/** Días que hay que esperar entre dos tréboles ganados con el desafío. */
+/** Días que hay que esperar entre dos paraguas ganados con el desafío. */
 export const CHALLENGE_COOLDOWN_DAYS = 4;
 
 /**
- * - locked: faltan las líneas 1 y 2.
- * - hasClover: el desafío solo se puede hacer sin ningún trébol guardado.
+ * - locked: faltan las dos primeras líneas.
+ * - hasUmbrella: el desafío solo se puede hacer sin ningún paraguas guardado.
  * - cooldown: se ganó uno con el desafío hace menos de 4 días.
  * - failedToday: ya se intentó hoy (fallado o abandonado); se puede volver a intentar mañana.
  */
-export type ChallengeStatus = 'available' | 'locked' | 'hasClover' | 'cooldown' | 'failedToday' | 'needsLessons';
+export type ChallengeStatus = 'available' | 'locked' | 'hasUmbrella' | 'cooldown' | 'failedToday' | 'needsLessons';
 
-/** Día a partir del cual se puede volver a ganar un trébol con el desafío (o null si ya se puede). */
+/** Día a partir del cual se puede volver a ganar un paraguas con el desafío (o null si ya se puede). */
 export function challengeAvailableFrom(p: Progress, now = new Date()): string | null {
   if (!p.challengeWonOn) return null;
   const from = addDays(p.challengeWonOn, CHALLENGE_COOLDOWN_DAYS);
   return diffDays(dayKey(now), from) > 0 ? from : null;
 }
 
-/** Si se puede intentar hoy el desafío del trébol, y si no, por qué. */
+/** Si se puede intentar hoy el desafío del paraguas, y si no, por qué. */
 export function challengeStatus(p: Progress, learnedPhrases: number, now = new Date()): ChallengeStatus {
-  if (!canEarnClover(p)) return 'locked';
-  if (p.streak.freezes > 0) return 'hasClover';
+  if (!canEarnUmbrella(p)) return 'locked';
+  if (p.streak.freezes > 0) return 'hasUmbrella';
   if (challengeAvailableFrom(p, now)) return 'cooldown';
   if (learnedPhrases < 3) return 'needsLessons';
   if (p.challengeFailedOn === dayKey(now)) return 'failedToday';

@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u8.text.ts. */
 export const u8: Unit = {
   id: 'u8',
+  line: 'Bakerloo',
   title: 'El fin de semana',
-  titleFr: 'Le week-end',
+  titleEn: 'Le week-end',
   description: 'Habla de lo que te gusta, del tiempo que hace y de tus planes.',
-  color: '#e19bdf',
+  color: '#B36305',
   level: 'A1',
   can: ['Decir lo que me gusta (aimer + infinitivo)', 'Hablar de deportes y aficiones con jouer y faire', 'Decir qué tiempo hace (il fait)', 'Contar mis planes con el futuro próximo (je vais + infinitivo)'],
   phrases: [],

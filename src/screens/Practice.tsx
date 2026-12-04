@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FrLine, SpeakButton } from '../components/ui';
+import { EnLine, SpeakButton } from '../components/ui';
 import { Deferred, deferred, NeedsContent } from '../components/Deferred';
 import { LESSON_UNIT, LESSONS, PHRASES, learnedPhrases, loadContent } from '../data';
 import { dayKey } from '../engine/dates';
@@ -124,7 +124,7 @@ function HardestPhrases({ ids }: { ids: string[] }) {
           <li key={id}>
             <SpeakButton line={PHRASES[id]} withSlow={false} />
             <div>
-              <FrLine line={PHRASES[id]} size="sm" />
+              <EnLine line={PHRASES[id]} size="sm" />
               <div className="muted small">{PHRASES[id].es}</div>
             </div>
           </li>

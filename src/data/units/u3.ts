@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u3.text.ts. */
 export const u3: Unit = {
   id: 'u3',
+  line: 'Circle',
   title: 'En el café',
-  titleFr: 'Au café',
+  titleEn: 'Au café',
   description: 'Pide en una terraza, pregunta el precio, paga y di si te gusta.',
-  color: '#7a7000',
+  color: '#FFD300',
   level: 'A1',
   can: ['Pedir con educación (je voudrais)', 'Usar du, de la y des con lo que no se cuenta', 'Pedir la cuenta y pagar', 'Decir que tengo hambre o sed'],
   phrases: [],

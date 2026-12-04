@@ -17,7 +17,7 @@ import { WRITING } from './data/writing';
 import { examLine } from './engine/progress';
 
 // Lo que no hace falta para pintar la ruta se descarga al abrirlo (las lecciones, además, en cuanto
-// el móvil está libre: main.tsx). Las que generan ejercicios o muestran francés esperan también
+// el móvil está libre: main.tsx). Las que generan ejercicios o muestran inglés esperan también
 // al contenido que va aparte.
 const withContent = <M,>(load: () => Promise<M>) => () => loadContent().then(load);
 const Onboarding = deferred(() => import('./screens/Onboarding'), (m) => m.Onboarding);

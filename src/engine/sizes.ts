@@ -7,7 +7,7 @@
 export const PRACTICE_MIN = 7;
 export const PRACTICE_MAX = 10;
 
-/** Preguntas seguidas que hay que acertar para ganar un trébol. */
+/** Preguntas seguidas que hay que acertar para ganar un paraguas. */
 export const CHALLENGE_LENGTH = 10;
 
 /** Rondas de «¿Cuál has oído?». */

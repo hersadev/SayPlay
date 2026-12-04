@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u14.text.ts. */
 export const u14: Unit = {
   id: 'u14',
+  line: 'Lioness',
   title: 'En el restaurante',
-  titleFr: 'Au restaurant',
+  titleEn: 'Au restaurant',
   description: 'Reserva, pide, pregunta qué te recomiendan y resuelve un error en la cuenta.',
-  color: '#62259d',
+  color: '#FFA600',
   level: 'A2',
   can: ['Reservar mesa y pedir en un restaurante', 'Usar le, la, les para no repetir', 'Usar lui y leur', 'Usar en con cantidades'],
   phrases: [],

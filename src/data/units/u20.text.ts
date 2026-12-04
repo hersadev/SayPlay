@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -20,26 +20,26 @@ const text: LineText = {
     P('u20-reclamation', 'Je voudrais faire une réclamation .', 'Quiero poner una reclamación', 'Une réclamation: una queja formal. Porter plainte es «denunciar», ante la policía.'),
     P('u20-attends', 'Ça fait deux semaines que {j’attends|j’attendrai|attendre} .', 'Llevo dos semanas esperando', 'Ça fait… que, como depuis: algo que dura hasta ahora. El verbo va en presente.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u20-w-remboursement', 'le remboursement', 'el reembolso'),
-    W('u20-w-garantie', 'la garantie', 'la garantía', '«Il est sous garantie»: está en garantía.'),
-    W('u20-w-appareil', 'l’appareil', 'el aparato', 'Masculino: un appareil photo, una cámara.'),
-    W('u20-w-livraison', 'la livraison', 'la entrega, el envío', 'Livrer: entregar, llevar a domicilio.'),
-    W('u20-w-colis', 'le colis', 'el paquete (por correo)'),
-    W('u20-w-panne', 'en panne', 'averiado', 'Tomber en panne: averiarse, estropearse.'),
-    W('u20-w-casse', 'cassé', 'roto', 'Femenino: cassée.'),
-    W('u20-w-serviceclient', 'le service client', 'el servicio de atención al cliente'),
-    W('u20-w-facture', 'la facture', 'la factura'),
-    W('u20-w-commande', 'la commande', 'el pedido'),
-    W('u20-w-compte', 'le compte', 'la cuenta (del banco)', 'La cuenta del restaurante es l’addition.'),
-    W('u20-w-cartebancaire', 'la carte bancaire', 'la tarjeta (del banco)', 'Se dice mucho la CB [se-be].'),
-    W('u20-w-virement', 'le virement', 'la transferencia'),
-    W('u20-w-frais', 'les frais', 'los gastos, las comisiones', 'Masculino plural: des frais bancaires.'),
-    W('u20-w-forfait', 'le forfait', 'la tarifa (de móvil)', 'Un forfait de 50 Go: una tarifa de 50 gigas.'),
-    W('u20-w-abonnement', 'l’abonnement', 'la suscripción, el abono', 'Masculino: un abonnement.'),
-    W('u20-w-reseau', 'le réseau', 'la red, la cobertura', '«Je n’ai pas de réseau»: no tengo cobertura.'),
-    W('u20-w-connexion', 'la connexion', 'la conexión'),
-    W('u20-w-resilier', 'résilier', 'dar de baja (un contrato)'),
-    W('u20-w-prelevement', 'le prélèvement', 'el cargo en cuenta, la domiciliación'),
+    W('u20-w-remboursement', 'le remboursement', 'el reembolso', 'n.'),
+    W('u20-w-garantie', 'la garantie', 'la garantía', 'n.', '«Il est sous garantie»: está en garantía.'),
+    W('u20-w-appareil', 'l’appareil', 'el aparato', 'n.', 'Masculino: un appareil photo, una cámara.'),
+    W('u20-w-livraison', 'la livraison', 'la entrega, el envío', 'n.', 'Livrer: entregar, llevar a domicilio.'),
+    W('u20-w-colis', 'le colis', 'el paquete (por correo)', 'n.'),
+    W('u20-w-panne', 'en panne', 'averiado', 'adj.', 'Tomber en panne: averiarse, estropearse.'),
+    W('u20-w-casse', 'cassé', 'roto', 'adj.', 'Femenino: cassée.'),
+    W('u20-w-serviceclient', 'le service client', 'el servicio de atención al cliente', 'n.'),
+    W('u20-w-facture', 'la facture', 'la factura', 'n.'),
+    W('u20-w-commande', 'la commande', 'el pedido', 'n.'),
+    W('u20-w-compte', 'le compte', 'la cuenta (del banco)', 'n.', 'La cuenta del restaurante es l’addition.'),
+    W('u20-w-cartebancaire', 'la carte bancaire', 'la tarjeta (del banco)', 'n.', 'Se dice mucho la CB [se-be].'),
+    W('u20-w-virement', 'le virement', 'la transferencia', 'n.'),
+    W('u20-w-frais', 'les frais', 'los gastos, las comisiones', 'n.', 'Masculino plural: des frais bancaires.'),
+    W('u20-w-forfait', 'le forfait', 'la tarifa (de móvil)', 'n.', 'Un forfait de 50 Go: una tarifa de 50 gigas.'),
+    W('u20-w-abonnement', 'l’abonnement', 'la suscripción, el abono', 'n.', 'Masculino: un abonnement.'),
+    W('u20-w-reseau', 'le réseau', 'la red, la cobertura', 'n.', '«Je n’ai pas de réseau»: no tengo cobertura.'),
+    W('u20-w-connexion', 'la connexion', 'la conexión', 'n.'),
+    W('u20-w-resilier', 'résilier', 'dar de baja (un contrato)', 'v.'),
+    W('u20-w-prelevement', 'le prélèvement', 'el cargo en cuenta, la domiciliación', 'n.'),
   ],
   respond: {
     'u20-l1': [
@@ -60,12 +60,7 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u20-marche': { fr: 'Ce téléphone marche pas .', note: 'Sin ne, como casi siempre al hablar: ça marche pas, il marche plus.' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u20-rembourser': F('Je voudrais être remboursée .', undefined, { note: 'Être remboursée: que te devuelvan el dinero (un hombre dice remboursé). Le remboursement: el reembolso.' }),
-    'u20-ferme': F('Quand je suis arrivée , le magasin {avait|avais|avaient} déjà fermé .'),
+    'u20-marche': { en: 'Ce téléphone marche pas .', note: 'Sin ne, como casi siempre al hablar: ça marche pas, il marche plus.' },
   },
   turns: {
     'u20-c': [
@@ -74,11 +69,11 @@ const text: LineText = {
       { npc: L('Depuis quand ?', '¿Desde cuándo?') },
       { me: { answer: 'u20-attends', wrong: ['u20-echanger', 'u17-ilya'] } },
       { npc: L('Je vois . Un technicien est venu chez vous ?', 'Ya veo. ¿Ha ido un técnico a su casa?') },
-      { me: { answer: L('Oui , mais quand je suis rentré , il était déjà parti .', 'Sí, pero cuando volví ya se había ido.', F('Oui , mais quand je suis rentrée , il était déjà parti .')), wrong: ['u20-rembourser', 'u19-crois'], phrase: 'u20-parti' } },
+      { me: { answer: L('Oui , mais quand je suis rentré , il était déjà parti .', 'Sí, pero cuando volví ya se había ido.'), wrong: ['u20-rembourser', 'u19-crois'], phrase: 'u20-parti' } },
       { npc: L('Je suis désolé . Le technicien dit que tout marche .', 'Lo siento. El técnico dice que todo funciona.') },
       { me: { answer: 'u20-inadmissible', wrong: ['u20-demande', 'u18-cordialement'] } },
       { npc: L('Je comprends . Je vous envoie un autre technicien demain .', 'Lo entiendo. Le envío otro técnico mañana.') },
-      { me: { answer: L('Et je voudrais être remboursé pour ces deux semaines .', 'Y quiero que me devuelvan el dinero de estas dos semanas.', F('Et je voudrais être remboursée pour ces deux semaines .')), wrong: ['u20-ticket', 'u18-jour'], phrase: 'u20-rembourser' } },
+      { me: { answer: L('Et je voudrais être remboursé pour ces deux semaines .', 'Y quiero que me devuelvan el dinero de estas dos semanas.'), wrong: ['u20-ticket', 'u18-jour'], phrase: 'u20-rembourser' } },
       { npc: L('Bien sûr . Je fais la demande tout de suite .', 'Por supuesto. Hago la solicitud ahora mismo.') },
     ],
   },

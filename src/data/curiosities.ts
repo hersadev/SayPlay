@@ -5,7 +5,7 @@
  */
 
 export interface CuriosityWord {
-  fr: string;
+  en: string;
   es: string;
 }
 
@@ -13,7 +13,7 @@ export interface Curiosity {
   id: string;
   emoji: string;
   title: string;
-  titleFr: string;
+  titleEn: string;
   /** Una línea para la lista. */
   summary: string;
   body: string[];
@@ -22,8 +22,8 @@ export interface Curiosity {
 
 const words = (src: string): CuriosityWord[] =>
   src.split(',').map((w) => {
-    const [fr, es] = w.trim().split('|');
-    return { fr, es };
+    const [en, es] = w.trim().split('|');
+    return { en, es };
   });
 
 export const CURIOSITIES: Curiosity[] = [
@@ -31,7 +31,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c1',
     emoji: '🥖',
     title: 'La baguette tiene ley propia',
-    titleFr: 'la baguette',
+    titleEn: 'la baguette',
     summary: 'Por qué el pan francés tiene receta oficial y es patrimonio de la UNESCO.',
     body: [
       'Desde 1993, una «baguette de tradition française» solo puede llevar harina, agua, sal y levadura: nada de aditivos ni congelados. En 2022 la UNESCO declaró su saber hacer patrimonio cultural inmaterial.',
@@ -43,7 +43,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c2',
     emoji: '🧀',
     title: 'Un queso para cada día del año',
-    titleFr: 'le fromage',
+    titleEn: 'le fromage',
     summary: 'El plato de quesos va antes del postre, no después.',
     body: [
       'Francia produce más de 1000 quesos distintos. De Gaulle se preguntaba cómo gobernar un país con 246 variedades de queso.',
@@ -55,7 +55,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c3',
     emoji: '😘',
     title: 'Tutear o no tutear',
-    titleFr: 'tu ou vous',
+    titleEn: 'tu ou vous',
     summary: 'El vous es mucho más frecuente que nuestro usted.',
     body: [
       'En Francia se trata de vous a cualquier adulto desconocido, en las tiendas, en el trabajo y a los suegros, a veces durante años. Pasar al tu se negocia: «On peut se tutoyer?».',
@@ -67,7 +67,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c4',
     emoji: '🍽️',
     title: 'Comer es sagrado',
-    titleFr: 'le repas',
+    titleEn: 'le repas',
     summary: 'Entre las 12 y las 14 h, Francia se sienta a la mesa.',
     body: [
       'La comida francesa es patrimonio de la UNESCO desde 2010: no por los platos, sino por la costumbre de sentarse juntos, conversar y tomarse su tiempo.',
@@ -79,7 +79,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c5',
     emoji: '🗼',
     title: 'La torre que iba a ser desmontada',
-    titleFr: 'la tour Eiffel',
+    titleEn: 'la tour Eiffel',
     summary: 'Se construyó para 20 años y ahora es el símbolo de París.',
     body: [
       'La torre Eiffel se construyó para la Exposición Universal de 1889 y tenía que desmontarse en 1909. La salvó una antena: resultó muy útil para la radio y el telégrafo.',
@@ -91,7 +91,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c6',
     emoji: '🌍',
     title: 'El francés no es solo de Francia',
-    titleFr: 'la francophonie',
+    titleEn: 'la francophonie',
     summary: 'Bélgica, Suiza, Quebec, Senegal… y sus diferencias.',
     body: [
       'En Bélgica y Suiza se dice septante (70) y nonante (90) en lugar de soixante-dix y quatre-vingt-dix. En Suiza, además, huitante (80).',
@@ -103,7 +103,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c7',
     emoji: '😚',
     title: 'Una, dos, tres o cuatro bises',
-    titleFr: 'la bise',
+    titleEn: 'la bise',
     summary: 'Cuántos besos se dan depende de dónde estés.',
     body: [
       'Para saludar a amigos y conocidos se hace la bise: se juntan las mejillas y se lanza un beso al aire. En buena parte de Francia son dos; en zonas del sur, como Montpellier, suelen ser tres; en algunas del norte y del oeste, hasta cuatro. En el Finistère, a veces una sola.',
@@ -115,7 +115,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c8',
     emoji: '🔄',
     title: 'El verlan: hablar al revés',
-    titleFr: 'le verlan',
+    titleEn: 'le verlan',
     summary: 'Chelou, meuf, ouf: palabras de la calle que se dan la vuelta.',
     body: [
       'El verlan invierte las sílabas de las palabras, y su propio nombre es l’envers (el revés) al revés. Nació como jerga de la calle y hoy lo usa casi todo el mundo: louche da chelou (raro), femme da meuf, fou da ouf y fête da teuf.',
@@ -127,7 +127,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c9',
     emoji: '✊',
     title: 'La huelga, casi una institución',
-    titleFr: 'la grève',
+    titleEn: 'la grève',
     summary: 'Un derecho constitucional con nombre de plaza de París.',
     body: [
       'La palabra grève viene de la place de Grève, hoy la plaza del Ayuntamiento de París, a orillas del Sena: allí iban los trabajadores sin empleo a buscar faena. Faire grève era esperar en la plaza; con el tiempo pasó a ser dejar de trabajar para protestar.',
@@ -139,7 +139,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c10',
     emoji: '🏥',
     title: 'La Sécu y la tarjeta verde',
-    titleFr: 'la Sécurité sociale',
+    titleEn: 'la Sécurité sociale',
     summary: 'Por qué en Francia pagas al médico y luego te devuelven el dinero.',
     body: [
       'La Sécurité sociale, la Sécu, nació en 1945. En el médico se paga la consulta y la Sécu devuelve unos días después la mayor parte, alrededor del 70 %. Para eso se enseña la carte Vitale, una tarjeta verde con chip.',
@@ -151,7 +151,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c11',
     emoji: '🍷',
     title: 'AOC: el lugar es parte de la receta',
-    titleFr: 'l’AOC',
+    titleEn: 'l’AOC',
     summary: 'Por qué un champagne solo puede venir de Champagne.',
     body: [
       'El roquefort fue el primer queso protegido por ley, en 1925. Diez años después nacieron las AOC (appellation d’origine contrôlée) para los vinos: el nombre garantiza de dónde viene un producto y cómo se hace.',
@@ -163,7 +163,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c12',
     emoji: '📚',
     title: 'Los cuarenta inmortales',
-    titleFr: 'l’Académie française',
+    titleEn: 'l’Académie française',
     summary: 'La institución que vigila la lengua desde 1635.',
     body: [
       'La fundó el cardenal Richelieu en 1635. Tiene 40 miembros, los Immortels, que llevan un traje verde bordado y una espada. Lo de inmortales viene de su lema, «À l’immortalité»: lo inmortal es la lengua, no ellos. La primera mujer, Marguerite Yourcenar, no entró hasta 1980.',
@@ -175,7 +175,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c13',
     emoji: '🥜',
     title: 'El apéro, antes de la cena',
-    titleFr: 'l’apéro',
+    titleEn: 'l’apéro',
     summary: 'Te invitan a tomar algo a las siete: no es una invitación a cenar.',
     body: [
       'El apéro es tomar algo antes de cenar, hacia las siete: vino, cerveza, pastis en el sur o un kir, vino blanco con licor de casis que debe su nombre a un alcalde de Dijon. Para picar, cacahuetes, aceitunas o salchichón.',
@@ -187,7 +187,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c14',
     emoji: '⏱️',
     title: 'Las 35 horas y el derecho a desconectar',
-    titleFr: 'les 35 heures',
+    titleEn: 'les 35 heures',
     summary: 'La semana laboral legal y los correos que no hay que contestar de noche.',
     body: [
       'Desde 2000, la jornada legal es de 35 horas a la semana. Quien trabaja más cobra horas extra o recibe a cambio días libres, los RTT. Además, la ley da cinco semanas de vacaciones pagadas al año.',
@@ -199,7 +199,7 @@ export const CURIOSITIES: Curiosity[] = [
     id: 'c15',
     emoji: '🐌',
     title: 'París en espiral',
-    titleFr: 'les arrondissements',
+    titleEn: 'les arrondissements',
     summary: 'Los 20 distritos de París se numeran como la concha de un caracol.',
     body: [
       'París tiene 20 arrondissements. El 1.º está en el centro, junto al Louvre, y el resto se numera en espiral, en el sentido de las agujas del reloj, como la concha de un caracol, hasta el 20.º en el este. El código postal lo dice: 75011 es el 11.º.',

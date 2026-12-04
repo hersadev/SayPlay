@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -20,26 +20,26 @@ const text: LineText = {
     P('u22-siseulement', 'Si seulement j’avais plus de temps !', '¡Ojalá tuviera más tiempo!', 'Si seulement + imparfait: un deseo sobre el presente que no se cumple.'),
     P('u22-etsi', 'Et si on partait en week-end ?', '¿Y si nos vamos de fin de semana?', 'Et si + imparfait sirve para proponer algo: et si on allait au cinéma ?'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u22-w-souhait', 'le souhait', 'el deseo', 'Souhaiter: desear. «Je te souhaite bonne chance».'),
-    W('u22-w-envie', 'l’envie', 'las ganas', 'Femenino. Avoir envie de: tener ganas de.'),
-    W('u22-w-hasard', 'le hasard', 'el azar, la casualidad', 'Par hasard: por casualidad.'),
-    W('u22-w-imaginer', 'imaginer', 'imaginar'),
-    W('u22-w-realiser', 'réaliser', 'cumplir, hacer realidad', 'Réaliser un rêve: cumplir un sueño. También «darse cuenta».'),
-    W('u22-w-retraite', 'la retraite', 'la jubilación', 'Être à la retraite: estar jubilado.'),
-    W('u22-w-celebre', 'célèbre', 'famoso', 'Igual en masculino y en femenino.'),
-    W('u22-w-voilier', 'le voilier', 'el velero'),
-    W('u22-w-fortune', 'la fortune', 'la fortuna'),
-    W('u22-w-millionnaire', 'le millionnaire', 'el millonario', 'Femenino: la millionnaire.'),
-    W('u22-w-croisiere', 'la croisière', 'el crucero'),
-    W('u22-w-desert', 'le désert', 'el desierto'),
-    W('u22-w-aventure', 'l’aventure', 'la aventura', 'Femenino: une aventure.'),
-    W('u22-w-paysage', 'le paysage', 'el paisaje', 'Masculino, como casi todas las palabras en -age.'),
-    W('u22-w-volcan', 'le volcan', 'el volcán'),
-    W('u22-w-jungle', 'la jungle', 'la selva'),
-    W('u22-w-decalage', 'le décalage horaire', 'el desfase horario', 'También el cansancio del viaje: «j’ai du décalage horaire».'),
-    W('u22-w-aurore', 'l’aurore boréale', 'la aurora boreal', 'Femenino: une aurore.'),
-    W('u22-w-gratteciel', 'le gratte-ciel', 'el rascacielos', 'En plural: les gratte-ciel (o gratte-ciels).'),
-    W('u22-w-plongee', 'la plongée', 'el buceo', 'Faire de la plongée: bucear.'),
+    W('u22-w-souhait', 'le souhait', 'el deseo', 'n.', 'Souhaiter: desear. «Je te souhaite bonne chance».'),
+    W('u22-w-envie', 'l’envie', 'las ganas', 'n.', 'Femenino. Avoir envie de: tener ganas de.'),
+    W('u22-w-hasard', 'le hasard', 'el azar, la casualidad', 'n.', 'Par hasard: por casualidad.'),
+    W('u22-w-imaginer', 'imaginer', 'imaginar', 'v.'),
+    W('u22-w-realiser', 'réaliser', 'cumplir, hacer realidad', 'v.', 'Réaliser un rêve: cumplir un sueño. También «darse cuenta».'),
+    W('u22-w-retraite', 'la retraite', 'la jubilación', 'n.', 'Être à la retraite: estar jubilado.'),
+    W('u22-w-celebre', 'célèbre', 'famoso', 'adj.', 'Igual en masculino y en femenino.'),
+    W('u22-w-voilier', 'le voilier', 'el velero', 'n.'),
+    W('u22-w-fortune', 'la fortune', 'la fortuna', 'n.'),
+    W('u22-w-millionnaire', 'le millionnaire', 'el millonario', 'n.', 'Femenino: la millionnaire.'),
+    W('u22-w-croisiere', 'la croisière', 'el crucero', 'n.'),
+    W('u22-w-desert', 'le désert', 'el desierto', 'n.'),
+    W('u22-w-aventure', 'l’aventure', 'la aventura', 'n.', 'Femenino: une aventure.'),
+    W('u22-w-paysage', 'le paysage', 'el paisaje', 'n.', 'Masculino, como casi todas las palabras en -age.'),
+    W('u22-w-volcan', 'le volcan', 'el volcán', 'n.'),
+    W('u22-w-jungle', 'la jungle', 'la selva', 'n.'),
+    W('u22-w-decalage', 'le décalage horaire', 'el desfase horario', 'n.', 'También el cansancio del viaje: «j’ai du décalage horaire».'),
+    W('u22-w-aurore', 'l’aurore boréale', 'la aurora boreal', 'n.', 'Femenino: une aurore.'),
+    W('u22-w-gratteciel', 'le gratte-ciel', 'el rascacielos', 'n.', 'En plural: les gratte-ciel (o gratte-ciels).'),
+    W('u22-w-plongee', 'la plongée', 'el buceo', 'n.', 'Faire de la plongée: bucear.'),
   ],
   respond: {
     'u22-l1': [
@@ -58,10 +58,6 @@ const text: LineText = {
       { context: 'Tu amiga quiere ver la exposición nueva, pero hoy no puede.', npc: L('Je n’ai pas le temps aujourd’hui …', 'Hoy no tengo tiempo…'), answer: 'u22-situveux', wrong: ['u22-siseulement', 'u21-etonne'] },
       { context: 'Planeáis la excursión del domingo, pero dan lluvia.', npc: L('Et s’il pleut , dimanche ?', '¿Y si llueve el domingo?'), answer: 'u22-silpleut', wrong: ['u22-etsi', 'u21-infos'] },
     ],
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u22-sietais': F(null, 'Si fuera rica, daría la vuelta al mundo'),
   },
   turns: {
     'u22-c': [

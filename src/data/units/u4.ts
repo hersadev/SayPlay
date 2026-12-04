@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u4.text.ts. */
 export const u4: Unit = {
   id: 'u4',
+  line: 'Piccadilly',
   title: 'Familia',
-  titleFr: 'Ma famille',
+  titleEn: 'Ma famille',
   description: 'Habla de tu familia, di cuántos años tienes y describe a la gente.',
-  color: '#cf009e',
+  color: '#003688',
   level: 'A1',
   can: ['Hablar de mi familia', 'Decir y preguntar la edad (avoir)', 'Usar mon, ma, mes', 'Describir a una persona', 'La negación con pas de', 'Usar moi, toi, lui, elle, eux (pronombres tónicos)'],
   phrases: [],

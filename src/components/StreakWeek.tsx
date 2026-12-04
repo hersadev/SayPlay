@@ -1,7 +1,7 @@
 import { addDays, dayKey, weekdayLetter } from '../engine/dates';
 import { useStore } from '../state/store';
 
-/** Últimos 7 días: marca si se practicó, trébol si lo salvó un trébol. */
+/** Últimos 7 días: marca si se practicó, paraguas si lo salvó un paraguas. */
 export function StreakWeek() {
   const { progress } = useStore();
   const today = dayKey();
@@ -14,7 +14,7 @@ export function StreakWeek() {
         return (
           <div key={d} className={`week-day ${d === today ? 'week-today' : ''}`}>
             <span className={`week-dot ${xp > 0 ? 'on' : frozen ? 'frozen' : ''}`}>
-              {xp > 0 ? '✓' : frozen ? '🍀' : ''}
+              {xp > 0 ? '✓' : frozen ? '☂️' : ''}
             </span>
             <span className="week-letter">{weekdayLetter(d)}</span>
           </div>

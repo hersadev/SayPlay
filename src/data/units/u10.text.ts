@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -22,30 +22,30 @@ const text: LineText = {
     P('u10-ilnyapersonne', 'Il n’y a personne .', 'No hay nadie', 'Il y a en negativo: il n’y a personne, il n’y a rien, il n’y a pas de pain.'),
     P('u10-personnenest', 'Personne n’est {venu|venir|viens} à la fête .', 'Nadie vino a la fiesta', 'Personne y rien también pueden ser el sujeto: van delante, con ne y sin pas. Rien n’a changé: «nada ha cambiado».'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u10-w-monter', 'monter', 'subir', 'Con être: «je suis monté(e)».'),
-    W('u10-w-descendre', 'descendre', 'bajar', 'Con être: «je suis descendu(e)».'),
-    W('u10-w-entrer', 'entrer', 'entrar', 'Con être: «je suis entré(e)».'),
-    W('u10-w-sortir', 'sortir', 'salir', 'Con être: «je suis sorti(e)».'),
-    W('u10-w-arriver', 'arriver', 'llegar', 'Con être: «je suis arrivé(e)».'),
-    W('u10-w-partir', 'partir', 'irse', 'Con être: «je suis parti(e)».'),
-    W('u10-w-naitre', 'naître', 'nacer', 'Con être: «je suis né(e) en 1998».'),
-    W('u10-w-mourir', 'mourir', 'morir', 'Con être: «il est mort».'),
-    W('u10-w-tomber', 'tomber', 'caerse', 'Con être: «je suis tombé(e)».'),
-    W('u10-w-retourner', 'retourner', 'volver (a un lugar)', 'Con être: «je suis retourné(e) à Lyon».'),
-    W('u10-w-fete', 'la fête', 'la fiesta', '«Faire la fête»: irse de fiesta.'),
-    W('u10-w-anniversaire', 'l’anniversaire', 'el cumpleaños', 'Masculino: «Joyeux anniversaire !».'),
-    W('u10-w-concert', 'le concert', 'el concierto'),
-    W('u10-w-mariage', 'le mariage', 'la boda', 'Masculino. También el matrimonio.'),
-    W('u10-w-cadeau', 'le cadeau', 'el regalo', 'En plural, les cadeaux.'),
-    W('u10-w-inviter', 'inviter', 'invitar', '«Je t’invite»: también quiere decir que pagas tú.'),
-    W('u10-w-boitedenuit', 'la boîte de nuit', 'la discoteca', 'En la calle, «la boîte».'),
-    W('u10-w-exposition', 'l’exposition', 'la exposición', 'Femenino: «une exposition», o «une expo».'),
-    W('u10-w-spectacle', 'le spectacle', 'el espectáculo'),
-    W('u10-w-balade', 'la balade', 'el paseo', '«Faire une balade»: dar un paseo.'),
+    W('u10-w-monter', 'monter', 'subir', 'v.', 'Con être: «je suis monté(e)».'),
+    W('u10-w-descendre', 'descendre', 'bajar', 'v.', 'Con être: «je suis descendu(e)».'),
+    W('u10-w-entrer', 'entrer', 'entrar', 'v.', 'Con être: «je suis entré(e)».'),
+    W('u10-w-sortir', 'sortir', 'salir', 'v.', 'Con être: «je suis sorti(e)».'),
+    W('u10-w-arriver', 'arriver', 'llegar', 'v.', 'Con être: «je suis arrivé(e)».'),
+    W('u10-w-partir', 'partir', 'irse', 'v.', 'Con être: «je suis parti(e)».'),
+    W('u10-w-naitre', 'naître', 'nacer', 'v.', 'Con être: «je suis né(e) en 1998».'),
+    W('u10-w-mourir', 'mourir', 'morir', 'v.', 'Con être: «il est mort».'),
+    W('u10-w-tomber', 'tomber', 'caerse', 'v.', 'Con être: «je suis tombé(e)».'),
+    W('u10-w-retourner', 'retourner', 'volver (a un lugar)', 'v.', 'Con être: «je suis retourné(e) à Lyon».'),
+    W('u10-w-fete', 'la fête', 'la fiesta', 'n.', '«Faire la fête»: irse de fiesta.'),
+    W('u10-w-anniversaire', 'l’anniversaire', 'el cumpleaños', 'n.', 'Masculino: «Joyeux anniversaire !».'),
+    W('u10-w-concert', 'le concert', 'el concierto', 'n.'),
+    W('u10-w-mariage', 'le mariage', 'la boda', 'n.', 'Masculino. También el matrimonio.'),
+    W('u10-w-cadeau', 'le cadeau', 'el regalo', 'n.', 'En plural, les cadeaux.'),
+    W('u10-w-inviter', 'inviter', 'invitar', 'v.', '«Je t’invite»: también quiere decir que pagas tú.'),
+    W('u10-w-boitedenuit', 'la boîte de nuit', 'la discoteca', 'n.', 'En la calle, «la boîte».'),
+    W('u10-w-exposition', 'l’exposition', 'la exposición', 'n.', 'Femenino: «une exposition», o «une expo».'),
+    W('u10-w-spectacle', 'le spectacle', 'el espectáculo', 'n.'),
+    W('u10-w-balade', 'la balade', 'el paseo', 'n.', '«Faire une balade»: dar un paseo.'),
   ],
   respond: {
     'u10-l1': [
-      { npc: L('Tu es allé où ce week-end ?', '¿Adónde fuiste este fin de semana?', F('Tu es allée où ce week-end ?')), answer: 'u10-suisalle', wrong: ['u6-jevais', 'u8-jevais'] },
+      { npc: L('Tu es allé où ce week-end ?', '¿Adónde fuiste este fin de semana?'), answer: 'u10-suisalle', wrong: ['u6-jevais', 'u8-jevais'] },
       {
         context: 'Te preguntan por tu hermana, que ya no está en casa.',
         npc: L('Ta sœur est là ?', '¿Está tu hermana?'),
@@ -59,7 +59,7 @@ const text: LineText = {
       { context: 'Anoche fuiste al cine y te encantó.', npc: L('Tu as fait quoi hier soir ?', '¿Qué hiciste anoche?'), answer: 'u10-film', wrong: ['u10-promene', 'u8-cinema'] },
     ],
     'u10-l3': [
-      { context: 'Ayer no saliste de casa.', npc: L('Tu es sorti hier ?', '¿Saliste ayer?', F('Tu es sortie hier ?')), answer: 'u10-hier', wrong: ['u7-jeleprends', 'u8-reste'] },
+      { context: 'Ayer no saliste de casa.', npc: L('Tu es sorti hier ?', '¿Saliste ayer?'), answer: 'u10-hier', wrong: ['u7-jeleprends', 'u8-reste'] },
       { npc: L('Tu es en France depuis quand ?', '¿Desde cuándo estás en Francia?'), answer: 'u10-ilya', wrong: ['u10-semaine', 'u4-vingtcinq'] },
     ],
     'u10-l4': [
@@ -73,22 +73,14 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u10-passorti': { fr: 'Chuis pas sorti .', note: 'Je suis se queda en «chuis» [ʃɥi] y el ne desaparece. Lo oirás a todas horas: chuis fatigué, chuis là.' },
-    'u10-ilnyapersonne': { fr: 'Y a personne .', note: 'Il y a se reduce a «y a» [ja], y sin ne: y a personne, y a rien.' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u10-suisalle': F('Je {suis|ai|es} allée à Bordeaux .', undefined, { note: 'Unos pocos verbos, casi todos de movimiento, forman el passé composé con être: aller, venir, partir, arriver, rester, sortir… Je suis allée: «fui» o «he ido». Con être, el participio concuerda: allée, con otra e.' }),
-    'u10-promene': F('Je me suis promenée au bord de la mer .', undefined, { note: 'Los verbos pronominales también van con être: je me suis levée, je me suis promenée. Au bord de: «a la orilla de».' }),
-    'u10-hier': F('Hier , je suis restée à la maison .', undefined, { note: 'Rester también va con être. En masculino, resté.' }),
-    'u10-ilya': F('Je suis venue en France il y a deux ans .', undefined, { note: 'Il y a + tiempo es «hace»: il y a deux ans, il y a une semaine. Venir, venue, con être.' }),
-    'u10-passorti': F('Je ne suis pas {sortie|sortir|sors} .', undefined, { note: 'Con être, ne… pas rodea a être: je ne suis pas sortie. Sortir (salir) también va con être.', oral: { fr: 'Chuis pas sortie .', note: 'Je suis se queda en «chuis» [ʃɥi] y el ne desaparece. Lo oirás a todas horas: chuis fatiguée, chuis là.' } }),
+    'u10-passorti': { en: 'Chuis pas sorti .', note: 'Je suis se queda en «chuis» [ʃɥi] y el ne desaparece. Lo oirás a todas horas: chuis fatigué, chuis là.' },
+    'u10-ilnyapersonne': { en: 'Y a personne .', note: 'Il y a se reduce a «y a» [ja], y sin ne: y a personne, y a rien.' },
   },
   turns: {
     'u10-c': [
       { npc: L('Salut ! Tu as passé un bon week-end ?', '¡Hola! ¿Pasaste un buen fin de semana?') },
-      { me: { answer: L('Oui , super ! Je suis allé à Bordeaux .', '¡Sí, genial! Fui a Burdeos.', F('Oui , super ! Je suis allée à Bordeaux .')), wrong: ['u8-jevais', 'u5-commence'], phrase: 'u10-suisalle' } },
-      { npc: L('Ah , génial ! Tu es arrivé quand ?', '¡Ah, genial! ¿Cuándo llegaste?', F('Ah , génial ! Tu es arrivée quand ?')) },
+      { me: { answer: L('Oui , super ! Je suis allé à Bordeaux .', '¡Sí, genial! Fui a Burdeos.'), wrong: ['u8-jevais', 'u5-commence'], phrase: 'u10-suisalle' } },
+      { npc: L('Ah , génial ! Tu es arrivé quand ?', '¡Ah, genial! ¿Cuándo llegaste?') },
       { me: { answer: 'u10-arrives', wrong: ['u10-ilya', 'u8-tuvasfaire'] } },
       { npc: L('Et qu’est-ce que vous avez fait là-bas ?', '¿Y qué hicisteis allí?') },
       { me: { answer: 'u10-mange', wrong: ['u9-billet', 'u10-rentre'] } },

@@ -64,14 +64,29 @@ export function inkFor(color: string, theme: Theme): string {
 export const textOn = (background: string) => (contrastRatio(LIGHT_TEXT, background) >= MIN_CONTRAST ? LIGHT_TEXT : DARK_TEXT);
 
 /**
- * Variables CSS de una línea: su color (--unit), el del texto encima (--on-unit) y el
+ * El color de una línea como fondo de un texto: el mismo si con blanco o con tinta se lee; si
+ * no (el marrón de la Bakerloo), oscurecido lo justo para que el blanco se lea. La línea en
+ * sí (bordes, trazos) sigue con su color real.
+ */
+export function fillFor(color: string): string {
+  if (contrastRatio(textOn(color), color) >= MIN_CONTRAST) return color;
+  for (let step = 1; step <= 50; step++) {
+    const c = mix(color, '#000000', step / 50);
+    if (contrastRatio(LIGHT_TEXT, c) >= MIN_CONTRAST) return c;
+  }
+  return '#000000';
+}
+
+/**
+ * Variables CSS de una línea: su color (--unit), ese color como fondo de texto (--unit-fill), el
+ * del texto encima (--on-unit) y el
  * color para escribir con él en cada tema (--unit-ink-light/dark, que styles.css
  * convierte en --unit-text según el tema activo).
  * Si el color no es un hex (p. ej. `var(--shu)`), todo se queda con lo del tema.
  */
 export function unitVars(color: string): CSSProperties {
   const vars: Record<string, string> = HEX.test(color)
-    ? { '--unit': color, '--on-unit': textOn(color), '--unit-ink-light': inkFor(color, 'light'), '--unit-ink-dark': inkFor(color, 'dark') }
+    ? { '--unit': color, '--unit-fill': fillFor(color), '--on-unit': textOn(fillFor(color)), '--unit-ink-light': inkFor(color, 'light'), '--unit-ink-dark': inkFor(color, 'dark') }
     : { '--unit': color };
   return vars as CSSProperties;
 }

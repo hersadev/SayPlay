@@ -4,14 +4,14 @@ import type { Exercise, Phrase } from '../types';
 import { sample, shuffle, type Rng } from './random';
 
 export interface CuriosityBuildOptions {
-  /** Hay voz francesa: se añaden ejercicios de escucha. */
+  /** Hay voz inglesa: se añaden ejercicios de escucha. */
   audio: boolean;
   rng?: Rng;
 }
 
 /** Las palabras de una curiosidad como frases de una sola ficha (con id para el repaso). */
 export const curiosityPhrases = (c: Curiosity): Phrase[] =>
-  c.words.map((w, i) => ({ id: curiosityStatId(c.id, i), tokens: [{ fr: w.fr }], es: w.es }));
+  c.words.map((w, i) => ({ id: curiosityStatId(c.id, i), tokens: [{ en: w.en }], es: w.es }));
 
 /** Palabras para opciones incorrectas: primero las de la misma curiosidad, luego el resto. */
 function others(target: Phrase, own: Phrase[], n: number, rng: Rng): Phrase[] {
@@ -19,8 +19,8 @@ function others(target: Phrase, own: Phrase[], n: number, rng: Rng): Phrase[] {
   const out: Phrase[] = [];
   for (const p of [...shuffle(own, rng), ...rest]) {
     if (out.length >= n) break;
-    const fr = p.tokens[0].fr;
-    if (p.id === target.id || p.es === target.es || fr === target.tokens[0].fr || out.some((o) => o.es === p.es || o.tokens[0].fr === fr)) continue;
+    const en = p.tokens[0].en;
+    if (p.id === target.id || p.es === target.es || en === target.tokens[0].en || out.some((o) => o.es === p.es || o.tokens[0].en === en)) continue;
     out.push(p);
   }
   return out;
@@ -28,7 +28,7 @@ function others(target: Phrase, own: Phrase[], n: number, rng: Rng): Phrase[] {
 
 /**
  * Práctica de una curiosidad: presenta cada palabra con una comprobación rápida, la
- * practica en orden variado (elegir en francés, escuchar, verdadero o falso) y
+ * practica en orden variado (elegir en inglés, escuchar, verdadero o falso) y
  * termina uniendo parejas.
  */
 export function buildCuriosityPractice(c: Curiosity, opts: CuriosityBuildOptions): Exercise[] {
@@ -44,7 +44,7 @@ export function buildCuriosityPractice(c: Curiosity, opts: CuriosityBuildOptions
   const practice: Exercise[] = [];
   for (const p of sample(own, 2, rng)) {
     const options = shuffle([p, ...others(p, own, 2, rng)], rng);
-    practice.push({ type: 'pickFrench', es: p.es, options, answer: options.indexOf(p), phraseId: p.id });
+    practice.push({ type: 'pickEnglish', es: p.es, options, answer: options.indexOf(p), phraseId: p.id });
   }
   if (opts.audio)
     for (const p of sample(own, 2, rng)) {
@@ -55,7 +55,7 @@ export function buildCuriosityPractice(c: Curiosity, opts: CuriosityBuildOptions
   const fake = rng() < 0.5 ? others(tf, own, 1, rng)[0] : undefined;
   practice.push({ type: 'trueFalse', line: tf, es: fake ? fake.es : tf.es, answer: !fake, phraseId: tf.id });
 
-  const pairs: Exercise = { type: 'match', pairs: shuffle(own, rng).map((p) => ({ fr: p, es: p.es, phraseId: p.id })) };
+  const pairs: Exercise = { type: 'match', pairs: shuffle(own, rng).map((p) => ({ en: p, es: p.es, phraseId: p.id })) };
   return [...intro, ...shuffle(practice, rng), pairs];
 }
 
@@ -75,5 +75,5 @@ export function curiosityReviewExercise(id: string, opts: CuriosityBuildOptions)
   const options = shuffle([p, ...others(p, own, 2, rng)], rng);
   return kind === 'listen'
     ? { type: 'listen', line: p, options, answer: options.indexOf(p), phraseId: p.id }
-    : { type: 'pickFrench', es: p.es, options, answer: options.indexOf(p), phraseId: p.id };
+    : { type: 'pickEnglish', es: p.es, options, answer: options.indexOf(p), phraseId: p.id };
 }

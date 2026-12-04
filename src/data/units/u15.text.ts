@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -23,26 +23,26 @@ const text: LineText = {
     P('u15-volontiers', 'Oui , volontiers ! C’est gentil .', '¡Sí, con mucho gusto! Qué amable', 'Volontiers es «con mucho gusto»: la forma de aceptar. Avec plaisir significa lo mismo.', ['Oui , avec plaisir ! C’est gentil .']),
     P('u15-desole', 'Désolé , je ne peux pas , je {dois|doit|devez} travailler .', 'Lo siento, no puedo, tengo que trabajar', 'Para decir que no: désolé (désolée si lo dice una mujer), je ne peux pas y una razón con devoir. Se suele añadir: une autre fois ?', ['Désolée , je ne peux pas , je dois travailler .']),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u15-w-avenir', 'l’avenir', 'el futuro', 'Masculino: «à l’avenir», en el futuro.'),
-    W('u15-w-permisdeconduire', 'le permis de conduire', 'el carné de conducir', 'En la calle, «le permis».'),
-    W('u15-w-diplome', 'le diplôme', 'el título', '«J’ai un diplôme d’ingénieur».'),
-    W('u15-w-fac', 'la fac', 'la universidad', 'Abreviatura de «la faculté», que es como se dice en la calle.'),
-    W('u15-w-stage', 'le stage', 'las prácticas', 'Masculino y singular: «je fais un stage».'),
-    W('u15-w-entreprise', 'l’entreprise', 'la empresa', 'Femenino: «une entreprise».'),
-    W('u15-w-salaire', 'le salaire', 'el sueldo'),
-    W('u15-w-patron', 'le patron', 'el jefe', 'En femenino, la patronne.'),
-    W('u15-w-gagner', 'gagner', 'ganar', 'Dinero o un partido: «gagner sa vie», ganarse la vida.'),
-    W('u15-w-economiser', 'économiser', 'ahorrar'),
-    W('u15-w-monde', 'le monde', 'el mundo', '«Il y a du monde»: hay mucha gente.'),
-    W('u15-w-etranger', 'l’étranger', 'el extranjero', 'Masculino: «partir à l’étranger», irse al extranjero.'),
-    W('u15-w-montagne', 'la montagne', 'la montaña'),
-    W('u15-w-mer', 'la mer', 'el mar', 'Femenino, al revés que en español. Suena igual que mère.'),
-    W('u15-w-ile', 'l’île', 'la isla', 'Femenino: «une île».'),
-    W('u15-w-tourdumonde', 'le tour du monde', 'la vuelta al mundo'),
-    W('u15-w-vie', 'la vie', 'la vida'),
-    W('u15-w-reussir', 'réussir', 'tener éxito', '«Réussir un examen»: aprobarlo.'),
-    W('u15-w-rever', 'rêver', 'soñar', '«Rêver de quelque chose»: soñar con algo.'),
-    W('u15-w-devenir', 'devenir', 'llegar a ser', 'Con être en pasado: «il est devenu médecin».'),
+    W('u15-w-avenir', 'l’avenir', 'el futuro', 'n.', 'Masculino: «à l’avenir», en el futuro.'),
+    W('u15-w-permisdeconduire', 'le permis de conduire', 'el carné de conducir', 'n.', 'En la calle, «le permis».'),
+    W('u15-w-diplome', 'le diplôme', 'el título', 'n.', '«J’ai un diplôme d’ingénieur».'),
+    W('u15-w-fac', 'la fac', 'la universidad', 'n.', 'Abreviatura de «la faculté», que es como se dice en la calle.'),
+    W('u15-w-stage', 'le stage', 'las prácticas', 'n.', 'Masculino y singular: «je fais un stage».'),
+    W('u15-w-entreprise', 'l’entreprise', 'la empresa', 'n.', 'Femenino: «une entreprise».'),
+    W('u15-w-salaire', 'le salaire', 'el sueldo', 'n.'),
+    W('u15-w-patron', 'le patron', 'el jefe', 'n.', 'En femenino, la patronne.'),
+    W('u15-w-gagner', 'gagner', 'ganar', 'v.', 'Dinero o un partido: «gagner sa vie», ganarse la vida.'),
+    W('u15-w-economiser', 'économiser', 'ahorrar', 'v.'),
+    W('u15-w-monde', 'le monde', 'el mundo', 'n.', '«Il y a du monde»: hay mucha gente.'),
+    W('u15-w-etranger', 'l’étranger', 'el extranjero', 'n.', 'Masculino: «partir à l’étranger», irse al extranjero.'),
+    W('u15-w-montagne', 'la montagne', 'la montaña', 'n.'),
+    W('u15-w-mer', 'la mer', 'el mar', 'n.', 'Femenino, al revés que en español. Suena igual que mère.'),
+    W('u15-w-ile', 'l’île', 'la isla', 'n.', 'Femenino: «une île».'),
+    W('u15-w-tourdumonde', 'le tour du monde', 'la vuelta al mundo', 'n.'),
+    W('u15-w-vie', 'la vie', 'la vida', 'n.'),
+    W('u15-w-reussir', 'réussir', 'tener éxito', 'v.', '«Réussir un examen»: aprobarlo.'),
+    W('u15-w-rever', 'rêver', 'soñar', 'v.', '«Rêver de quelque chose»: soñar con algo.'),
+    W('u15-w-devenir', 'devenir', 'llegar a ser', 'v.', 'Con être en pasado: «il est devenu médecin».'),
   ],
   respond: {
     'u15-l1': [
@@ -68,14 +68,9 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u15-libre': { fr: 'T’es libre samedi soir ?', note: 'Tu es se queda en «t’es»: tu pierde la u delante de vocal.' },
-    'u15-volontiers': { fr: 'Ouais , volontiers ! C’est gentil .', note: 'Entre amigos, oui suena muchas veces «ouais» [wɛ]. No lo escribas en un examen.' },
-    'u15-desole': { fr: 'Désolé , je peux pas , je dois travailler .', note: 'Sin ne: je peux pas. Muchas veces incluso «j’peux pas».' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u15-serai': F(null, 'Algún día seré médica'),
-    'u15-desole': F('Désolée , je ne peux pas , je {dois|doit|devez} travailler .', undefined, { note: 'Para decir que no: désolée (désolé si lo dice un hombre), je ne peux pas y una razón con devoir. Se suele añadir: une autre fois ?' }),
+    'u15-libre': { en: 'T’es libre samedi soir ?', note: 'Tu es se queda en «t’es»: tu pierde la u delante de vocal.' },
+    'u15-volontiers': { en: 'Ouais , volontiers ! C’est gentil .', note: 'Entre amigos, oui suena muchas veces «ouais» [wɛ]. No lo escribas en un examen.' },
+    'u15-desole': { en: 'Désolé , je peux pas , je dois travailler .', note: 'Sin ne: je peux pas. Muchas veces incluso «j’peux pas».' },
   },
   turns: {
     'u15-c': [

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -20,26 +20,26 @@ const text: LineText = {
     P('u17-teletravail', 'Est-ce qu’il serait possible de faire du télétravail ?', '¿Sería posible teletrabajar?', 'Le télétravail: el teletrabajo. Il serait possible de… es una forma muy cortés de pedir algo.'),
     P('u17-merci', 'Merci de m’avoir reçu .', 'Gracias por recibirme', 'Merci de + infinitivo pasado (avoir reçu): gracias por haber… Reçu es el participio de recevoir.', ['Merci de m’avoir reçue .']),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u17-w-poste', 'le poste', 'el puesto (de trabajo)', 'Correos es la poste, en femenino.'),
-    W('u17-w-entretien', 'l’entretien', 'la entrevista (de trabajo)', 'Masculino: un entretien d’embauche.'),
-    W('u17-w-contrat', 'le contrat', 'el contrato'),
-    W('u17-w-cdi', 'le CDI', 'el contrato indefinido', 'Contrat à durée indéterminée. El temporal es le CDD (durée déterminée).'),
-    W('u17-w-embaucher', 'embaucher', 'contratar'),
-    W('u17-w-chomage', 'le chômage', 'el paro', 'Être au chômage: estar en el paro.'),
-    W('u17-w-candidature', 'la candidature', 'la candidatura'),
-    W('u17-w-demissionner', 'démissionner', 'dimitir, dejar el trabajo'),
-    W('u17-w-licencier', 'licencier', 'despedir (del trabajo)'),
-    W('u17-w-smic', 'le Smic', 'el salario mínimo', 'Salaire minimum interprofessionnel de croissance.'),
-    W('u17-w-formation', 'la formation', 'la formación'),
-    W('u17-w-competences', 'les compétences', 'las competencias, las habilidades', 'Femenino plural: une compétence.'),
-    W('u17-w-lettre', 'la lettre de motivation', 'la carta de presentación'),
-    W('u17-w-candidat', 'le candidat', 'el candidato', 'Femenino: la candidate.'),
-    W('u17-w-bac', 'le bac', 'el bachillerato', 'Le baccalauréat, el examen al final del instituto. Bac + 3: tres años de estudios tras el bac.'),
-    W('u17-w-niveau', 'le niveau', 'el nivel'),
-    W('u17-w-bilingue', 'bilingue', 'bilingüe', 'Igual en masculino y en femenino.'),
-    W('u17-w-metier', 'le métier', 'el oficio, la profesión'),
-    W('u17-w-master', 'le master', 'el máster'),
-    W('u17-w-carriere', 'la carrière', 'la carrera profesional', 'La carrera universitaria son les études.'),
+    W('u17-w-poste', 'le poste', 'el puesto (de trabajo)', 'n.', 'Correos es la poste, en femenino.'),
+    W('u17-w-entretien', 'l’entretien', 'la entrevista (de trabajo)', 'n.', 'Masculino: un entretien d’embauche.'),
+    W('u17-w-contrat', 'le contrat', 'el contrato', 'n.'),
+    W('u17-w-cdi', 'le CDI', 'el contrato indefinido', 'n.', 'Contrat à durée indéterminée. El temporal es le CDD (durée déterminée).'),
+    W('u17-w-embaucher', 'embaucher', 'contratar', 'v.'),
+    W('u17-w-chomage', 'le chômage', 'el paro', 'n.', 'Être au chômage: estar en el paro.'),
+    W('u17-w-candidature', 'la candidature', 'la candidatura', 'n.'),
+    W('u17-w-demissionner', 'démissionner', 'dimitir, dejar el trabajo', 'v.'),
+    W('u17-w-licencier', 'licencier', 'despedir (del trabajo)', 'v.'),
+    W('u17-w-smic', 'le Smic', 'el salario mínimo', 'n.', 'Salaire minimum interprofessionnel de croissance.'),
+    W('u17-w-formation', 'la formation', 'la formación', 'n.'),
+    W('u17-w-competences', 'les compétences', 'las competencias, las habilidades', 'n.', 'Femenino plural: une compétence.'),
+    W('u17-w-lettre', 'la lettre de motivation', 'la carta de presentación', 'n.'),
+    W('u17-w-candidat', 'le candidat', 'el candidato', 'n.', 'Femenino: la candidate.'),
+    W('u17-w-bac', 'le bac', 'el bachillerato', 'n.', 'Le baccalauréat, el examen al final del instituto. Bac + 3: tres años de estudios tras el bac.'),
+    W('u17-w-niveau', 'le niveau', 'el nivel', 'n.'),
+    W('u17-w-bilingue', 'bilingue', 'bilingüe', 'adj.', 'Igual en masculino y en femenino.'),
+    W('u17-w-metier', 'le métier', 'el oficio, la profesión', 'n.'),
+    W('u17-w-master', 'le master', 'el máster', 'n.'),
+    W('u17-w-carriere', 'la carrière', 'la carrera profesional', 'n.', 'La carrera universitaria son les études.'),
   ],
   respond: {
     'u17-l1': [
@@ -58,12 +58,6 @@ const text: LineText = {
       { context: 'Al final de la entrevista, te preguntan si tienes dudas.', npc: L('Vous avez des questions ?', '¿Tiene alguna pregunta?'), answer: 'u17-teletravail', wrong: ['u17-point', 'u16-tombe'] },
       { context: 'Te despides de la entrevistadora.', npc: L('Nous vous appellerons la semaine prochaine .', 'Le llamaremos la semana que viene.'), answer: 'u17-merci', wrong: ['u17-horaires', 'u17-depuis'] },
     ],
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u17-postuler': F('Je voudrais postuler pour le poste de vendeuse .', 'Querría presentarme al puesto de vendedora'),
-    'u17-qualites': F('Je suis sérieuse et j’aime travailler en équipe .', 'Soy seria y me gusta trabajar en equipo'),
-    'u17-merci': F('Merci de m’avoir reçue .', undefined, { note: 'Merci de + infinitivo pasado (avoir reçu): gracias por haber… Reçu es el participio de recevoir; concuerda con m’, que va delante: reçue.' }),
   },
   turns: {
     'u17-c': [

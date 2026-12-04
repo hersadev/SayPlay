@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { frText } from '../data/line';
-import { accentSlip, matchesLine, spokenMatches } from '../engine/answer';
+import { enText } from '../data/line';
+import { matchesLine, spellingSlip, spokenMatches } from '../engine/answer';
 import { shuffle } from '../engine/random';
 import { sfx } from '../services/feedback';
 import { scrollAboveFooter } from '../services/scroll';
@@ -8,11 +8,10 @@ import { recognitionMessage, recognitionSupported, recognize, RecognitionError }
 import { speakLine, speakToken, whenQuiet } from '../services/speech';
 import { useStore } from '../state/store';
 import type { Exercise, Line, Token, Voice } from '../types';
-import { TENSE_LABEL } from '../data/verbs';
-import { ConjTable } from './ConjTable';
-import { FrLine, SpeakButton, SpeakerIcon } from './ui';
+import { tenseLabel } from '../engine/conjugation';
+import { ConjTable, VerbParts } from './ConjTable';
+import { EnLine, SpeakButton, SpeakerIcon, WordInfo } from './ui';
 import { SpokenNote } from './SpokenNote';
-import { AccentKeys, insertAtCursor } from './AccentKeys';
 
 type Of<T extends Exercise['type']> = Extract<Exercise, { type: T }>;
 
@@ -58,10 +57,11 @@ export function IntroEx({ ex }: ExerciseProps<'intro'>) {
   return (
     <div className="ex ex-intro">
       {/* Las palabras sueltas (vocabulario y curiosidades) son una sola ficha, sin puntuación. */}
-      <div className="ex-kicker"><span className="kicker-tag">Nouveau</span> {ex.phrase.tokens.length === 1 ? 'Palabra nueva' : 'Frase nueva'}</div>
+      <div className="ex-kicker"><span className="kicker-tag">New</span> {ex.phrase.tokens.length === 1 ? 'Palabra nueva' : 'Frase nueva'}</div>
       <div className="intro-card">
         <SpeakButton line={ex.phrase} big />
-        <FrLine line={ex.phrase} size="xl" />
+        <EnLine line={ex.phrase} size="xl" />
+        <WordInfo pos={ex.phrase.pos} stress={ex.phrase.stress} />
         <div className="intro-es">{ex.phrase.es}</div>
         {ex.phrase.note && <p className="intro-note">💡 {ex.phrase.note}</p>}
         <SpokenNote phrase={ex.phrase} />
@@ -77,7 +77,7 @@ export function PickMeaningEx({ ex, locked, value, onChange }: ExerciseProps<'pi
       <h2 className="ex-title">¿Qué significa?</h2>
       <div className="prompt-line">
         <SpeakButton line={ex.line} />
-        <FrLine line={ex.line} size="lg" />
+        <EnLine line={ex.line} size="lg" />
       </div>
       <div className="opts">
         {ex.options.map((o) => (
@@ -90,14 +90,14 @@ export function PickMeaningEx({ ex, locked, value, onChange }: ExerciseProps<'pi
   );
 }
 
-function FrOptions({ options, answer, value, locked, onChange, speakOnTap = true }: { options: Line[]; answer: number; value: unknown; locked: boolean; onChange: (v: unknown) => void; speakOnTap?: boolean }) {
+function EnOptions({ options, answer, value, locked, onChange, speakOnTap = true }: { options: Line[]; answer: number; value: unknown; locked: boolean; onChange: (v: unknown) => void; speakOnTap?: boolean }) {
   return (
     <div className="opts">
       {options.map((o, i) => (
         <button
-          key={frText(o)}
+          key={enText(o)}
           type="button"
-          className={optionClass(i, value, answer, locked) + ' opt-fr'}
+          className={optionClass(i, value, answer, locked) + ' opt-en'}
           aria-pressed={isPicked(i, value)}
           disabled={locked}
           onClick={() => {
@@ -106,20 +106,20 @@ function FrOptions({ options, answer, value, locked, onChange, speakOnTap = true
             onChange(i);
           }}
         >
-          <FrLine line={o} />
+          <EnLine line={o} />
         </button>
       ))}
     </div>
   );
 }
 
-export function PickFrenchEx({ ex, locked, value, onChange }: ExerciseProps<'pickFrench'>) {
+export function PickEnglishEx({ ex, locked, value, onChange }: ExerciseProps<'pickEnglish'>) {
   return (
     <div className="ex">
       <h2 className="ex-title">¿Cómo se dice?</h2>
       <p className="prompt-es">«{ex.es}»</p>
       <p className="tap-hint">Al tocar una opción, la oirás.</p>
-      <FrOptions options={ex.options} answer={ex.answer} value={value} locked={locked} onChange={onChange} />
+      <EnOptions options={ex.options} answer={ex.answer} value={value} locked={locked} onChange={onChange} />
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function ListenEx({ ex, locked, value, onChange, onSkipAudio }: ExerciseP
           🐢
         </button>
       </div>
-      <FrOptions options={ex.options} answer={ex.answer} value={value} locked={locked} onChange={onChange} speakOnTap={false} />
+      <EnOptions options={ex.options} answer={ex.answer} value={value} locked={locked} onChange={onChange} speakOnTap={false} />
       {!locked && onSkipAudio && (
         <button type="button" className="skip-audio" onClick={onSkipAudio}>
           <MutedIcon /> No puedo escuchar ahora
@@ -167,9 +167,9 @@ export function PairEx({ ex, locked, value, onChange, onSkipAudio }: ExercisePro
       <div className="opts">
         {ex.options.map((o, i) => (
           <button
-            key={o.line.tokens[0].fr}
+            key={o.line.tokens[0].en}
             type="button"
-            className={optionClass(i, value, ex.answer, locked).replace(' dim', '') + ' opt-fr'}
+            className={optionClass(i, value, ex.answer, locked).replace(' dim', '') + ' opt-en'}
             aria-pressed={isPicked(i, value)}
             onClick={() => {
               // Corregido, sirve para oír cada opción y compararlas.
@@ -178,10 +178,10 @@ export function PairEx({ ex, locked, value, onChange, onSkipAudio }: ExercisePro
               onChange(i);
             }}
           >
-            <span lang="fr" className="pair-fr">{o.line.tokens[0].fr}</span>
+            <span lang="en" className="pair-en">{o.line.tokens[0].en}</span>
             {locked && (
               <span className="opt-es">
-                <span lang="fr" className="pair-ipa">{o.ipa}</span> · {o.line.es}
+                <span lang="en" className="pair-ipa">{o.ipa}</span> · {o.line.es}
               </span>
             )}
           </button>
@@ -232,7 +232,7 @@ export function BuildEx({ ex, locked, value, onChange, onSkipAudio }: ExercisePr
     emit();
   };
 
-  const TileView = ({ t }: { t: Token }) => <span lang="fr">{t.fr}</span>;
+  const TileView = ({ t }: { t: Token }) => <span lang="en">{t.en}</span>;
 
   return (
     <div className="ex">
@@ -292,7 +292,7 @@ export function TrueFalseEx({ ex, locked, value, onChange }: ExerciseProps<'true
       <h2 className="ex-title">¿Verdadero o falso?</h2>
       <div className="prompt-line">
         <SpeakButton line={ex.line} />
-        <FrLine line={ex.line} size="lg" />
+        <EnLine line={ex.line} size="lg" />
       </div>
       <div className="tf-card">
         <span className="tf-eq" aria-hidden="true">=</span>
@@ -310,13 +310,13 @@ export function TrueFalseEx({ ex, locked, value, onChange }: ExerciseProps<'true
 }
 
 export function FillEx({ ex, locked, value, onChange }: ExerciseProps<'fill'>) {
-  const answer = ex.line.tokens[ex.blank].fr;
+  const answer = ex.line.tokens[ex.blank].en;
   return (
     <div className="ex">
       <h2 className="ex-title">Completa el hueco</h2>
       <p className="prompt-es">«{ex.line.es}»</p>
       <div className="prompt-line center">
-        <FrLine line={ex.line} size="lg" blank={ex.blank} blankValue={(value as string) ?? null} />
+        <EnLine line={ex.line} size="lg" blank={ex.blank} blankValue={(value as string) ?? null} />
       </div>
       <div className="opts opts-row opts-wrap">
         {ex.options.map((o) => (
@@ -328,11 +328,11 @@ export function FillEx({ ex, locked, value, onChange }: ExerciseProps<'fill'>) {
             disabled={locked}
             onClick={() => {
               sfx.tap();
-              speakToken({ fr: o });
+              speakToken({ en: o });
               onChange(o);
             }}
           >
-            <span lang="fr">{o}</span>
+            <span lang="en">{o}</span>
           </button>
         ))}
       </div>
@@ -398,11 +398,11 @@ export function MatchEx({ ex, onChange, onMistake }: ExerciseProps<'match'>) {
               aria-pressed={selL === i}
               disabled={done.has(i)}
               onClick={() => {
-                speakLine(ex.pairs[i].fr);
+                speakLine(ex.pairs[i].en);
                 setSelL(i);
               }}
             >
-              <FrLine line={ex.pairs[i].fr} size="sm" />
+              <EnLine line={ex.pairs[i].en} size="sm" />
             </button>
           ))}
         </div>
@@ -432,20 +432,20 @@ export function RespondEx({ ex, locked, value, onChange }: ExerciseProps<'respon
         <div className="msg npc">
           <span className="avatar">🙂</span>
           <button type="button" className="bubble" onClick={() => { speakLine(ex.npc, { voice: 'm' }); setShowEs((s) => !s); }}>
-            <FrLine line={ex.npc} />
+            <EnLine line={ex.npc} />
             {(showEs || locked) && <span className="bubble-es">{ex.npc.es}</span>}
           </button>
           <SpeakButton line={ex.npc} voice="m" small />
         </div>
       </div>
       <p className="tap-hint">Toca el bocadillo para ver la traducción.</p>
-      <FrOptions options={ex.options} answer={ex.answer} value={value} locked={locked} onChange={onChange} />
+      <EnOptions options={ex.options} answer={ex.answer} value={value} locked={locked} onChange={onChange} />
     </div>
   );
 }
 
-/** En una conversación, `slip`: lo escribió bien salvo las tildes (vale, pero se avisa). */
-type ChatItem = { who: 'npc' | 'me'; line: Line; slip?: boolean };
+/** En una conversación, `slip`: lo escribió con ortografía americana (vale, pero se avisa de la británica). */
+type ChatItem = { who: 'npc' | 'me'; line: Line; slip?: string[] };
 
 export function ConversationEx({ ex, onChange, onMistake, onProgress }: ExerciseProps<'conversation'>) {
   const conv = ex.conversation;
@@ -501,10 +501,10 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
   }, [log, typing, step, hint]);
 
   /** Tu turno, bien dicho (elegido, escrito o en voz alta): se añade al chat y se sigue. */
-  const say = (line: Line, slip = false) => {
+  const say = (line: Line, slip: string[] = []) => {
     sfx.correct();
     speakLine(line);
-    setLog((l) => [...l, { who: 'me', line, slip }]);
+    setLog((l) => [...l, { who: 'me', line, ...(slip.length ? { slip } : {}) }]);
     setWrong(new Set());
     setHint(null);
     setShowOptions(false);
@@ -568,9 +568,9 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
                 toggleEs(i);
               }}
             >
-              <FrLine line={m.line} />
+              <EnLine line={m.line} />
               {openEs.has(i) && <span className="bubble-es">{m.line.es}</span>}
-              {m.slip && <span className="bubble-slip">Ojo a las tildes: se escribe así.</span>}
+              {m.slip && <span className="bubble-slip">En británico se escribe {m.slip.join(', ')}.</span>}
             </button>
             <SpeakButton line={m.line} voice={m.who === 'npc' ? conv.partner.voice : 'f'} small />
           </div>
@@ -605,8 +605,8 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
             <span key={misses}>{hint ?? ''}</span>
           </p>
           {turn.me.options.map((o, i) => (
-            <button key={frText(o) + step} type="button" className={`opt opt-fr ${wrong.has(i) ? 'wrong shake' : ''}`} disabled={wrong.has(i)} onClick={() => choose(i)}>
-              <FrLine line={o} />
+            <button key={enText(o) + step} type="button" className={`opt opt-en ${wrong.has(i) ? 'wrong shake' : ''}`} disabled={wrong.has(i)} onClick={() => choose(i)}>
+              <EnLine line={o} />
               {wrong.has(i) && <span className="opt-es">{o.es}</span>}
             </button>
           ))}
@@ -639,7 +639,7 @@ function HardTurn({
   hint?: string;
   canSpeak: boolean;
   canWrite: boolean;
-  onRight: (slip: boolean) => void;
+  onRight: (slip: string[]) => void;
   onMiss: () => void;
   onShowOptions: () => void;
 }) {
@@ -662,7 +662,7 @@ function HardTurn({
 
   const send = () => {
     if (!text.trim() || listening) return;
-    if (matchesLine(answer, text)) onRight(accentSlip(answer, text));
+    if (matchesLine(answer, text)) onRight(spellingSlip(answer, text));
     else miss(null);
   };
 
@@ -676,7 +676,7 @@ function HardTurn({
     r.result.then(
       (alts) => {
         setListening(false);
-        if (spokenMatches(answer, alts)) onRight(false);
+        if (spokenMatches(answer, alts)) onRight([]);
         else miss(alts[0] ?? '');
       },
       (err: unknown) => {
@@ -690,7 +690,7 @@ function HardTurn({
   return (
     <div className="conv-choices conv-hard">
       <p className="conv-ask">
-        Tu turno: {canSpeak ? (canWrite ? 'dilo o escríbelo' : 'dilo') : 'escríbelo'} en francés
+        Tu turno: {canSpeak ? (canWrite ? 'dilo o escríbelo' : 'dilo') : 'escríbelo'} en inglés
       </p>
       <p className="prompt-es">«{answer.es}»</p>
       {canSpeak && (
@@ -703,11 +703,11 @@ function HardTurn({
       {listening && <p className="mic-status listening">Te escucho…</p>}
       {canWrite && (
         <div className="conv-write">
-          <FrInput
+          <EnInput
             locked={listening}
             onChange={(v) => setText(typeof v === 'string' ? v : '')}
             placeholder="Tu respuesta…"
-            label="Tu respuesta en francés"
+            label="Tu respuesta en inglés"
             onEnter={send}
             autoFocus={!canSpeak}
           />
@@ -718,7 +718,7 @@ function HardTurn({
       )}
       {heard !== null && (
         <p className="mic-status miss">
-          He entendido «<span lang="fr">{heard}</span>».
+          He entendido «<span lang="en">{heard}</span>».
         </p>
       )}
       {message && <p className="conv-hint" aria-hidden="true">💡 {message}</p>}
@@ -728,7 +728,7 @@ function HardTurn({
       </p>
       {misses >= HARD_TRIES && (
         <p className="conv-solution">
-          Se dice: <FrLine line={answer} />
+          Se dice: <EnLine line={answer} />
         </p>
       )}
       <button type="button" className="skip-audio" onClick={onShowOptions}>
@@ -739,10 +739,10 @@ function HardTurn({
 }
 
 /**
- * Campo para escribir en francés, con las teclas de las tildes debajo. Enter comprueba (pulsa el
- * botón de abajo) o, con `onEnter`, hace lo que se le diga.
+ * Campo para escribir en inglés. Enter comprueba (pulsa el botón de abajo) o, con `onEnter`,
+ * hace lo que se le diga.
  */
-export function FrInput({
+export function EnInput({
   locked,
   onChange,
   placeholder,
@@ -769,47 +769,39 @@ export function FrInput({
     setText(v);
     onChange(v.trim() ? v : null);
   };
-  const insert = (ch: string) => {
-    const el = input.current;
-    if (!el || locked) return;
-    set(insertAtCursor(el, text, ch));
-  };
 
   return (
-    <>
-      <input
-        ref={input}
-        className={`write-input ${short ? 'write-input-short' : ''}`}
-        lang="fr"
-        value={text}
-        disabled={locked}
-        placeholder={placeholder}
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize={short ? 'none' : 'sentences'}
-        spellCheck={false}
-        enterKeyHint="done"
-        aria-label={label}
-        onChange={(e) => set(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
-          e.preventDefault();
-          if (onEnter) return onEnter();
-          document.querySelector<HTMLButtonElement>('.session-foot .btn:not(:disabled)')?.click();
-        }}
-      />
-      <AccentKeys disabled={locked} onInsert={insert} />
-    </>
+    <input
+      ref={input}
+      className={`write-input ${short ? 'write-input-short' : ''}`}
+      lang="en"
+      value={text}
+      disabled={locked}
+      placeholder={placeholder}
+      autoComplete="off"
+      autoCorrect="off"
+      autoCapitalize={short ? 'none' : 'sentences'}
+      spellCheck={false}
+      enterKeyHint="done"
+      aria-label={label}
+      onChange={(e) => set(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+        e.preventDefault();
+        if (onEnter) return onEnter();
+        document.querySelector<HTMLButtonElement>('.session-foot .btn:not(:disabled)')?.click();
+      }}
+    />
   );
 }
 
 export function WriteEx({ ex, locked, onChange }: ExerciseProps<'write'>) {
   return (
     <div className="ex">
-      <h2 className="ex-title">Escríbelo en francés</h2>
+      <h2 className="ex-title">Escríbelo en inglés</h2>
       <p className="prompt-es">«{ex.line.es}»</p>
-      <FrInput locked={locked} onChange={onChange} placeholder="En français…" label="Tu respuesta en francés" />
-      <p className="tap-hint">No importan las mayúsculas ni la puntuación. Si solo fallan las tildes, vale, pero te avisaremos.</p>
+      <EnInput locked={locked} onChange={onChange} placeholder="In English…" label="Tu respuesta en inglés" />
+      <p className="tap-hint">No importan las mayúsculas ni la puntuación, y valen las contracciones (I’m o I am). Si escribes a la americana (color), vale, pero te avisaremos.</p>
     </div>
   );
 }
@@ -819,13 +811,14 @@ export function ConjTableEx({ ex }: ExerciseProps<'conjTable'>) {
   return (
     <div className="ex ex-intro">
       <div className="ex-kicker">
-        <span className="kicker-tag">Conjugaison</span> Verbo nuevo
+        <span className="kicker-tag">Verb</span> Verbo nuevo
       </div>
       <div className="intro-card">
         <div className="conj-head">
-          <span lang="fr" className="conj-inf">{v.inf}</span>
+          <span lang="en" className="conj-inf">{v.inf}</span>
           <span className="intro-es">{v.es}</span>
-          <span className="conj-tense">{TENSE_LABEL[v.tense]}{v.aux ? ` · con ${v.aux}` : ''}</span>
+          <VerbParts verb={v} />
+          <span className="conj-tense">{tenseLabel(v)}</span>
         </div>
         <ConjTable verb={v} />
         <p className="intro-note">💡 {v.note}</p>
@@ -842,19 +835,19 @@ export function ConjugateEx({ ex, locked, value, onChange }: ExerciseProps<'conj
     <div className="ex">
       <h2 className="ex-title">{write ? 'Escribe el verbo conjugado' : 'Conjuga el verbo'}</h2>
       <p className="conj-prompt">
-        <b lang="fr">{ex.verb.inf}</b> · {ex.verb.es} · <span className="conj-tense">{TENSE_LABEL[ex.verb.tense]}</span>
+        <b lang="en">{ex.verb.inf}</b> · {ex.verb.es} · <span className="conj-tense">{tenseLabel(ex.verb)}</span>
       </p>
       <div className="prompt-line center">
-        <span className="frline frline-lg" lang="fr">
+        <span className="enline enline-lg" lang="en">
           {ex.before}
-          {ex.elided ? '' : ' '}
+          {ex.before ? ' ' : ''}
           <span className={`tok tok-blank ${shown ? 'filled' : ''}`}>{shown ?? '\u2003\u2003'}</span>
           {' '}
           {ex.after}
         </span>
       </div>
       {write ? (
-        <FrInput locked={locked} onChange={onChange} placeholder="La forma del verbo…" label={`${ex.verb.inf} conjugado`} short />
+        <EnInput locked={locked} onChange={onChange} placeholder="La forma del verbo…" label={`${ex.verb.inf} conjugado`} short />
       ) : (
         <div className="opts opts-row opts-wrap">
           {ex.options!.map((o) => (
@@ -869,7 +862,7 @@ export function ConjugateEx({ ex, locked, value, onChange }: ExerciseProps<'conj
                 onChange(o);
               }}
             >
-              <span lang="fr">{o}</span>
+              <span lang="en">{o}</span>
             </button>
           ))}
         </div>
@@ -931,7 +924,7 @@ export function SpeakEx({ ex, value, onChange, onSkipMic }: ExerciseProps<'speak
       <h2 className="ex-title">Dilo en voz alta</h2>
       <div className="prompt-line center">
         {audioOn && <SpeakButton line={ex.line} />}
-        <FrLine line={ex.line} size="lg" />
+        <EnLine line={ex.line} size="lg" />
       </div>
       <p className="prompt-es center">«{ex.line.es}»</p>
       <div className="listen-buttons">
@@ -948,10 +941,10 @@ export function SpeakEx({ ex, value, onChange, onSkipMic }: ExerciseProps<'speak
       <p className={`mic-status ${state}`} aria-live="polite">
         {state === 'idle' && !done && (error ?? 'Toca el micrófono y di la frase.')}
         {state === 'listening' && 'Te escucho…'}
-        {state === 'ok' && <>✓ ¡Bien dicho!{heard && <> Has dicho «<span lang="fr">{heard}</span>».</>}</>}
+        {state === 'ok' && <>✓ ¡Bien dicho!{heard && <> Has dicho «<span lang="en">{heard}</span>».</>}</>}
         {state === 'miss' && (
           <>
-            No ha sonado igual. He entendido «<span lang="fr">{heard}</span>». Inténtalo otra vez.
+            No ha sonado igual. He entendido «<span lang="en">{heard}</span>». Inténtalo otra vez.
           </>
         )}
         {state === 'error' && error}
@@ -975,7 +968,7 @@ export function ExerciseView(props: ExerciseProps) {
   switch (ex.type) {
     case 'intro': return <IntroEx {...(props as ExerciseProps<'intro'>)} />;
     case 'pickMeaning': return <PickMeaningEx {...(props as ExerciseProps<'pickMeaning'>)} />;
-    case 'pickFrench': return <PickFrenchEx {...(props as ExerciseProps<'pickFrench'>)} />;
+    case 'pickEnglish': return <PickEnglishEx {...(props as ExerciseProps<'pickEnglish'>)} />;
     case 'listen': return <ListenEx {...(props as ExerciseProps<'listen'>)} />;
     case 'pair': return <PairEx {...(props as ExerciseProps<'pair'>)} />;
     case 'build':
@@ -1018,5 +1011,5 @@ export function MicOffIcon() {
 
 /** Texto para el panel de solución. */
 export function lineSummary(l: Line) {
-  return { fr: frText(l), es: l.es };
+  return { en: enText(l), es: l.es };
 }

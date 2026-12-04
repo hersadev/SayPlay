@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u22.text.ts. */
 export const u22: Unit = {
   id: 'u22',
-  line: 'T1',
+  line: 'Bath',
   title: 'Hipótesis y deseos',
-  titleFr: 'Et si… ?',
+  titleEn: 'Et si… ?',
   description: 'Imagina lo que harías, da consejos y di lo que deseas para ti y para los demás.',
-  color: '#00818a',
+  color: '#A67C3D',
   level: 'B1',
   can: ['Imaginar situaciones con si + imparfait y el condicional', 'Dar un consejo (à ta place…) y proponer un plan', 'Expresar deseos con j’aimerais que + subjuntivo', 'Distinguir la condición real (si + presente) de la imaginada'],
   phrases: [],

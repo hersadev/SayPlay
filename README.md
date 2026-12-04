@@ -6,10 +6,11 @@ de sellos. Se instala como app desde el navegador y funciona sin conexión.
 
 La ruta es un plano del metro de Londres: cada nivel del MCER es una **zona** (de la 1, el A1, a la
 5, el C1), cada unidad una **línea** con el nombre y el color de una línea real (Victoria, Central,
-Jubilee…) y cada lección una **estación**.
+Jubilee…; ver `src/data/tube.ts`) y cada lección una **estación**.
 
-> **Estado:** la app parte del motor de MerciPlay y todavía muestra su contenido de francés, que se
-> irá sustituyendo línea a línea. El plan está en [ROADMAP.md](ROADMAP.md). Mientras tanto, cada push
+> **Estado:** el motor ya está adaptado al inglés (voz `en-GB`, corrección con contracciones y
+> ortografía británica, formas verbales, líneas de Londres), pero el contenido sigue siendo el
+> andamio en francés heredado de MerciPlay, que se irá sustituyendo línea a línea. El plan está en [ROADMAP.md](ROADMAP.md). Mientras tanto, cada push
 > se comprueba y se compila, pero no se publica (ver «Despliegue»).
 
 ```bash

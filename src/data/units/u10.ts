@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u10.text.ts. */
 export const u10: Unit = {
   id: 'u10',
+  line: 'Hammersmith & City',
   title: 'El fin de semana pasado',
-  titleFr: 'Le week-end dernier',
+  titleEn: 'Le week-end dernier',
   description: 'Cuenta adónde fuiste, qué hiciste y cuándo pasó.',
-  color: '#c9910d',
+  color: '#F3A9BB',
   level: 'A2',
   can: ['Contar lo que hice el fin de semana', 'Usar el passé composé con être (aller, partir, rester…)', 'Concordar el participio con être', 'Situar en el pasado: hier, dernier, il y a', 'Decir que no hice nada o no vi a nadie (ne… rien, ne… personne)'],
   phrases: [],

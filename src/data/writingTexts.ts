@@ -7,11 +7,11 @@ import { WRITING, type WritingTask, type WritingText } from './writing';
 
 /** Espacio fino antes de ? ! : ; como se escribe en francés (en el código se escribe uno normal). */
 const nb = (s: string) => s.replace(/ ([?!:;])/g, '\u202f$1');
-const text = (t: WritingText): WritingText => ({ ...t, promptFr: nb(t.promptFr), model: t.model.map(nb) });
+const text = (t: WritingText): WritingText => ({ ...t, promptEn: nb(t.promptEn), model: t.model.map(nb) });
 
 export const WRITING_TEXTS: Record<string, WritingText> = {
   w1: text({
-    promptFr:
+    promptEn:
       'Vous commencez un cours de français. Vous vous présentez aux autres étudiants sur le forum de l’école : votre nom, votre âge, votre nationalité, la ville où vous habitez, votre travail et les langues que vous parlez.',
     prompt:
       'Empiezas un curso de francés. Te presentas a los demás alumnos en el foro de la escuela: tu nombre, tu edad, tu nacionalidad, la ciudad donde vives, tu trabajo y los idiomas que hablas.',
@@ -37,7 +37,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w2: text({
-    promptFr:
+    promptEn:
       'Votre ami français Paul vous demande comment est votre vie en ce moment. Vous lui écrivez un message : vous racontez une journée normale (le matin, l’après-midi et le soir).',
     prompt: 'Tu amigo francés Paul te pregunta qué tal te va la vida. Le escribes un mensaje: le cuentas un día normal (la mañana, la tarde y la noche).',
     checklist: [
@@ -62,7 +62,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w3: text({
-    promptFr:
+    promptEn:
       'Vous écrivez un message à votre amie Camille pour l’inviter samedi. Vous proposez une activité, vous donnez l’heure et le lieu du rendez-vous et vous demandez une réponse.',
     prompt: 'Escribes un mensaje a tu amiga Camille para invitarla el sábado. Propones una actividad, dices la hora y el lugar donde quedáis y le pides que te conteste.',
     checklist: [
@@ -87,7 +87,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w4: text({
-    promptFr:
+    promptEn:
       'Vous êtes en vacances en France. Vous écrivez une carte postale à un ami : vous dites où vous êtes et avec qui, comment sont l’hôtel et le temps, ce que vous avez déjà fait et ce que vous allez faire.',
     prompt:
       'Estás de vacaciones en Francia. Escribes una postal a un amigo: le dices dónde estás y con quién, cómo son el hotel y el tiempo, lo que ya has hecho y lo que vas a hacer.',
@@ -113,7 +113,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w5: text({
-    promptFr:
+    promptEn:
       'Votre amie Julie vous demande dans un e-mail ce que vous avez fait le week-end dernier. Vous lui répondez : vous racontez où vous êtes allé(e), avec qui, ce que vous avez fait et si ça vous a plu.',
     prompt: 'Tu amiga Julie te pregunta en un correo qué hiciste el fin de semana pasado. Le contestas: le cuentas adónde fuiste, con quién, qué hiciste y si te gustó.',
     checklist: [
@@ -139,7 +139,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w6: text({
-    promptFr:
+    promptEn:
       'Vous avez déménagé. Vous écrivez à un ami français pour lui décrire votre nouvel appartement et votre quartier. Vous comparez avec l’ancien et vous l’invitez à venir le voir.',
     prompt: 'Te has mudado. Escribes a un amigo francés para describirle tu piso nuevo y tu barrio. Lo comparas con el anterior y le invitas a venir a verlo.',
     checklist: [
@@ -164,7 +164,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w7: text({
-    promptFr:
+    promptEn:
       'Vous organisez une fête pour la fin de votre cours de français. Vous écrivez une invitation à vos camarades : vous dites pourquoi, quand et où, ce qu’il y aura et ce que chacun peut apporter. Vous demandez une réponse.',
     prompt:
       'Organizas una fiesta para el final de tu curso de francés. Escribes una invitación a tus compañeros: dices por qué, cuándo y dónde, qué habrá y qué puede traer cada uno. Pides que te contesten.',
@@ -190,7 +190,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w8: text({
-    promptFr:
+    promptEn:
       'Sur un forum, on vous demande de raconter une journée où tout s’est mal passé. Vous racontez ce qui vous est arrivé : où vous étiez, ce qui s’est passé et comment l’histoire s’est terminée.',
     prompt: 'En un foro te piden que cuentes un día en que todo salió mal. Cuentas lo que te pasó: dónde estabas, qué ocurrió y cómo acabó la historia.',
     checklist: [
@@ -209,7 +209,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w9: text({
-    promptFr:
+    promptEn:
       'Sur le forum d’un journal, les lecteurs répondent à la question : « Faut-il interdire les voitures dans le centre des villes ? » Vous donnez votre opinion avec des arguments et des exemples.',
     prompt: 'En el foro de un periódico, los lectores contestan a la pregunta: «¿Hay que prohibir los coches en el centro de las ciudades?». Das tu opinión con argumentos y ejemplos.',
     checklist: [
@@ -241,7 +241,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w10: text({
-    promptFr:
+    promptEn:
       'Vous avez commandé un appareil sur Internet. Il est arrivé avec trois semaines de retard et il ne marche pas. Vous écrivez au service client pour expliquer le problème et demander un remboursement.',
     prompt: 'Has pedido un aparato por internet. Llegó con tres semanas de retraso y no funciona. Escribes al servicio de atención al cliente para explicar el problema y pedir que te devuelvan el dinero.',
     checklist: [
@@ -274,7 +274,7 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
     ],
   }),
   w11: text({
-    promptFr:
+    promptEn:
       'Un magazine pose la question à ses lecteurs : « Que feriez-vous si vous gagniez un million d’euros ? » Vous écrivez un article pour la rubrique des lecteurs : ce que vous feriez, ce que vous ne changeriez pas, et pourquoi.',
     prompt: 'Una revista pregunta a sus lectores: «¿Qué haría si ganara un millón de euros?». Escribes un artículo para la sección de los lectores: qué harías, qué no cambiarías y por qué.',
     checklist: [

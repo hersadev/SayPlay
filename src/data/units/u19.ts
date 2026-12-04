@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u19.text.ts. */
 export const u19: Unit = {
   id: 'u19',
-  line: 'C',
+  line: 'Liberty',
   title: 'Dar tu opinión',
-  titleFr: 'À mon avis',
+  titleEn: 'À mon avis',
   description: 'Di lo que piensas, ponte de acuerdo (o no) y descubre el subjuntivo.',
-  color: '#f0b400',
+  color: '#61686B',
   level: 'B1',
   can: ['Dar tu opinión y justificarla', 'Decir que estás de acuerdo o no, con matices', 'Usar el subjuntivo tras il faut que', 'Elegir entre indicativo y subjuntivo tras penser y croire'],
   phrases: [],

@@ -2,13 +2,14 @@
  * Valida el contenido y la lógica sin abrir la app:
  *   - ids, traducciones únicas, huecos y referencias entre frases y lecciones
  *   - genera cada lección con muchas semillas y comprueba que cada ejercicio tiene solución única
- *   - casos de racha (tréboles, días saltados)
+ *   - casos de racha (paraguas, días saltados)
  *   - simula un recorrido completo, día a día, comprobando puntos, hitos y logros
- * Uso: npm run verify (pasa dos veces: con las frases en masculino y, con GENDER=f, en femenino)
+ * Uso: npm run verify
  */
-import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, lessonIndex, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind, setGender } from '../src/data';
+import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, lessonIndex, LEVELS, lineCode, lineName, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind } from '../src/data';
 import { ACHIEVEMENTS } from '../src/data/achievements';
-import { frText, L, wordTokens } from '../src/data/line';
+import { TUBE_LINE, TUBE_LINES } from '../src/data/tube';
+import { enText, L, POS_LABEL, W, wordTokens } from '../src/data/line';
 import { addDays, dayKey, diffDays } from '../src/engine/dates';
 import { INTERVALS, isDue, MAX_BOX, reschedule } from '../src/engine/srs';
 import { learnedWords, matchesQuery, meaningOf, phraseSearchText } from '../src/engine/vocab';
@@ -26,7 +27,7 @@ import { applySession, duePhrases, examLine, initialProgress, migrate, nextRevie
 import { seeded } from '../src/engine/random';
 import { registerActivity, reconcile, emptyStreak, type StreakState } from '../src/engine/streak';
 import { reminderText, streakAtRisk } from '../src/engine/reminder';
-import type { Exercise, Line, LineRef, Practiced, Token } from '../src/types';
+import type { Exercise, LineRef, Practiced, Tense, Token } from '../src/types';
 import { loadStory, STORIES } from '../src/data/stories';
 import { FULL_STORIES } from '../src/data/stories/all';
 import { readFileSync } from 'node:fs';
@@ -38,14 +39,14 @@ import { reviewIds } from '../src/engine/reviewItems';
 import { applyStats } from '../src/engine/progress';
 import { backupDue, BACKUP_EVERY_DAYS, lastBackupLabel } from '../src/engine/backup';
 import { buildCuriosityPractice } from '../src/engine/curiosityBuilder';
-import { accentSlip, matchesLine, normalizeFr, spokenMatches, stripAccents } from '../src/engine/answer';
+import { expansions, matchesLine, normalizeEn, spellingSlip, spokenMatches } from '../src/engine/answer';
 import { SOUNDS } from '../src/data/basics';
 import { PAIR_GROUPS } from '../src/data/pairs';
 import { buildPairs } from '../src/engine/pairs';
 import { PAIRS_LENGTH } from '../src/engine/sizes';
-import { BACKGROUNDS, contrastRatio, inkFor, MIN_CONTRAST, textOn } from '../src/engine/contrast';
-import { VERBS } from '../src/data/verbs';
-import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows } from '../src/engine/conjugation';
+import { BACKGROUNDS, contrastRatio, fillFor, inkFor, MIN_CONTRAST, textOn } from '../src/engine/contrast';
+import { V, VERBS } from '../src/data/verbs';
+import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows, wrongForms } from '../src/engine/conjugation';
 import { CONJ_PER_LESSON, EAR_PER_LESSON } from '../src/engine/lessonBuilder';
 
 let errors = 0;
@@ -74,10 +75,10 @@ for (const u of UNITS) {
   for (const [id, o] of Object.entries(text.oral ?? {})) {
     const p = text.phrases.find((x) => x.id === id);
     check(p && !isWord(id), `${u.id}.text: nota oral de una frase que no es de la línea (${id})`);
-    check(p && normalizeFr(frText(L(o.fr, ''))) !== normalizeFr(frText(p)), `${id}: la forma hablada es igual que la escrita`);
-    check(/[.?!]$/.test(o.fr), `${id}: la forma hablada termina con su signo`);
+    check(p && normalizeEn(enText(L(o.en, ''))) !== normalizeEn(enText(p)), `${id}: la forma hablada es igual que la escrita`);
+    check(/[.?!]$/.test(o.en), `${id}: la forma hablada termina con su signo`);
     check(o.note.length >= 20 && o.note.length <= 200, `${id}: la nota oral debería tener entre 20 y 200 caracteres`);
-    check(!/'/.test(o.fr + o.note), `${id}: apóstrofo recto en la nota oral`);
+    check(!/'/.test(o.en + o.note), `${id}: apóstrofo recto en la nota oral`);
   }
   check(u.lessons.flatMap((l) => l.phrases ?? []).every((id) => own.has(id)), `${u.id}: una lección presenta frases que no están en ${u.id}.text`);
 }
@@ -86,36 +87,6 @@ await loadContent(); // dos veces no debe duplicar nada
 await loadLines();
 check(linesReady() && UNITS.every((u) => u.phrases.length > 0), 'el texto de las líneas no se ha cargado');
 
-// ---------- 0b. Género ----------
-// Las frases que concuerdan con quien aprende tienen forma en femenino (Line.fem). Cambiar de
-// género y volver deja cada línea como estaba; el resto del script se pasa en un género o en otro.
-const GENDER = process.env.GENDER === 'f' ? 'f' : 'm';
-console.log(`• Género (${GENDER === 'f' ? 'femenino' : 'masculino'})`);
-{
-  const lines = UNITS.flatMap((u) => [
-    ...u.phrases,
-    ...u.lessons.flatMap((l) => [
-      ...(l.respond ?? []).flatMap((r) => [r.npc, r.answer, ...r.wrong]),
-      ...(l.conversation?.turns ?? []).flatMap((t) => ('npc' in t ? [t.npc] : [t.me.answer, ...t.me.wrong])),
-    ]),
-  ]).filter((x): x is Line => typeof x !== 'string' && !!x.fem);
-  check(lines.length > 0, 'ninguna frase tiene forma en femenino');
-  const snap = (x: Line) => JSON.stringify({ ...x, fem: undefined });
-  const before = lines.map(snap);
-  const masc = lines.map((x) => ({ fr: normalizeFr(frText(x)), es: x.es }));
-  setGender('f');
-  lines.forEach((x, i) => {
-    const where = 'id' in x ? String(x.id) : `«${frText(x)}»`;
-    check(masc[i].fr !== normalizeFr(frText(x)) || masc[i].es !== x.es, `${where}: la forma en femenino es igual que la masculina`);
-    if (masc[i].fr !== normalizeFr(frText(x))) check(matchesLine(x, masc[i].fr), `${where}: en femenino ya no acepta la forma masculina`);
-    if ('id' in x) check(!/\.$/.test(x.es), `${where}: la traducción en femenino no lleva punto final`);
-    const gaps = (y: Line) => y.tokens.filter((t) => t.gap).length;
-    check(!x.fem!.tokens || gaps({ tokens: x.fem!.tokens, es: '' }) === gaps(lines[i]), `${where}: el femenino tiene otros huecos`);
-  });
-  setGender('m');
-  check(lines.every((x, i) => snap(x) === before[i]), 'volver a masculino no deja las frases como estaban');
-  setGender(GENDER);
-}
 for (const st of STORIES) {
   const full = await loadStory(st.id);
   check(full && full.steps.length > 0 && full.title === st.title, `${st.id}: no se carga su texto`);
@@ -125,7 +96,7 @@ for (const st of STORIES) {
 console.log('• Contenido');
 const ids = new Set<string>();
 const es = new Map<string, string>();
-const fr = new Map<string, string>();
+const en = new Map<string, string>();
 for (const unit of UNITS) {
   check(LEVELS.some((lv) => lv.id === unit.level), `${unit.id}: nivel desconocido ${unit.level}`);
   for (const p of unit.phrases) {
@@ -134,19 +105,19 @@ for (const unit of UNITS) {
     check(p.id.startsWith(unit.id.split('-')[0] + '-'), `${p.id} debería empezar por ${unit.id.split('-')[0]}-`);
     check(!es.has(p.es), `traducción repetida «${p.es}» en ${p.id} y ${es.get(p.es)}`);
     es.set(p.es, p.id);
-    const f = normalizeFr(frText(p));
-    check(!fr.has(f), `francés repetido «${frText(p)}» en ${p.id} y ${fr.get(f)}`);
-    fr.set(f, p.id);
+    const f = normalizeEn(enText(p));
+    check(!en.has(f), `francés repetido «${enText(p)}» en ${p.id} y ${en.get(f)}`);
+    en.set(f, p.id);
     check(!/\.$/.test(p.es), `${p.id}: la traducción no lleva punto final («${p.es}»)`);
-    check(!p.tokens.some((t) => /^\s|\s$/.test(t.fr)), `${p.id}: ficha con espacios sobrantes`);
-    // Tipografía francesa: espacio fino antes de ? ! : ; (lo pone frText), nunca uno normal escrito a mano.
-    check(!/ [?!:;]/.test(frText(p).replace(/ /g, '')), `${p.id}: espacio normal antes de un signo doble`);
+    check(!p.tokens.some((t) => /^\s|\s$/.test(t.en)), `${p.id}: ficha con espacios sobrantes`);
+    // Tipografía francesa: espacio fino antes de ? ! : ; (lo pone enText), nunca uno normal escrito a mano.
+    check(!/ [?!:;]/.test(enText(p).replace(/ /g, '')), `${p.id}: espacio normal antes de un signo doble`);
     for (const t of p.tokens) {
       if (!t.gap) continue;
-      check(!t.punct && t.gap.length >= 2, `${p.id}: el hueco «${t.fr}» necesita al menos 2 opciones incorrectas`);
-      check(new Set([t.fr, ...t.gap].map((x) => x.toLowerCase())).size === t.gap.length + 1, `${p.id}: el hueco «${t.fr}» tiene opciones repetidas o igual a la respuesta`);
+      check(!t.punct && t.gap.length >= 2, `${p.id}: el hueco «${t.en}» necesita al menos 2 opciones incorrectas`);
+      check(new Set([t.en, ...t.gap].map((x) => x.toLowerCase())).size === t.gap.length + 1, `${p.id}: el hueco «${t.en}» tiene opciones repetidas o igual a la respuesta`);
     }
-    for (const a of p.accept ?? []) check(normalizeFr(a) !== normalizeFr(frText(p)), `${p.id}: accept repite la frase («${a}»)`);
+    for (const a of p.accept ?? []) check(normalizeEn(a) !== normalizeEn(enText(p)), `${p.id}: accept repite la frase («${a}»)`);
   }
   const gapped = unit.phrases.filter((p) => p.tokens.some((t) => t.gap));
   check(gapped.length >= 2, `${unit.id}: pocas frases con hueco (${gapped.length} de ${unit.phrases.length})`);
@@ -180,7 +151,7 @@ for (const l of LESSONS) {
     for (const [i, r] of (l.respond ?? []).entries()) {
       const where = `${l.id} respond#${i}`;
       [r.npc, r.answer, ...r.wrong].forEach((x) => checkRef(x, known, where));
-      const opts = [r.answer, ...r.wrong].map((x) => normalizeFr(frText(resolve(x))));
+      const opts = [r.answer, ...r.wrong].map((x) => normalizeEn(enText(resolve(x))));
       check(new Set(opts).size === opts.length, `${where}: opciones repetidas`);
       check(r.wrong.length >= 1, `${where}: necesita al menos una opción incorrecta`);
       checkPracticed(r.answer, r.phrase, known, where);
@@ -194,11 +165,14 @@ for (const l of LESSONS) {
       if (!w) continue;
       check(isWord(id) && w.tokens.length === 1 && !w.tokens[0].gap && !w.accept, `${id}: una palabra es una sola ficha, sin hueco ni alternativas`);
       check(id.startsWith(`${LESSON_UNIT[l.id].id}-w-`), `${id}: el id de una palabra empieza por ${LESSON_UNIT[l.id].id}-w-`);
-      const fr = w.tokens[0].fr;
-      // Con l’ o les el artículo no dice el género: lo dice la nota.
-      if (/^(l’|les )/.test(fr)) check(/masculino|femenino/i.test(w.note ?? ''), `${id}: «${fr}» necesita una nota con su género`);
-      check(!/'/.test(fr), `${id}: apóstrofo recto en «${fr}» (se escribe ’)`);
-      check(!CURIOSITIES.some((c) => c.words.some((cw) => cw.fr === fr)), `${id}: «${fr}» ya está en una curiosidad`);
+      const en = w.tokens[0].en;
+      // Sin artículo y con su categoría; si lleva la tónica marcada, es la misma palabra.
+      check(!/^(the|a|an) /i.test(en), `${id}: «${en}» va sin artículo`);
+      check(w.pos && w.pos in POS_LABEL, `${id}: «${en}» necesita su categoría (n., v., adj., phr. v.…)`);
+      check(!w.stress || (w.stress.toLowerCase() === en.toLowerCase() && /^[^A-Z]*[A-Z]+[^A-Z]*$/.test(w.stress.slice(1))), `${id}: tónica mal marcada («${w.stress}»)`);
+      check(w.pos !== 'phr. v.' || en.includes(' '), `${id}: un phrasal verb lleva su partícula («get up»)`);
+      check(!/'/.test(en), `${id}: apóstrofo recto en «${en}» (se escribe ’)`);
+      check(!CURIOSITIES.some((c) => c.words.some((cw) => cw.en === en)), `${id}: «${en}» ya está en una curiosidad`);
       check(writable(w), `${id}: demasiado larga para escribirla`);
     }
   } else {
@@ -209,20 +183,26 @@ for (const l of LESSONS) {
       if ('npc' in t) checkRef(t.npc, known, where);
       else {
         [t.me.answer, ...t.me.wrong].forEach((x) => checkRef(x, known, where));
-        const opts = [t.me.answer, ...t.me.wrong].map((x) => normalizeFr(frText(resolve(x))));
+        const opts = [t.me.answer, ...t.me.wrong].map((x) => normalizeEn(enText(resolve(x))));
         check(new Set(opts).size === opts.length, `${where}: opciones repetidas`);
         checkPracticed(t.me.answer, t.me.phrase, known, where);
       }
     }
   }
 }
-// Nombre de cada línea en el plano: único, y con nombre propio todas las que vengan tras una que lo tenga.
+// Nombre de cada línea en el plano: una de data/tube.ts, sin repetir, con su color y su abreviatura.
 {
-  const names = UNITS.map((_, i) => lineNumber(i));
+  const names = UNITS.map((_, i) => lineName(i));
   check(new Set(names).size === names.length, `líneas con el mismo nombre en el plano: ${names.join(', ')}`);
-  const firstNamed = UNITS.findIndex((u) => u.line);
-  if (firstNamed >= 0) check(UNITS.slice(firstNamed).every((u) => u.line), 'tras una línea con nombre propio (3bis, A…) todas necesitan el suyo');
-  check(UNITS.every((u) => !u.line || /^(\d+bis|[A-E]|T\d+[ab]?)$/.test(u.line)), 'nombre de línea no válido (se espera 3bis, A–E o T1…)');
+  for (const [i, u] of UNITS.entries()) {
+    const tube = TUBE_LINE[u.line];
+    check(tube, `${u.id}: la línea «${u.line}» no está en data/tube.ts`);
+    check(!tube || tube.color.toLowerCase() === u.color.toLowerCase(), `${u.id}: el color de ${u.line} es ${tube?.color}, no ${u.color}`);
+    check(/^[A-Z&]{3}$/.test(lineCode(i)), `${u.id}: abreviatura no válida (${lineCode(i)})`);
+  }
+  check(new Set(TUBE_LINES.map((l) => l.code)).size === TUBE_LINES.length && new Set(TUBE_LINES.map((l) => l.color.toLowerCase())).size === TUBE_LINES.length, 'tube.ts: abreviaturas o colores repetidos');
+  // Las zonas, del A1 al C1, son las 1 a 5 del plano.
+  check(LEVELS.map((lv) => `${lv.zone}${lv.id}`).join() === '1A1,2A2,3B1,4B2,5C1', 'zonas: deberían ser 1 (A1) a 5 (C1)');
 }
 for (const u of UNITS) {
   check(u.lessons.at(-1)?.kind === 'conversation', `${u.id}: debería terminar con una conversación`);
@@ -245,7 +225,7 @@ const storyProper = new Set<string>();
     if (!x || typeof x !== 'object') return;
     if (Array.isArray(x)) return x.forEach(walk);
     const o = x as Record<string, unknown>;
-    if (Array.isArray(o.tokens)) (o.tokens as Token[]).forEach((t, i) => i > 0 && !t.punct && /^\p{Lu}/u.test(t.fr) && storyProper.add(t.fr));
+    if (Array.isArray(o.tokens)) (o.tokens as Token[]).forEach((t, i) => i > 0 && !t.punct && /^\p{Lu}/u.test(t.en) && storyProper.add(t.en));
     Object.values(o).forEach(walk);
   };
   walk(FULL_STORIES);
@@ -259,9 +239,9 @@ for (const st of FULL_STORIES) {
   const glossed = (line: { tokens: Token[] }, where: string) => {
     for (const [i, t] of line.tokens.entries()) {
       if (t.punct) continue;
-      storyWords.add(t.fr);
-      const proper = (i > 0 && /^\p{Lu}/u.test(t.fr)) || storyProper.has(t.fr);
-      check(t.es || meaningOf(t.fr) || proper || st.cast[t.fr.toLowerCase()], `${where}: la palabra «${t.fr}» no tiene significado (añade =significado)`);
+      storyWords.add(t.en);
+      const proper = (i > 0 && /^\p{Lu}/u.test(t.en)) || storyProper.has(t.en);
+      check(t.es || meaningOf(t.en) || proper || st.cast[t.en.toLowerCase()], `${where}: la palabra «${t.en}» no tiene significado (añade =significado)`);
     }
   };
   st.steps.forEach((step, i) => {
@@ -305,8 +285,8 @@ console.log('• Redacciones');
     check(n >= w.words[0] && n <= w.words[1], `${w.id}: el modelo tiene ${n} palabras y pide ${w.words.join('–')}`);
     check(w.model.length === w.modelEs.length, `${w.id}: el modelo y su traducción no tienen los mismos párrafos`);
     check(w.checklist.length >= 4 && w.checklist.every((q) => /^¿.+\?$/.test(q) || /^.+, ¿.+\?$/.test(q)), `${w.id}: la lista necesita al menos 4 preguntas (¿…?)`);
-    check(w.promptFr && w.prompt && w.title && w.titleFr && w.genre, `${w.id}: falta la consigna, el título o el tipo de texto`);
-    check(![...w.promptFr, ...w.model.join('')].some((ch, i, all) => ch === ' ' && /[?!:;]/.test(all[i + 1] ?? '')), `${w.id}: espacio normal antes de ? ! : ;`);
+    check(w.promptEn && w.prompt && w.title && w.titleEn && w.genre, `${w.id}: falta la consigna, el título o el tipo de texto`);
+    check(![...w.promptEn, ...w.model.join('')].some((ch, i, all) => ch === ' ' && /[?!:;]/.test(all[i + 1] ?? '')), `${w.id}: espacio normal antes de ? ! : ;`);
   }
   // Por orden de la ruta, como se desbloquean.
   const order = WRITING.map((w) => lessonIndex(w.unlockAfter));
@@ -319,18 +299,18 @@ console.log('• Curiosidades');
 {
   const cids = new Set<string>();
   const wordEs = new Set<string>();
-  const wordFr = new Set<string>();
+  const wordEn = new Set<string>();
   for (const c of CURIOSITIES) {
     check(!cids.has(c.id) && !LESSONS.some((l) => l.id === c.id) && !STORIES.some((st) => st.id === c.id), `curiosidad: id repetido ${c.id}`);
     cids.add(c.id);
     check(c.body.length >= 1 && c.body.every((p) => p.length > 40), `${c.id}: el texto está vacío o es muy corto`);
     check(c.words.length >= 4, `${c.id}: necesita al menos 4 palabras`);
     for (const w of c.words) {
-      check(w.fr && w.es, `${c.id}: palabra sin francés o sin significado`);
+      check(w.en && w.es, `${c.id}: palabra sin francés o sin significado`);
       check(!wordEs.has(w.es), `${c.id}: el significado «${w.es}» ya está en otra curiosidad`);
-      check(!wordFr.has(w.fr), `${c.id}: la palabra «${w.fr}» ya está en otra curiosidad`);
+      check(!wordEn.has(w.en), `${c.id}: la palabra «${w.en}» ya está en otra curiosidad`);
       wordEs.add(w.es);
-      wordFr.add(w.fr);
+      wordEn.add(w.en);
     }
   }
 }
@@ -339,10 +319,10 @@ console.log('• Curiosidades');
 console.log('• Lo del día');
 {
   const dids = new Set<string>();
-  const checkText = (where: string, t: { fr: string; es: string }) => {
-    check(t.fr.trim().length > 1 && t.es.trim().length > 1, `${where}: francés o traducción vacíos`);
-    check(!/[぀-ヿ一-鿿]/.test(t.fr), `${where}: texto que no es francés`);
-    check(frText(spokenLine(t)).length > 0, `${where}: no hay texto para la voz`);
+  const checkText = (where: string, t: { en: string; es: string }) => {
+    check(t.en.trim().length > 1 && t.es.trim().length > 1, `${where}: francés o traducción vacíos`);
+    check(!/[぀-ヿ一-鿿]/.test(t.en), `${where}: texto que no es francés`);
+    check(enText(spokenLine(t)).length > 0, `${where}: no hay texto para la voz`);
   };
   for (const item of [...SEASON, ...DAILY_PHRASES]) {
     check(!dids.has(item.id), `del día: id repetido ${item.id}`);
@@ -389,7 +369,7 @@ console.log('• Pronunciación');
     check(!sids.has(sec.id), `pronunciación: id repetido ${sec.id}`);
     sids.add(sec.id);
     check(sec.body.length > 40 && sec.examples.length >= 2, `pronunciación ${sec.id}: texto corto o pocos ejemplos`);
-    check(sec.examples.every((e) => e.fr && e.es), `pronunciación ${sec.id}: ejemplo sin francés o sin traducción`);
+    check(sec.examples.every((e) => e.en && e.es), `pronunciación ${sec.id}: ejemplo sin francés o sin traducción`);
   }
   check(SOUNDS.some((s) => s.drill), 'pronunciación: ninguna sección lleva a «¿Cuál has oído?»');
 
@@ -400,11 +380,11 @@ console.log('• Pronunciación');
     gids.add(g.id);
     check(g.tip.length > 60 && g.sets.length >= 4, `pares ${g.id}: consejo corto o pocos juegos`);
     for (const set of g.sets) {
-      const tag = `pares ${g.id} (${set.map((o) => o.fr).join(' / ')})`;
+      const tag = `pares ${g.id} (${set.map((o) => o.en).join(' / ')})`;
       check(set.length >= 2 && set.length <= 3, `${tag}: 2 o 3 opciones`);
-      for (const k of ['fr', 'es', 'ipa'] as const) check(new Set(set.map((o) => o[k])).size === set.length, `${tag}: ${k} repetido`);
+      for (const k of ['en', 'es', 'ipa'] as const) check(new Set(set.map((o) => o[k])).size === set.length, `${tag}: ${k} repetido`);
       check(set.every((o) => /^\[[^\]]+\]$/.test(o.ipa)), `${tag}: transcripción sin corchetes`);
-      check(set.every((o) => !/'/.test(o.fr) && !/[.?!]$/.test(o.es)), `${tag}: apóstrofo recto o punto final`);
+      check(set.every((o) => !/'/.test(o.en) && !/[.?!]$/.test(o.es)), `${tag}: apóstrofo recto o punto final`);
     }
   }
   // Lecciones con oído: grupos que existen, solo en lecciones de frases, y dos rondas si hay audio.
@@ -423,7 +403,7 @@ console.log('• Pronunciación');
       let prev = '';
       for (const ex of exs) {
         if (ex.type !== 'pair') continue;
-        const key = ex.options.map((o) => frText(o.line)).sort().join('|');
+        const key = ex.options.map((o) => enText(o.line)).sort().join('|');
         check(key !== prev, `pares ${group ?? 'todo'}: el mismo juego dos veces seguidas (semilla ${seed})`);
         prev = key;
         check(ex.options[ex.answer].line === ex.line && isCorrect(ex, ex.answer) && !isCorrect(ex, (ex.answer + 1) % ex.options.length), `pares: respuesta mal corregida`);
@@ -433,54 +413,114 @@ console.log('• Pronunciación');
   }
 }
 
+// ---------- 1e2. Palabras de vocabulario ----------
+console.log('• Palabras');
+{
+  const photo = W('x-w-photo', 'pho[to]graphy', 'fotografía', 'n.');
+  check(enText(photo) === 'photography' && photo.stress === 'phoTOgraphy' && photo.pos === 'n.', 'W: la tónica entre corchetes');
+  const getUp = W('x-w-getup', 'get [up]', 'levantarse', 'phr. v.');
+  check(enText(getUp) === 'get up' && getUp.stress === 'get UP', 'W: la tónica de un phrasal verb');
+  check(!W('x-w-tea', 'tea', 'té', 'n.').stress, 'W: sin corchetes no hay tónica');
+  let threw = false;
+  try {
+    W('x-w-bad', 'pho[to]gra[phy]', '', 'n.');
+  } catch {
+    threw = true;
+  }
+  check(threw, 'W: dos tónicas es un error');
+}
+
 // ---------- 1f. Escribir y hablar ----------
 console.log('• Escribir y hablar');
 {
-  const line = L('Je suis étudiant .', 'Soy estudiante');
-  for (const ok of ['Je suis étudiant.', 'je suis étudiant', '  JE SUIS ÉTUDIANT !  ', 'je suis etudiant'])
+  const line = L('I’m a student .', 'Soy estudiante');
+  for (const ok of ['I’m a student.', "i'm a student", '  I AM A STUDENT!  ', 'I am a student'])
     check(matchesLine(line, ok), `respuesta libre: «${ok}» debería valer`);
-  for (const bad of ['Je suis', 'je suis médecin', 'suis étudiant', ''])
+  for (const bad of ['I’m a', 'I’m a teacher', 'am a student', 'I was a student', ''])
     check(!matchesLine(line, bad), `respuesta libre: «${bad}» no debería valer`);
-  check(accentSlip(line, 'je suis etudiant') && !accentSlip(line, 'je suis étudiant'), 'tildes: el despiste se acepta pero se señala');
-  check(stripAccents('Ça va très bien, où ?') === 'Ca va tres bien, ou ?', 'tildes: stripAccents');
-  const jai = L('J’ai faim .', 'Tengo hambre');
-  check(matchesLine(jai, "j'ai faim") && matchesLine(jai, 'J’ai faim'), 'apóstrofo: el recto y el tipográfico valen igual');
-  check(frText(L('Ça va ?', '')) === 'Ça va ?', 'tipografía: espacio fino antes de ?');
-  check(spokenMatches(line, ['euh', 'je suis étudiant']), 'hablar: debe valer si alguna transcripción coincide');
-  check(!spokenMatches(line, ['je suis médecin']), 'hablar: otra palabra no debe valer');
+  check(enText(L('How are you ?', '')) === 'How are you?' && enText(L('Yes , please .', '')) === 'Yes, please.', 'tipografía: la puntuación va pegada');
+  check(matchesLine(L('A café , please .', ''), 'a cafe please'), 'tildes: café y cafe valen igual');
+  // Contracciones: la forma corta y la larga valen igual, en los dos sentidos.
+  const same = (a: string, b: string) => matchesLine(L(a, ''), b) && matchesLine(L(b, ''), a);
+  for (const [a, b] of [['I don’t know .', 'I do not know'], ['She can’t come .', 'She cannot come'], ['We won’t stay .', 'We will not stay'], ['He’s got a car .', 'He has got a car'], ['It’s late .', 'It is late'], ['I’d like a tea .', 'I would like a tea'], ['They’ve gone .', 'They have gone'], ['Let’s go !', 'Let us go']])
+    check(same(a, b), `contracciones: «${a}» y «${b}» deberían valer igual`);
+  check(!matchesLine(L('Tom’s car is red .', ''), 'Tom is car is red'), 'contracciones: el posesivo no es is');
+  check(!matchesLine(L('I don’t know .', ''), 'I does not know'), 'contracciones: don’t no es does not');
+  check(expansions("he'd").join() === 'he would,he had', 'contracciones: ’d es would o had');
+  // Ortografía americana: vale, pero se avisa de la británica.
+  const colour = L('My favourite colour is blue .', 'Mi color favorito es el azul');
+  check(matchesLine(colour, 'My favorite color is blue') && spellingSlip(colour, 'My favorite color is blue').join() === 'favourite,colour', 'ortografía: favorite color vale con aviso');
+  check(!spellingSlip(colour, 'My favourite colour is blue').length, 'ortografía: la británica no lleva aviso');
+  check(matchesLine(L('We travelled to the centre .', ''), 'We traveled to the center'), 'ortografía: traveled y center valen');
+  check(!matchesLine(colour, 'My favorite color is red'), 'ortografía: el aviso no tapa otro error');
+  check(spokenMatches(line, ['um', 'I am a student']), 'hablar: debe valer si alguna transcripción coincide');
+  check(!spokenMatches(line, ['I am a teacher']), 'hablar: otra palabra no debe valer');
   // Las alternativas aceptadas (accept) valen al escribir.
   for (const p of Object.values(PHRASES)) for (const a of p.accept ?? []) check(matchesLine(p, a), `${p.id}: la alternativa «${a}» no se acepta`);
 }
 
-// ---------- 1b. Tablas de conjugación ----------
-console.log('• Conjugación');
+// ---------- 1b. Formas verbales ----------
+console.log('• Formas verbales');
 {
+  // Las partes y las formas que salen de ellas.
+  const go = V('x', 'go/went/gone', 'ir', 'present', 'to work by bus every day .', 'x');
+  check(go.forms.join() === 'go,go,goes,go,go,go' && go.parts.irregular && go.parts.ing === 'going', 'verbos: present simple de go');
+  check(V('x', 'go/went/gone', 'ir', 'perfect', 'home .', 'x').forms.join() === 'have gone,have gone,has gone,have gone,have gone,have gone', 'verbos: present perfect con has');
+  check(V('x', 'be', 'ser', 'present', 'tired .', 'x').forms.join() === 'am,are,is,are,are,are', 'verbos: am, are, is');
+  check(V('x', 'be/was/been', 'ser', 'past', 'tired .', 'x').forms.join() === 'was,were,was,were,were,were', 'verbos: was, were');
+  check(V('x', 'have/had', 'tener', 'present', 'a car .', 'x').forms[2] === 'has', 'verbos: has');
+  check(V('x', 'study', 'estudiar', 'present', 'English .', 'x').forms[2] === 'studies' && V('x', 'study', 'estudiar', 'past', 'English .', 'x').forms[0] === 'studied', 'verbos: study → studies, studied');
+  check(V('x', 'watch', 'ver', 'present', 'TV .', 'x').forms[2] === 'watches' && V('x', 'make/made', 'hacer', 'continuous', 'tea .', 'x').forms[0] === 'am making', 'verbos: watches, making');
+  check(!V('x', 'stop/stopped/stopped/stopping', 'parar', 'past', 'here .', 'x').parts.irregular && !V('x', 'work', 'trabajar', 'past', 'here .', 'x').parts.irregular, 'verbos: stopped y worked son regulares');
+  check(V('x', 'feed/fed', 'dar de comer', 'past', 'the cat .', 'x').parts.irregular, 'verbos: fed es irregular');
+  check(V('x', 'get/got up', 'levantarse', 'past', 'early .', 'x').forms[0] === 'got up' && V('x', 'get/got up', 'levantarse', 'present', 'early .', 'x').forms[2] === 'gets up', 'verbos: phrasal verbs');
+  const neg = V('x', 'like', 'gustar', 'present', 'coffee .', 'x', undefined, 'negative');
+  check(neg.forms.join() === 'don’t like,don’t like,doesn’t like,don’t like,don’t like,don’t like', 'verbos: negativa con don’t y doesn’t');
+  check(V('x', 'go/went/gone', 'ir', 'past', 'out .', 'x', 'Yesterday ,', 'negative').forms[0] === 'didn’t go', 'verbos: negativa con didn’t');
+  const q = V('x', 'live', 'vivir', 'present', 'near here ?', 'x', undefined, 'question');
+  check(q.forms.join() === 'do,do,does,do,do,do' && q.main === 'live', 'verbos: pregunta con do y does');
+  const s = conjSentence(q, 2, 'she');
+  check(enText(s.line) === 'Does she live near here?' && s.answer === 'Does' && s.before === '', `verbos: la pregunta pone el auxiliar delante («${enText(s.line)}»)`);
+  const be = conjSentence(V('x', 'be', 'estar', 'present', 'tired ?', 'x', undefined, 'question'), 1, 'you');
+  check(enText(be.line) === 'Are you tired?', 'verbos: pregunta con be');
+  const led = conjSentence(V('x', 'go/went/gone', 'ir', 'past', 'to the beach .', 'x', 'Last summer ,'), 0, 'I');
+  check(enText(led.line) === 'Last summer, I went to the beach.' && led.before === 'Last summer, I', 'verbos: con un marcador delante');
+  check(matchesLine(L('I don’t like coffee .', ''), 'I do not like coffee') && tableRows(neg)[2].speak === 'He doesn’t like', 'verbos: la negativa se oye con el sujeto');
+}
+{
+  // Verbos de prueba en todos los tiempos y modos, y los de la ruta: cada ejercicio, una sola respuesta.
+  const TENSES: Tense[] = ['present', 'past', 'continuous', 'pastContinuous', 'perfect', 'perfectContinuous', 'pastPerfect', 'will', 'would'];
+  const sample = TENSES.flatMap((t) => [
+    V('x', 'go/went/gone', 'ir', t, 'home .', 'x'),
+    V('x', 'work', 'trabajar', t, 'here .', 'x', undefined, 'negative'),
+    V('x', 'be/was/been', 'estar', t, 'at home ?', 'x', undefined, 'question'),
+    V('x', 'have/had', 'tener', t, 'lunch .', 'x', 'At one ,'),
+  ]);
   check(new Set(VERBS.map((v) => v.id)).size === VERBS.length, 'verbos: hay ids repetidos');
-  for (const v of VERBS) {
-    const lesson = LESSONS.find((l) => l.id === v.lesson);
-    check(lesson?.kind === 'learn', `${v.id}: su lección ${v.lesson} no existe o no es de frases`);
+  for (const v of [...sample, ...VERBS]) {
+    const content = VERBS.includes(v);
+    if (content) {
+      const lesson = LESSONS.find((l) => l.id === v.lesson);
+      check(lesson?.kind === 'learn', `${v.id}: su lección ${v.lesson} no existe o no es de frases`);
+      check(v.es.length > 0 && v.inf.length > 0, `${v.id}: falta el infinitivo o su significado`);
+      check(v.note.length >= 40 && v.note.length <= 200, `${v.id}: la nota debería tener entre 40 y 200 caracteres (${v.note.length})`);
+      check(![v.inf, v.rest, v.lead ?? '', ...v.forms].some((t) => t.includes("'")), `${v.id}: apóstrofo recto`);
+      check(v.mode === 'question' ? /\?$/.test(v.rest) : /[.!]$/.test(v.rest), `${v.id}: la frase debe terminar con su signo (? en las preguntas)`);
+      check(!v.lead || /,$/.test(v.lead), `${v.id}: lo que va delante del sujeto termina en coma`);
+    }
     check(v.forms.length === 6 && v.forms.every((f) => f.trim() === f && f.length > 0), `${v.id}: necesita seis formas`);
-    check(new Set(v.forms).size >= 3, `${v.id}: pocas formas distintas para elegir`);
-    check(v.es.length > 0 && v.inf.length > 0, `${v.id}: falta el infinitivo o su significado`);
-    check(v.note.length >= 40 && v.note.length <= 200, `${v.id}: la nota debería tener entre 40 y 200 caracteres (${v.note.length})`);
-    check(![v.inf, v.rest, v.lead ?? '', v.pp ?? '', ...v.forms].some((t) => t.includes("'")), `${v.id}: apóstrofo recto`);
-    check(v.tense === 'pc' || v.tense === 'pqp' ? !!(v.aux && v.pp) : !v.aux && !v.pp, `${v.id}: los tiempos compuestos (y solo ellos) llevan auxiliar y participio`);
-    check(/[.?!]$/.test(v.rest), `${v.id}: la frase debe terminar con su signo`);
-    // El subjuntivo va siempre tras lo que lo pide («Il faut»), sin el que y sin coma; lo demás, tras un marcador con coma.
-    if (v.tense === 'subjonctif') check(!!v.lead && !/[,.]$|\bque?$/.test(v.lead), `${v.id}: el subjuntivo necesita lo que lo pide («Il faut»), sin que ni coma`);
-    else check(!v.lead || /,$/.test(v.lead), `${v.id}: lo que va delante del sujeto termina en coma`);
     check(tableRows(v).length === 6, `${v.id}: la tabla debe tener seis filas`);
     // Cada persona y cada sujeto forman una frase, y cada ejercicio tiene una sola respuesta.
     for (let slot = 0; slot < 6; slot++) {
+      check(wrongForms(v, slot).length >= 2, `${v.id}/${slot}: pocas formas equivocadas para elegir`);
       for (const subject of subjectsOf(v, slot)) {
         const s = conjSentence(v, slot, subject);
-        const text = normalizeFr(frText(s.line));
-        check(text === normalizeFr(`${s.before}${s.elided ? '' : ' '}${s.answer} ${s.after}`), `${v.id}: la frase no cuadra con el hueco (${text})`);
-        check(!/\b(je|que) [aeiouhéèêâîôû]/i.test(text), `${v.id}: falta la elisión en «${text}»`);
-        check(v.tense !== 'subjonctif' || /\bqu(e |’)/.test(s.before), `${v.id}: el subjuntivo va con que («${s.before}»)`);
+        const text = normalizeEn(enText(s.line));
+        check(text === normalizeEn(`${s.before} ${s.answer} ${s.after}`), `${v.id}: la frase no cuadra con el hueco (${text})`);
+        check(/^\p{Lu}/u.test(enText(s.line)) && /\bI\b/.test(enText(s.line)) === (subject === 'I' || /\bI\b/.test(v.rest + (v.lead ?? ''))), `${v.id}: mayúsculas mal en «${enText(s.line)}»`);
       }
     }
-    check(subjectsOf(v, 2).length >= 2, `${v.id}: faltan sujetos para il`);
+    check(subjectsOf(v, 2).length >= 2, `${v.id}: faltan sujetos para he`);
     // Cada persona, para elegir y para escribir (checkExercise está más abajo).
     for (let slot = 0; slot < 6; slot++)
       for (const write of [false, true]) for (let seed = 1; seed <= 4; seed++) checkExercise(conjugate(v, write, seeded(seed * 7 + slot), slot), `${v.id}/${slot}`);
@@ -491,9 +531,7 @@ console.log('• Conjugación');
     check(l.kind === 'learn' && !VERBS.some((x) => x.lesson === l.id), `${l.id}: drill solo en lecciones de frases sin tablas propias`);
     check(v && lessonIndex(v.lesson) < lessonIndex(l.id), `${l.id}: drill con un verbo que no existe o aún no se ha visto (${id})`);
   }
-  // Las tablas que se presentan en una lección se aprenden en orden: ninguna antes de la línea 2.
-  check(VERBS.every((v) => LESSON_UNIT[v.lesson].id !== 'u1'), 'verbos: la línea 1 no conjuga');
-  check(SUBJECTS.flat().length === 9, 'conjugación: faltan sujetos');
+  check(SUBJECTS.flat().length === 7, 'conjugación: faltan sujetos');
 }
 
 // ---------- 2. Generación de lecciones ----------
@@ -501,11 +539,11 @@ console.log('• Generación de ejercicios');
 function correctValue(ex: Exercise): unknown {
   switch (ex.type) {
     case 'pickMeaning': return ex.answer;
-    case 'pickFrench': case 'listen': case 'respond': case 'pair': return ex.answer;
-    case 'fill': return ex.line.tokens[ex.blank].fr;
+    case 'pickEnglish': case 'listen': case 'respond': case 'pair': return ex.answer;
+    case 'fill': return ex.line.tokens[ex.blank].en;
     case 'build': case 'dictation': return wordTokens(ex.line);
     case 'trueFalse': return ex.answer;
-    case 'write': return frText(ex.line);
+    case 'write': return enText(ex.line);
     case 'conjugate': return ex.answer;
     default: return undefined;
   }
@@ -518,10 +556,10 @@ function checkExercise(ex: Exercise, where: string) {
       check(new Set(ex.options).size === ex.options.length && ex.options.length >= 3, `${where} pickMeaning: opciones repetidas o escasas`);
       check(ex.options.filter((o) => o !== ex.answer).every((o) => !isCorrect(ex, o)), `${where}: otra opción también es correcta`);
       break;
-    case 'pickFrench':
+    case 'pickEnglish':
     case 'listen':
     case 'respond': {
-      const texts = ex.options.map((o) => normalizeFr(frText(o)));
+      const texts = ex.options.map((o) => normalizeEn(enText(o)));
       check(new Set(texts).size === texts.length, `${where} ${ex.type}: opciones repetidas`);
       check(ex.answer >= 0 && ex.answer < ex.options.length, `${where} ${ex.type}: índice de respuesta inválido`);
       break;
@@ -529,12 +567,12 @@ function checkExercise(ex: Exercise, where: string) {
     case 'fill': {
       const t = ex.line.tokens[ex.blank];
       check(t.gap?.length, `${where} fill: el hueco no está marcado en la frase`);
-      check(new Set(ex.options).size === ex.options.length && ex.options.length === 3 && ex.options.includes(t.fr), `${where} fill: opciones repetidas, escasas o sin la respuesta`);
-      check(ex.options.filter((o) => o !== t.fr).every((o) => !isCorrect(ex, o)), `${where} fill: otra opción también es correcta`);
+      check(new Set(ex.options).size === ex.options.length && ex.options.length === 3 && ex.options.includes(t.en), `${where} fill: opciones repetidas, escasas o sin la respuesta`);
+      check(ex.options.filter((o) => o !== t.en).every((o) => !isCorrect(ex, o)), `${where} fill: otra opción también es correcta`);
       // Ningún distractor puede formar otra frase del curso.
-      for (const o of ex.options.filter((x) => x !== t.fr)) {
-        const alt = normalizeFr(frText({ ...ex.line, tokens: ex.line.tokens.map((k, i) => (i === ex.blank ? { fr: o } : k)) }));
-        check(!Object.values(PHRASES).some((p) => normalizeFr(frText(p)) === alt), `${where} fill: «${alt}» también es una frase del curso`);
+      for (const o of ex.options.filter((x) => x !== t.en)) {
+        const alt = normalizeEn(enText({ ...ex.line, tokens: ex.line.tokens.map((k, i) => (i === ex.blank ? { en: o } : k)) }));
+        check(!Object.values(PHRASES).some((p) => normalizeEn(enText(p)) === alt), `${where} fill: «${alt}» también es una frase del curso`);
       }
       break;
     }
@@ -544,19 +582,19 @@ function checkExercise(ex: Exercise, where: string) {
     case 'trueFalse':
       check(ex.answer === (ex.es === ex.line.es), `${where} trueFalse: la respuesta no cuadra con la tarjeta`);
       check(!isCorrect(ex, !ex.answer), `${where} trueFalse: las dos respuestas valen`);
-      check(ex.answer || !Object.values(PHRASES).some((p) => p.es === ex.es && normalizeFr(frText(p)) === normalizeFr(frText(ex.line))), `${where} trueFalse: traducción falsa que en realidad es válida`);
+      check(ex.answer || !Object.values(PHRASES).some((p) => p.es === ex.es && normalizeEn(enText(p)) === normalizeEn(enText(ex.line))), `${where} trueFalse: traducción falsa que en realidad es válida`);
       break;
     case 'dictation':
     case 'build': {
-      const need = wordTokens(ex.line).map((t) => t.fr.toLowerCase());
-      const have = ex.tiles.map((t) => t.fr.toLowerCase());
+      const need = wordTokens(ex.line).map((t) => t.en.toLowerCase());
+      const have = ex.tiles.map((t) => t.en.toLowerCase());
       check(need.every((t) => have.includes(t)), `${where} build: faltan fichas`);
       check(have.length > need.length, `${where} build: no hay fichas de distracción`);
       check(new Set(have).size === have.length || new Set(need).size < need.length, `${where} build: fichas repetidas`);
       {
         // Se pueden elegir las fichas, en orden, que forman la frase.
         const pool = [...ex.tiles];
-        const chosen = need.map((w) => pool.splice(pool.findIndex((t) => t.fr.toLowerCase() === w), 1)[0]).filter(Boolean);
+        const chosen = need.map((w) => pool.splice(pool.findIndex((t) => t.en.toLowerCase() === w), 1)[0]).filter(Boolean);
         check(chosen.length === need.length && isCorrect(ex, chosen), `${where} build: las fichas no forman la frase`);
       }
       check(tilesText(ex.tiles) !== tilesText(wordTokens(ex.line)), `${where} build: las fichas ya están en orden`);
@@ -564,10 +602,10 @@ function checkExercise(ex: Exercise, where: string) {
     }
     case 'write': {
       check(writable(ex.line), `${where} write: frase demasiado larga para escribirla`);
-      check(isCorrect(ex, stripAccents(frText(ex.line))), `${where} write: sin tildes debería aceptarse (con aviso)`);
+      check(isCorrect(ex, enText(ex.line).toUpperCase()), `${where} write: en mayúsculas debería aceptarse`);
       const words = wordTokens(ex.line);
-      if (words.length > 1) check(!isCorrect(ex, words.slice(0, -1).map((t) => t.fr).join(' ')), `${where} write: se acepta la frase incompleta`);
-      check(!Object.values(PHRASES).some((p) => p.id !== ex.line.id && normalizeFr(frText(p)) !== normalizeFr(frText(ex.line)) && isCorrect(ex, frText(p))), `${where} write: otra frase también se acepta`);
+      if (words.length > 1) check(!isCorrect(ex, words.slice(0, -1).map((t) => t.en).join(' ')), `${where} write: se acepta la frase incompleta`);
+      check(!Object.values(PHRASES).some((p) => p.id !== ex.line.id && normalizeEn(enText(p)) !== normalizeEn(enText(ex.line)) && isCorrect(ex, enText(p))), `${where} write: otra frase también se acepta`);
       break;
     }
     case 'speak':
@@ -575,21 +613,22 @@ function checkExercise(ex: Exercise, where: string) {
       checkExercise(ex.fallback, `${where}>alternativa`);
       break;
     case 'conjugate': {
-      check(ex.phraseId === conjStatId(ex.verb) && ex.answer === ex.verb.forms[ex.slot], `${where} conjugate: respuesta o id mal`);
-      const wrong = [...new Set(ex.verb.forms)].filter((f) => f !== ex.answer);
+      check(ex.phraseId === conjStatId(ex.verb) && normalizeEn(ex.answer) === normalizeEn(ex.verb.forms[ex.slot]), `${where} conjugate: respuesta o id mal`);
+      const wrong = wrongForms(ex.verb, ex.slot);
       if (ex.options) {
         check(ex.options.length === 3 && new Set(ex.options).size === 3 && ex.options.includes(ex.answer), `${where} conjugate: opciones repetidas, escasas o sin la respuesta`);
         check(ex.options.filter((o) => o !== ex.answer).every((o) => !isCorrect(ex, o)), `${where} conjugate: otra opción también es correcta`);
       } else {
-        check(isCorrect(ex, stripAccents(ex.answer)) && isCorrect(ex, ex.answer.toUpperCase()), `${where} conjugate: sin tildes o en mayúsculas debería aceptarse`);
-        check(wrong.every((f) => !isCorrect(ex, f)), `${where} conjugate: se acepta la forma de otra persona`);
+        check(isCorrect(ex, ex.answer.toUpperCase()), `${where} conjugate: en mayúsculas debería aceptarse`);
+        check(wrong.every((f) => !isCorrect(ex, f)), `${where} conjugate: se acepta una forma equivocada`);
+        check(isCorrect(ex, ex.answer.replace(/’/g, "'")) && (!/n’t/.test(ex.answer) || isCorrect(ex, ex.answer.replace(/won’t/, 'will not').replace(/n’t/, ' not'))), `${where} conjugate: la negativa entera o con apóstrofo recto debería aceptarse`);
       }
       break;
     }
     case 'match':
       check(ex.pairs.length >= 3, `${where} match: pocas parejas`);
       check(new Set(ex.pairs.map((p) => p.es)).size === ex.pairs.length, `${where} match: parejas ambiguas`);
-      check(new Set(ex.pairs.map((p) => normalizeFr(frText(p.fr)))).size === ex.pairs.length, `${where} match: frases repetidas`);
+      check(new Set(ex.pairs.map((p) => normalizeEn(enText(p.en)))).size === ex.pairs.length, `${where} match: frases repetidas`);
       break;
   }
 }
@@ -628,7 +667,7 @@ for (const l of LESSONS) {
       check((l.phrases ?? []).every((id) => exs.some((e) => e.type === 'intro' && e.phrase.id === id)), `${l.id}: alguna palabra no se presenta`);
       // Una palabra solo compite con palabras: una frase entre las opciones delataría la respuesta.
       for (const e of exs)
-        if (e.type === 'pickFrench' || e.type === 'listen') check(e.options.every((o) => "id" in o && isWord(String(o.id))), `${l.id}: opciones que mezclan palabras y frases`);
+        if (e.type === 'pickEnglish' || e.type === 'listen') check(e.options.every((o) => "id" in o && isWord(String(o.id))), `${l.id}: opciones que mezclan palabras y frases`);
     }
     // Producir: con el teclado activado, dos frases para escribir si hay dos que quepan.
     if (l.kind === 'learn' && seed % 4 !== 1 && (l.phrases ?? []).filter((id) => writable(PHRASES[id])).length >= 2)
@@ -640,7 +679,8 @@ for (const l of LESSONS) {
     generated += exs.length;
   }
 }
-for (const t of ['intro', 'pickMeaning', 'pickFrench', 'listen', 'build', 'fill', 'dictation', 'trueFalse', 'match', 'respond', 'conversation', 'write', 'speak', 'conjTable', 'conjugate'])
+// Las tablas y la conjugación solo salen si el contenido tiene verbos (llegan con la zona 1).
+for (const t of ['intro', 'pickMeaning', 'pickEnglish', 'listen', 'build', 'fill', 'dictation', 'trueFalse', 'match', 'respond', 'conversation', 'write', 'speak', ...(VERBS.length ? ['conjTable', 'conjugate'] : [])])
   check(seenTypes.has(t), `ninguna lección genera ejercicios de tipo ${t}`);
 const allDone = Object.fromEntries(LESSONS.map((l) => [l.id, true]));
 for (let seed = 1; seed <= 40; seed++) {
@@ -651,7 +691,7 @@ for (let seed = 1; seed <= 40; seed++) {
 }
 check(buildPractice({}, {}, { audio: false }).length === 0, 'la práctica sin lecciones debería estar vacía');
 
-// Desafío del trébol: incluso con solo la primera lección hecha
+// Desafío del paraguas: incluso con solo la primera lección hecha
 for (const done of [{ [LESSONS[0].id]: true }, allDone]) {
   for (let seed = 1; seed <= 40; seed++) {
     const exs = buildChallenge(done, {}, { audio: seed % 2 === 0, speak: true, write: true, rng: seeded(seed) });
@@ -701,48 +741,48 @@ check(s.current === 1, 'primer día: racha 1');
 check(!registerActivity(s, dayN(0)).extended, 'segunda lección del mismo día no suma');
 s = registerActivity(s, dayN(1)).streak;
 check(s.current === 2, 'día siguiente: racha 2');
-check(reconcile(s, dayN(3)).lost === 2, 'saltar un día sin trébol pierde la racha');
+check(reconcile(s, dayN(3)).lost === 2, 'saltar un día sin paraguas pierde la racha');
 check(registerActivity(s, dayN(3)).streak.current === 1, 'tras perderla, vuelve a 1');
 for (let d = 2; d < FREEZE_EVERY; d++) s = registerActivity(s, dayN(d)).streak;
-check(FREEZE_EVERY === 18, 'el trébol por racha debe darse cada 18 días');
-check(s.current === 18 && s.freezes === 1, `18 días: racha 18 y un trébol (hay ${s.current}/${s.freezes})`);
+check(FREEZE_EVERY === 18, 'el paraguas por racha debe darse cada 18 días');
+check(s.current === 18 && s.freezes === 1, `18 días: racha 18 y un paraguas (hay ${s.current}/${s.freezes})`);
 const last = dayN(FREEZE_EVERY - 1);
 const frozen = reconcile(s, addDays(last, 2));
-check(frozen.usedFreezes === 1 && frozen.streak.current === 18 && frozen.streak.freezes === 0, 'un día saltado gasta el trébol');
-check(registerActivity(s, addDays(last, 2)).streak.current === 19, 'el trébol mantiene la racha al volver');
-check(reconcile(s, addDays(last, 3)).lost === 18, 'dos días saltados con un trébol pierden la racha');
+check(frozen.usedFreezes === 1 && frozen.streak.current === 18 && frozen.streak.freezes === 0, 'un día saltado gasta el paraguas');
+check(registerActivity(s, addDays(last, 2)).streak.current === 19, 'el paraguas mantiene la racha al volver');
+check(reconcile(s, addDays(last, 3)).lost === 18, 'dos días saltados con un paraguas pierden la racha');
 check(registerActivity(s, addDays(last, 60)).streak.best === 18, 'la mejor racha se conserva');
 {
   let z = emptyStreak();
   for (let d = 0; d < FREEZE_EVERY; d++) z = registerActivity(z, dayN(d), false).streak;
-  check(z.current === 18 && z.freezes === 0, 'sin las líneas 1 y 2 la racha de 18 días no da trébol');
+  check(z.current === 18 && z.freezes === 0, 'sin las líneas 1 y 2 la racha de 18 días no da paraguas');
 }
 
-// Trébol por desafío: líneas 1 y 2, solo sin tréboles activos, uno cada 4 días, fallo bloquea el día
+// Paraguas por desafío: líneas 1 y 2, solo sin paraguas activos, uno cada 4 días, fallo bloquea el día
 {
   let pr: Progress = { ...initialProgress(), onboarded: true };
   const at = new Date(2026, 0, 10, 12);
   const rec = { times: 1, best: 1, firstAt: '', lastAt: '' };
   check(challengeStatus(pr, 5, at) === 'locked', 'sin las líneas 1 y 2 el desafío debe estar bloqueado');
-  check(!applyChallengeWin(pr, at).earned, 'sin las líneas 1 y 2 no se puede ganar un trébol');
+  check(!applyChallengeWin(pr, at).earned, 'sin las líneas 1 y 2 no se puede ganar un paraguas');
   pr = { ...pr, completed: Object.fromEntries(UNITS[0].lessons.map((l) => [l.id, rec])) };
   check(challengeStatus(pr, 5, at) === 'locked', 'con solo la línea 1 el desafío sigue bloqueado');
   pr = { ...pr, completed: Object.fromEntries([...UNITS[0].lessons, ...UNITS[1].lessons].map((l) => [l.id, rec])) };
   check(challengeStatus(pr, 5, at) === 'available', 'con las líneas 1 y 2 el desafío está disponible');
 
   const won = applyChallengeWin(pr, at);
-  check(won.earned && won.progress.streak.freezes === 1, 'superar el desafío da un trébol');
-  check(won.progress.counters.challenges === 1 && won.progress.achievements['trefle'], 'el sello del guardián no se desbloquea');
+  check(won.earned && won.progress.streak.freezes === 1, 'superar el desafío da un paraguas');
+  check(won.progress.counters.challenges === 1 && won.progress.achievements['umbrella'], 'el sello del guardián no se desbloquea');
   pr = won.progress;
-  check(challengeStatus(pr, 5, at) === 'hasClover', 'con un trébol activo no se puede hacer el desafío');
-  check(!applyChallengeWin(pr, at).earned, 'con un trébol activo no se gana otro con el desafío');
+  check(challengeStatus(pr, 5, at) === 'hasUmbrella', 'con un paraguas activo no se puede hacer el desafío');
+  check(!applyChallengeWin(pr, at).earned, 'con un paraguas activo no se gana otro con el desafío');
 
-  // Se gasta el trébol: aun así hay que esperar 4 días desde que se ganó
+  // Se gasta el paraguas: aun así hay que esperar 4 días desde que se ganó
   pr = { ...pr, streak: { ...pr.streak, freezes: 0 } };
   check(CHALLENGE_COOLDOWN_DAYS === 4, 'la espera del desafío debe ser de 4 días');
   for (let d = 0; d < 4; d++) check(challengeStatus(pr, 5, new Date(2026, 0, 10 + d, 9)) === 'cooldown', `día +${d}: el desafío debe seguir en espera`);
   check(challengeStatus(pr, 5, new Date(2026, 0, 14, 9)) === 'available', 'a los 4 días vuelve a estar disponible');
-  check(!applyChallengeWin(pr, new Date(2026, 0, 12, 9)).earned, 'durante la espera no se gana un trébol');
+  check(!applyChallengeWin(pr, new Date(2026, 0, 12, 9)).earned, 'durante la espera no se gana un paraguas');
 
   const failed: Progress = { ...pr, challengeFailedOn: '2026-01-14' };
   check(challengeStatus(failed, 5, new Date(2026, 0, 14, 20)) === 'failedToday', 'tras fallar no se puede repetir el mismo día');
@@ -751,7 +791,7 @@ check(registerActivity(s, addDays(last, 60)).streak.best === 18, 'la mejor racha
   // Con la racha se puede llegar a 3, nunca más
   let st: StreakState = { ...emptyStreak(), freezes: MAX_FREEZES, current: 35, best: 35, lastDay: '2026-02-01' };
   st = registerActivity(st, '2026-02-02').streak; // día 36: múltiplo de 18
-  check(st.freezes === MAX_FREEZES && MAX_FREEZES === 3, 'la racha no puede pasar de 3 tréboles');
+  check(st.freezes === MAX_FREEZES && MAX_FREEZES === 3, 'la racha no puede pasar de 3 paraguas');
 }
 
 // ---------- 4. Recorrido completo ----------
@@ -873,7 +913,7 @@ check(cleanName('  Ana   María ') === 'Ana María' && cleanName('x'.repeat(50))
           const c = sessionCheer(ev, acc, name, rng);
           check(c.es && !c.es.includes('{') && !c.es.includes(' ,') && !c.es.includes(',,'), `mensaje mal formado (${ev}): ${c.es}`);
           check(!name || c.es.includes(name), `el mensaje (${ev}) no usa el nombre: ${c.es}`);
-          check(!c.fr || !/[぀-ヿ一-鿿]/.test(c.fr), `el mensaje (${ev}) no está en francés: ${c.fr}`);
+          check(!c.en || !/[぀-ヿ一-鿿]/.test(c.en), `el mensaje (${ev}) no está en francés: ${c.en}`);
         }
   for (const d of [1, 2, 7, 14, 30, 100, 101])
     for (const name of ['Ana', '']) {
@@ -881,7 +921,7 @@ check(cleanName('  Ana   María ') === 'Ana María' && cleanName('x'.repeat(50))
       check(!t.includes('{') && (!name || t.includes(name)), `racha ${d}: ${t}`);
     }
   for (const h of [3, 8, 15, 22]) check(greeting('Ana', new Date(2026, 0, 1, h)).es.endsWith(', Ana'), `saludo de las ${h}`);
-  check(greeting('', new Date(2026, 0, 1, 9)).fr === 'Bonjour' && greeting('', new Date(2026, 0, 1, 21)).fr === 'Bonsoir', 'saludo: Bonjour de día y Bonsoir de noche');
+  check(greeting('', new Date(2026, 0, 1, 9)).en === 'Good morning' && greeting('', new Date(2026, 0, 1, 15)).en === 'Good afternoon' && greeting('', new Date(2026, 0, 1, 21)).en === 'Good evening', 'saludo: morning, afternoon y evening');
 }
 check(LESSONS.every((l) => p.completed[l.id]), 'no se completaron todas las lecciones');
 check(p.counters.stories === STORIES.length && p.achievements['primera-historia'], 'las historias no cuentan para sus sellos');
@@ -971,7 +1011,8 @@ console.log('• Repaso de todo lo aprendido');
   const rids = reviewIds(everything);
   check(rids.some((id) => /^c\d+-\d+$/.test(id)) && rids.some((id) => PHRASES[id]), 'el repaso debe incluir frases y curiosidades');
   check(VERBS.every((v) => rids.includes(conjStatId(v))), 'el repaso debe incluir los verbos de las tablas vistas');
-  {
+  // Sin verbos en el contenido (el andamio en francés no conjuga), no hay nada que comprobar aquí.
+  if (VERBS.length) {
     const lesson = VERBS[0].lesson;
     const got = reviewIds({ [lesson]: rec }).filter((id) => id.startsWith('conj-'));
     const want = VERBS.filter((v) => v.lesson === lesson).map(conjStatId);
@@ -1026,13 +1067,13 @@ console.log('• Recordatorio de racha');
   check(mt.title.includes('5 días') && mt.body.includes('la perderás') && !mt.body.includes('Queda'), `texto de la mañana: ${mt.body}`);
   check(reminderText(streakAtRisk(streak({}), at(T, 21, 30))!).body.startsWith('Quedan 3 horas'), 'por la noche avisa de las horas que quedan');
   check(reminderText(streakAtRisk(streak({}), at(T, 23, 30))!).body.startsWith('Queda 1 hora'), 'a última hora: «Queda 1 hora»');
-  check(reminderText(streakAtRisk(streak({ freezes: 1 }), at(T, 10))!).body.includes('tu único trébol'), 'con un trébol lo dice');
-  check(reminderText(streakAtRisk(streak({ freezes: 2 }), at(T, 10))!).body.includes('uno de tus 2 tréboles'), 'con varios trébol los cuenta');
+  check(reminderText(streakAtRisk(streak({ freezes: 1 }), at(T, 10))!).body.includes('tu único paraguas'), 'con un paraguas lo dice');
+  check(reminderText(streakAtRisk(streak({ freezes: 2 }), at(T, 10))!).body.includes('uno de tus 2 paraguas'), 'con varios paraguas los cuenta');
   check(reminderText(streakAtRisk(streak({ current: 1 }), at(T, 10))!).title.includes('1 día '), 'singular: «1 día»');
   check(reminderText(morning, 'Ana').title.startsWith('¡Ojo, Ana!') && reminderText(morning).title.startsWith('¡Ojo!'), 'el aviso usa el nombre si lo hay');
-  // Un día saltado cubierto por un trébol: la racha sigue en juego, ya sin trébol.
+  // Un día saltado cubierto por un paraguas: la racha sigue en juego, ya sin paraguas.
   const covered = streakAtRisk(streak({ lastDay: addDays(T, -2), freezes: 1 }), at(T, 10));
-  check(covered?.streak === 5 && covered.freezes === 0, 'tras gastar el trébol la racha sigue en juego');
+  check(covered?.streak === 5 && covered.freezes === 0, 'tras gastar el paraguas la racha sigue en juego');
 }
 
 console.log('• Vocabulario');
@@ -1040,30 +1081,24 @@ console.log('• Vocabulario');
   const allIds = Object.keys(PHRASES);
   const words = learnedWords(allIds);
   check(words.length > 50, `pocas palabras extraídas (${words.length})`);
-  check(new Set(words.map((w) => w.fr.toLowerCase())).size === words.length, 'palabras repetidas en el vocabulario');
-  check(words.every((w) => w.phrases.length > 0 && !FUNCTION_GLOSS[w.fr.toLowerCase()]), 'cada palabra debe venir de alguna frase y no ser gramatical');
-  const missing = words.filter((w) => !w.es).map((w) => w.fr);
+  check(new Set(words.map((w) => w.en.toLowerCase())).size === words.length, 'palabras repetidas en el vocabulario');
+  check(words.every((w) => w.phrases.length > 0 && !FUNCTION_GLOSS[w.en.toLowerCase()]), 'cada palabra debe venir de alguna frase y no ser gramatical');
+  const missing = words.filter((w) => !w.es).map((w) => w.en);
   check(!missing.length, `vocabulario: ${missing.length} palabras sin significado (p. ej. ${missing.slice(0, 5).join(', ')}): añádelas a src/data/glossary.ts`);
-  // Las palabras de las frases en los dos géneros: el glosario sirve para los dos.
   const keys = new Set<string>();
-  for (const g of ['m', 'f'] as const) {
-    setGender(g);
-    for (const ph of Object.values(PHRASES)) for (const t of wordTokens(ph).filter(isContentWord)) keys.add(t.fr.toLowerCase().replace(/[’‘]/g, "'"));
-  }
-  setGender(GENDER);
+  for (const ph of Object.values(PHRASES)) for (const t of wordTokens(ph).filter(isContentWord)) keys.add(t.en.toLowerCase().replace(/[’‘]/g, "'"));
   const unused = Object.keys(GLOSSARY).filter((k) => !keys.has(k));
   check(!unused.length, `glossary.ts: palabras que no salen en ninguna frase (${unused.slice(0, 5).join(', ')})`);
   check(Object.keys(GLOSSARY).every((k) => k === k.toLowerCase() && !k.includes('’')), 'glossary.ts: las claves van en minúscula y con apóstrofo recto');
   console.log(`    ${words.length} palabras, todas con significado; ${storyWords.size} palabras distintas en las historias`);
 
   const find = (q: string) => allIds.filter((id) => matchesQuery(q, phraseSearchText(id)));
-  const merci = allIds.find((id) => frText(PHRASES[id]).startsWith('Merci beaucoup'))!;
+  const merci = allIds.find((id) => enText(PHRASES[id]).startsWith('Merci beaucoup'))!;
   check(!!merci, 'falta una frase con «Merci beaucoup» para probar la búsqueda');
   for (const q of ['gracias', 'GRACIAS', 'merci', 'MERCI beau', 'muchas'])
     check(find(q).includes(merci), `buscar «${q}» debe encontrar «Merci beaucoup»`);
   check(find('').length === allIds.length, 'sin búsqueda se ve todo');
   check(find('etudiant').length > 0 && find('etudiant').length === find('étudiant').length, 'la búsqueda no distingue tildes');
-  check(find('soeur').length > 0 && find('soeur').length === find('sœur').length, 'la búsqueda trata œ como oe');
 }
 
 // ---------- 5. Copias de seguridad ----------
@@ -1096,7 +1131,9 @@ for (const { id, color } of [...UNITS, { id: 'curiosidades', color: CURIOSITY_CO
   const ok = /^#[0-9a-f]{6}$/i.test(color);
   check(ok, `color: ${id} no es un hex de 6 cifras (${color})`);
   if (!ok) continue;
-  check(contrastRatio(textOn(color), color) >= MIN_CONTRAST, `color: el texto no se lee sobre la línea ${id} (${color})`);
+  const fill = fillFor(color);
+  check(contrastRatio(textOn(fill), fill) >= MIN_CONTRAST, `color: el texto no se lee sobre la línea ${id} (${color})`);
+  check(fill === color || contrastRatio(textOn(color), color) < MIN_CONTRAST, `color: ${id} se oscurece sin hacer falta`);
   for (const theme of ['light', 'dark'] as const)
     for (const bg of BACKGROUNDS[theme])
       check(contrastRatio(inkFor(color, theme), bg) >= MIN_CONTRAST, `color: el texto de la línea ${id} no se lee sobre ${bg} (tema ${theme})`);

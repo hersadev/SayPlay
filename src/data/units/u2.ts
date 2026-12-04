@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u2.text.ts. */
 export const u2: Unit = {
   id: 'u2',
+  line: 'Central',
   title: 'Presentarse',
-  titleFr: 'Je m’appelle…',
+  titleEn: 'Je m’appelle…',
   description: 'Di cómo te llamas, de dónde eres, qué idiomas hablas y a qué te dedicas.',
-  color: '#003ca6',
+  color: '#E32017',
   level: 'A1',
   can: ['Presentarme y preguntar el nombre', 'Decir de dónde soy y dónde vivo', 'Hablar de los idiomas que hablo', 'Decir a qué me dedico', 'Los verbos être, venir, habiter y parler', 'Deletrear y preguntar cómo se escribe algo'],
   phrases: [],

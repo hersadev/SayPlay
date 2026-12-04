@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -23,26 +23,26 @@ const text: LineText = {
     P('u16-entrain', 'Je suis en train de travailler .', 'Estoy trabajando (ahora mismo)', 'Être en train de + infinitivo insiste en que algo está pasando justo ahora. Muchas veces basta el presente: je travaille.'),
     P('u16-jetaisentrain', 'J’étais en train de dormir quand tu {as_appelé|appelais|appelles} .', 'Estaba durmiendo cuando llamaste', 'En una historia, être en imparfait (j’étais en train de…) es el decorado; quand + passé composé, lo que lo interrumpe.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u16-w-voleur', 'le voleur', 'el ladrón', '«Au voleur !»: ¡al ladrón!'),
-    W('u16-w-voler', 'voler', 'robar', 'También volar: «l’avion vole».'),
-    W('u16-w-accident', 'l’accident', 'el accidente', 'Masculino: «un accident».'),
-    W('u16-w-police', 'la police', 'la policía (el cuerpo)', 'Un policía es un policier.'),
-    W('u16-w-casser', 'casser', 'romper', '«Je me suis cassé la jambe».'),
-    W('u16-w-seperdre', 'se perdre', 'perderse', '«Je me suis perdu(e)».'),
-    W('u16-w-glisser', 'glisser', 'resbalar'),
-    W('u16-w-avoirpeur', 'avoir peur', 'tener miedo', '«J’ai eu peur»: me asusté.'),
-    W('u16-w-portefeuille', 'le portefeuille', 'la cartera', 'La de los billetes. La de clase es le cartable.'),
-    W('u16-w-pompiers', 'les pompiers', 'los bomberos', 'Masculino plural. Su número de emergencias es el 18.'),
-    W('u16-w-toutacoup', 'tout à coup', 'de repente', 'Lo mismo que soudain.'),
-    W('u16-w-finalement', 'finalement', 'al final', '«Finalement, on est restés à la maison»: al final nos quedamos en casa.'),
-    W('u16-w-heureusement', 'heureusement', 'por suerte'),
-    W('u16-w-malheureusement', 'malheureusement', 'por desgracia'),
-    W('u16-w-cejourla', 'ce jour-là', 'aquel día'),
-    W('u16-w-pendantque', 'pendant que', 'mientras', '«Pendant que je dormais…»: mientras dormía…'),
-    W('u16-w-acemomentla', 'à ce moment-là', 'en ese momento'),
-    W('u16-w-enfin', 'enfin', 'por fin', 'También «en fin» para matizar.'),
-    W('u16-w-fois', 'une fois', 'una vez', '«Il était une fois…»: érase una vez…'),
-    W('u16-w-veille', 'la veille', 'el día anterior', '«La veille de Noël»: Nochebuena.'),
+    W('u16-w-voleur', 'le voleur', 'el ladrón', 'n.', '«Au voleur !»: ¡al ladrón!'),
+    W('u16-w-voler', 'voler', 'robar', 'v.', 'También volar: «l’avion vole».'),
+    W('u16-w-accident', 'l’accident', 'el accidente', 'n.', 'Masculino: «un accident».'),
+    W('u16-w-police', 'la police', 'la policía (el cuerpo)', 'n.', 'Un policía es un policier.'),
+    W('u16-w-casser', 'casser', 'romper', 'v.', '«Je me suis cassé la jambe».'),
+    W('u16-w-seperdre', 'se perdre', 'perderse', 'v.', '«Je me suis perdu(e)».'),
+    W('u16-w-glisser', 'glisser', 'resbalar', 'v.'),
+    W('u16-w-avoirpeur', 'avoir peur', 'tener miedo', 'v.', '«J’ai eu peur»: me asusté.'),
+    W('u16-w-portefeuille', 'le portefeuille', 'la cartera', 'n.', 'La de los billetes. La de clase es le cartable.'),
+    W('u16-w-pompiers', 'les pompiers', 'los bomberos', 'n.', 'Masculino plural. Su número de emergencias es el 18.'),
+    W('u16-w-toutacoup', 'tout à coup', 'de repente', 'adv.', 'Lo mismo que soudain.'),
+    W('u16-w-finalement', 'finalement', 'al final', 'adv.', '«Finalement, on est restés à la maison»: al final nos quedamos en casa.'),
+    W('u16-w-heureusement', 'heureusement', 'por suerte', 'adv.'),
+    W('u16-w-malheureusement', 'malheureusement', 'por desgracia', 'adv.'),
+    W('u16-w-cejourla', 'ce jour-là', 'aquel día', 'adv.'),
+    W('u16-w-pendantque', 'pendant que', 'mientras', 'conj.', '«Pendant que je dormais…»: mientras dormía…'),
+    W('u16-w-acemomentla', 'à ce moment-là', 'en ese momento', 'adv.'),
+    W('u16-w-enfin', 'enfin', 'por fin', 'adv.', 'También «en fin» para matizar.'),
+    W('u16-w-fois', 'une fois', 'una vez', 'n.', '«Il était une fois…»: érase una vez…'),
+    W('u16-w-veille', 'la veille', 'el día anterior', 'n.', '«La veille de Noël»: Nochebuena.'),
   ],
   respond: {
     'u16-l1': [
@@ -54,7 +54,7 @@ const text: LineText = {
       { context: 'Llegas con la rodilla raspada.', npc: L('Qu’est-ce que tu as ?', '¿Qué te ha pasado?'), answer: 'u16-tombe', wrong: ['u16-aide', 'u11-rhume'] },
     ],
     'u16-l3': [
-      { context: 'Nunca has estado en Córcega.', npc: L('La Corse ? Tu y es déjà allé ?', '¿Córcega? ¿Has estado allí alguna vez?', F('La Corse ? Tu y es déjà allée ?')), answer: 'u16-jamais', wrong: ['u16-jysuis', 'u16-onyva'] },
+      { context: 'Nunca has estado en Córcega.', npc: L('La Corse ? Tu y es déjà allé ?', '¿Córcega? ¿Has estado allí alguna vez?'), answer: 'u16-jamais', wrong: ['u16-jysuis', 'u16-onyva'] },
       { context: 'Pasaste unos días en Lyon el verano pasado.', npc: L('Tu connais Lyon ?', '¿Conoces Lyon?'), answer: 'u16-jysuis', wrong: ['u16-jamais', 'u12-cherche'] },
     ],
     'u16-l4': [
@@ -68,25 +68,18 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u16-jamais': { fr: 'Non , j’y suis jamais allé .', note: 'Sin ne, como casi siempre al hablar: j’y suis jamais allé, j’ai rien vu.' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u16-tombe': F('Je suis {tombée|tombais|tomber} dans la rue .', undefined, { note: 'Tomber (caer, caerse) va con être y sin pronombre: je suis tombée, «me caí».' }),
-    'u16-aide': F('Un homme m’a aidée .', undefined, { note: 'El pronombre va delante del auxiliar: il m’a aidée. Aider no lleva preposición: aider quelqu’un. Con avoir, el participio concuerda con el complemento que va delante: m’ eres tú, así que aidée.' }),
-    'u16-jysuis': F('J’y suis allée l’année dernière .', undefined, { note: 'Y va delante del auxiliar: j’y suis allée. L’année dernière: «el año pasado».' }),
-    'u16-jamais': F('Non , je n’y suis {jamais|rien|personne} allée .', undefined, { note: 'Ne… jamais (nunca) rodea al auxiliar como ne… pas: je n’y suis jamais allée.' }),
+    'u16-jamais': { en: 'Non , j’y suis jamais allé .', note: 'Sin ne, como casi siempre al hablar: j’y suis jamais allé, j’ai rien vu.' },
   },
   turns: {
     'u16-c': [
-      { npc: L('Enfin ! Qu’est-ce qui s’est passé ? Tu es tout mouillé !', '¡Por fin! ¿Qué ha pasado? ¡Estás empapado!', F('Enfin ! Qu’est-ce qui s’est passé ? Tu es toute mouillée !', '¡Por fin! ¿Qué ha pasado? ¡Estás empapada!')) },
+      { npc: L('Enfin ! Qu’est-ce qui s’est passé ? Tu es tout mouillé !', '¡Por fin! ¿Qué ha pasado? ¡Estás empapado!') },
       { me: { answer: L('Il pleuvait et j’étais à pied .', 'Llovía e iba andando.'), wrong: ['u8-beau', 'u15-verra'], phrase: 'u16-pleuvait' } },
       { npc: L('Tu n’avais pas de parapluie ?', '¿No llevabas paraguas?') },
       { me: { answer: 'u16-oublie', wrong: ['u16-monde', 'u12-meuble'] } },
       { npc: L('Oh là là ! Et alors ?', '¡Madre mía! ¿Y entonces?') },
       { me: { answer: 'u16-tombe', wrong: ['u16-onyva', 'u12-voisins'] } },
       { npc: L('Oh non ! Ça va ?', '¡Oh, no! ¿Estás bien?') },
-      { me: { answer: L('Oui , oui . Un homme m’a aidé .', 'Sí, sí. Un hombre me ayudó.', F('Oui , oui . Un homme m’a aidée .')), wrong: ['u16-jamais', 'u14-carafe'], phrase: 'u16-aide' } },
+      { me: { answer: L('Oui , oui . Un homme m’a aidé .', 'Sí, sí. Un hombre me ayudó.'), wrong: ['u16-jamais', 'u14-carafe'], phrase: 'u16-aide' } },
       { npc: L('Heureusement ! Bon , un chocolat chaud pour toi ?', '¡Menos mal! Bueno, ¿un chocolate caliente para ti?') },
       { me: { answer: L('Oh oui , bonne idée !', '¡Ay, sí, buena idea!'), wrong: ['u16-incroyable', 'u11-tousse'], phrase: null } },
     ],

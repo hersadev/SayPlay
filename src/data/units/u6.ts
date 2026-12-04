@@ -3,10 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u6.text.ts. */
 export const u6: Unit = {
   id: 'u6',
+  line: 'District',
   title: 'La ciudad',
-  titleFr: 'En ville',
+  titleEn: 'En ville',
   description: 'Pregunta dónde está algo, entiende las indicaciones y muévete en metro.',
-  color: '#6eca97',
+  color: '#00782A',
   level: 'A1',
   can: ['Preguntar dónde está un sitio', 'Usar aller con au, à la y aux', 'Entender y dar indicaciones sencillas', 'Moverme en metro'],
   phrases: [],

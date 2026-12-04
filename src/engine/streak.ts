@@ -57,12 +57,12 @@ export interface ActivityResult {
   earnedFreeze: boolean;
 }
 
-/** Suma un trébol (desafío superado), sin pasar del máximo. */
+/** Suma un paraguas (desafío superado), sin pasar del máximo. */
 export const addFreeze = (s: StreakState): StreakState => ({ ...s, freezes: Math.min(MAX_FREEZES, s.freezes + 1) });
 
 /**
  * Registra que hoy se ha completado una lección. `canEarnFreeze` permite ganar
- * el trébol de cada FREEZE_EVERY días de racha (solo tras completar las líneas 1 y 2).
+ * el paraguas de cada FREEZE_EVERY días de racha (solo tras completar las dos primeras líneas).
  */
 export function registerActivity(s: StreakState, today: string, canEarnFreeze = true): ActivityResult {
   const r = reconcile(s, today).streak;

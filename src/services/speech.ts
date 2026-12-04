@@ -1,12 +1,12 @@
 /**
- * Voz francesa: la síntesis de voz del propio dispositivo (Web Speech API).
+ * Voz inglesa: la síntesis de voz del propio dispositivo (Web Speech API).
  *
- * Se busca una voz en francés de Francia (fr-FR) y, si no la hay, cualquier francesa
- * (Canadá, Bélgica, Suiza). Si el sistema tiene varias, los personajes masculinos usan
+ * Se busca una voz de inglés británico (en-GB) y, si no la hay, cualquier inglesa (Irlanda,
+ * Australia, Estados Unidos…). Si el sistema tiene varias, los personajes masculinos usan
  * otra distinta; si solo hay una, se le baja un poco el tono.
  */
 import { useEffect, useState } from 'react';
-import { frText } from '../data/line';
+import { enText } from '../data/line';
 import { tokenSpeech } from '../data/speechText';
 import type { Line, Token, Voice } from '../types';
 
@@ -43,17 +43,19 @@ const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 const voices: Record<Voice, SpeechSynthesisVoice | null> = { f: null, m: null };
 const listeners = new Set<() => void>();
 
-/** Nombres habituales de voces francesas masculinas (iOS, macOS, Windows, Android). */
-const MALE = /thomas|daniel|nicolas|paul|henri|guillaume|jacques|fran[cç]ois|male|homme|masculin/i;
+/** Nombres habituales de voces británicas masculinas (iOS, macOS, Windows, Android). */
+const MALE = /daniel|arthur|oliver|george|ryan|thomas|alfie|\bmale\b|\bman\b/i;
 /** Y femeninas. */
-const FEMALE = /am[eé]lie|audrey|aur[eé]lie|marie|julie|hortense|denise|c[eé]line|virginie|female|femme|f[eé]minin|google/i;
+const FEMALE = /kate|serena|stephanie|martha|hazel|susan|libby|sonia|maisie|female|woman/i;
 
 function pickVoice() {
   if (!supported) return;
   const all = window.speechSynthesis.getVoices();
-  const fr = all.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith('fr'));
-  const france = fr.filter((v) => /fr-fr/i.test(v.lang.replace('_', '-')));
-  const pool = france.length ? france : fr;
+  const en = all.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith('en'));
+  const british = en.filter((v) => /^en-gb/i.test(v.lang.replace('_', '-')));
+  // Sin británica, mejor una de Irlanda o Australia que la americana.
+  const near = en.filter((v) => /^en-(ie|au|nz|za)/i.test(v.lang.replace('_', '-')));
+  const pool = british.length ? british : near.length ? near : en;
   // Mejor las de Google o las «mejoradas» del sistema, que suenan más naturales.
   const ranked = [...pool].sort((a, b) => score(b) - score(a));
   voices.f = ranked.find((v) => FEMALE.test(v.name) && !MALE.test(v.name)) ?? ranked[0] ?? null;
@@ -81,7 +83,7 @@ function speakWithSystem(text: string, slow: boolean, voice: Voice): Promise<voi
   synth.cancel();
   const id = playId;
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'fr-FR';
+  u.lang = 'en-GB';
   const v = voices[voice] ?? voices.f;
   if (v) u.voice = v;
   // Sin una voz masculina propia, la misma con el tono algo más grave.
@@ -122,12 +124,12 @@ function speakWithSystem(text: string, slow: boolean, voice: Voice): Promise<voi
 }
 
 export const speechSupported = () => supported;
-export const hasFrenchVoice = () => voices.f !== null;
+export const hasEnglishVoice = () => voices.f !== null;
 
-export function useFrenchVoice(): boolean {
-  const [ok, setOk] = useState(hasFrenchVoice());
+export function useEnglishVoice(): boolean {
+  const [ok, setOk] = useState(hasEnglishVoice());
   useEffect(() => {
-    const l = () => setOk(hasFrenchVoice());
+    const l = () => setOk(hasEnglishVoice());
     listeners.add(l);
     pickVoice();
     return () => {
@@ -167,7 +169,7 @@ export function whenQuiet(maxMs = 8000): Promise<void> {
   return Promise.race([wait(), new Promise<void>((r) => setTimeout(r, maxMs))]);
 }
 
-export const speakLine = (line: Line, opts?: SpeakOptions) => speakText(frText(line), opts);
+export const speakLine = (line: Line, opts?: SpeakOptions) => speakText(enText(line), opts);
 
 /** Silencio entre dos frases encadenadas; no se cumple si mientras tanto suena otra cosa. */
 export function pause(ms: number): Promise<void> {

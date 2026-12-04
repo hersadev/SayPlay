@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CloverSlots } from '../components/CloverSlots';
+import { UmbrellaSlots } from '../components/UmbrellaSlots';
 import { Stamp } from '../components/ui';
 import { achievementById } from '../data/achievements';
 import { personalize } from '../engine/cheer';
@@ -16,7 +16,7 @@ interface Result {
   achievements: string[];
 }
 
-/** Desafío del trébol: 10 preguntas seguidas sin fallar para ganar un trébol. */
+/** Desafío del paraguas: 10 preguntas seguidas sin fallar para ganar un paraguas. */
 export function Challenge({ onExit }: { onExit: () => void }) {
   const { progress, winChallenge, startChallenge } = useStore();
   const [result, setResult] = useState<Result | null>(null);
@@ -36,13 +36,13 @@ export function Challenge({ onExit }: { onExit: () => void }) {
         <div className="complete-body">
           {result.won ? (
             <>
-              <Stamp text="🍀" size={110} tone="blue" animate />
-              <h1>{personalize('¡Trébol conseguido{n}!', progress.name)}</h1>
+              <Stamp text="☂️" size={110} tone="blue" animate />
+              <h1>{personalize('¡Paraguas conseguido{n}!', progress.name)}</h1>
               <p className="muted">
                 {CHALLENGE_LENGTH} de {CHALLENGE_LENGTH} sin fallar. Protegerá tu racha el próximo día que no puedas practicar. El siguiente desafío estará
-                disponible cuando no te quede ningún trébol y hayan pasado {CHALLENGE_COOLDOWN_DAYS} días.
+                disponible cuando no te quede ningún paraguas y hayan pasado {CHALLENGE_COOLDOWN_DAYS} días.
               </p>
-              <CloverSlots count={freezes} />
+              <UmbrellaSlots count={freezes} />
               {result.achievements.map((id) => {
                 const a = achievementById(id)!;
                 return (
@@ -57,10 +57,10 @@ export function Challenge({ onExit }: { onExit: () => void }) {
               <span className="page-mark big" aria-hidden="true">😮‍💨</span>
               <h1>{personalize('¡Casi{n}!', progress.name)}</h1>
               <p className="muted">
-                Has acertado {result.streak} de {CHALLENGE_LENGTH} seguidas. Para ganar el trébol tienes que llegar a {CHALLENGE_LENGTH} sin fallar.
+                Has acertado {result.streak} de {CHALLENGE_LENGTH} seguidas. Para ganar el paraguas tienes que llegar a {CHALLENGE_LENGTH} sin fallar.
               </p>
               <p className="note-line">Podrás volver a intentarlo mañana.</p>
-              <CloverSlots count={freezes} />
+              <UmbrellaSlots count={freezes} />
             </>
           )}
         </div>
@@ -78,7 +78,7 @@ export function Challenge({ onExit }: { onExit: () => void }) {
       exercises={exercises}
       kind="practice"
       color="var(--ai)"
-      title="Desafío del trébol"
+      title="Desafío del paraguas"
       onExit={onExit}
       onChallengeEnd={(won, streak) => setResult({ won, streak, achievements: won ? winChallenge() : [] })}
     />

@@ -1,6 +1,6 @@
 import { Stamp } from '../components/ui';
 import { StoryCover } from '../components/StoryCover';
-import { LESSON_UNIT, lineNumber, UNITS } from '../data';
+import { LESSON_UNIT, lineName, UNITS } from '../data';
 import { CURIOSITIES, CURIOSITY_COLOR } from '../data/curiosities';
 import { STORIES } from '../data/stories';
 import { WRITING, WRITING_COLOR } from '../data/writing';
@@ -10,7 +10,7 @@ import { unitVars } from '../engine/contrast';
 
 export type StoriesView = 'historias' | 'curiosidades' | 'redaccion';
 
-/** Pestaña de lectura (historias y curiosidades del mundo francófono) y de escritura (redacciones). */
+/** Pestaña de lectura (historias y curiosidades del mundo británico) y de escritura (redacciones). */
 export function Stories({ view }: { view: StoriesView }) {
   return (
     <div className="page">
@@ -30,7 +30,7 @@ export function Stories({ view }: { view: StoriesView }) {
   );
 }
 
-/** Curiosidades de Francia: todas abiertas desde el principio. */
+/** Curiosidades del Reino Unido: todas abiertas desde el principio. */
 function Curiosities() {
   const { progress } = useStore();
   const done = CURIOSITIES.filter((c) => progress.completed[c.id]).length;
@@ -41,7 +41,7 @@ function Curiosities() {
         <div>
           <h1>Curiosidades</h1>
           <p className="muted small">
-            Costumbres y rarezas de Francia y del mundo francófono, cada una con cuatro palabras para practicar. {done}/{CURIOSITIES.length} practicadas.
+            Costumbres y rarezas del Reino Unido y del mundo anglohablante, cada una con cuatro palabras para practicar. {done}/{CURIOSITIES.length} practicadas.
           </p>
         </div>
       </header>
@@ -61,7 +61,7 @@ function Curiosities() {
   );
 }
 
-/** Redacciones del DELF: se desbloquean, como las historias, al terminar una línea. */
+/** Redacciones como las de Cambridge: se desbloquean, como las historias, al terminar una línea. */
 function Writings() {
   const { progress } = useStore();
   const done = WRITING.filter((w) => progress.completed[w.id]).length;
@@ -72,7 +72,7 @@ function Writings() {
         <div>
           <h1>Escribir</h1>
           <p className="muted small">
-            Postales, correos e invitaciones como los del DELF. Escribes tu texto, lo revisas con una lista y lo comparas con un modelo. {done}/{WRITING.length} escritas.
+            Correos, artículos y ensayos como los de los exámenes de Cambridge. Escribes tu texto, lo revisas con una lista y lo comparas con un modelo. {done}/{WRITING.length} escritas.
           </p>
         </div>
       </header>
@@ -88,7 +88,7 @@ function Writings() {
                 <strong>{w.title}</strong>
                 <small>
                   {w.level} · {w.genre} · {w.words[0]}–{w.words[1]} palabras
-                  {!unlocked && ` · se desbloquea al terminar la línea ${lineNumber(UNITS.indexOf(unit))} (${unit.title})`}
+                  {!unlocked && ` · se desbloquea al terminar la línea ${lineName(UNITS.indexOf(unit))} (${unit.title})`}
                   {unlocked && !progress.completed[w.id] && draft && ' · borrador guardado'}
                 </small>
               </span>
@@ -122,7 +122,7 @@ function Library() {
           const unit = LESSON_UNIT[s.unlockAfter];
           const unlocked = !!progress.completed[s.unlockAfter];
           const done = progress.completed[s.id];
-          const letter = lineNumber(UNITS.indexOf(unit));
+          const letter = lineName(UNITS.indexOf(unit));
           return (
             <button
               key={s.id}
@@ -132,7 +132,7 @@ function Library() {
               disabled={!unlocked}
               onClick={() => navigate(`/historia/${s.id}`)}
             >
-              <span className="book-spine" lang="fr">{s.titleFr}</span>
+              <span className="book-spine" lang="en">{s.titleEn}</span>
               <span className="book-body">
                 <StoryCover story={s} locked={!unlocked} className="book-art" />
                 <strong>{s.title}</strong>
@@ -141,7 +141,7 @@ function Library() {
               </span>
               {done && (
                 <span className="book-stamp">
-                  <Stamp text="Lu" size={44} />
+                  <Stamp text="Read" size={44} />
                 </span>
               )}
             </button>

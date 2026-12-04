@@ -5,7 +5,7 @@ import type { PhraseStat } from '../engine/progress';
 import { dueLabel, isDue, mastery, MASTERY_LABEL } from '../engine/srs';
 import { learnedWords, matchesQuery, phraseSearchText, wordLine, wordSearchText } from '../engine/vocab';
 import { useStore } from '../state/store';
-import { FrLine, SpeakButton } from './ui';
+import { EnLine, SpeakButton, WordInfo } from './ui';
 import { unitTextStyle } from '../engine/contrast';
 
 type Kind = 'frases' | 'palabras';
@@ -42,7 +42,7 @@ export function Vocabulary({ learned }: { learned: string[] }) {
       <li key={id}>
         <SpeakButton line={PHRASES[id]} withSlow={false} />
         <div className="grow">
-          <FrLine line={PHRASES[id]} size="sm" />
+          <EnLine line={PHRASES[id]} size="sm" />
           <div className="muted small">{PHRASES[id].es}</div>
           <div className="vocab-meta">
             <span className={`mastery mastery-${m}`} title={MASTERY_LABEL[m]}>
@@ -67,7 +67,7 @@ export function Vocabulary({ learned }: { learned: string[] }) {
       <input
         type="search"
         className="vocab-search"
-        placeholder="Buscar en español o en francés"
+        placeholder="Buscar en español o en inglés"
         aria-label="Buscar en el vocabulario"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -131,10 +131,11 @@ export function Vocabulary({ learned }: { learned: string[] }) {
           <div className="card">
             <ul className="phrase-list">
               {shownWords.map((w) => (
-                <li key={w.fr}>
+                <li key={w.en}>
                   <SpeakButton line={wordLine(w)} withSlow={false} />
                   <div className="grow">
-                    <FrLine line={wordLine(w)} size="sm" />
+                    <EnLine line={wordLine(w)} size="sm" />
+                    <WordInfo pos={w.pos} stress={w.stress} />
                     {w.es && <div className="muted small">{w.es}</div>}
                     {!(w.phrases.length === 1 && PHRASES[w.phrases[0]].tokens.filter((t) => !t.punct).length === 1) && (
                     <details className="word-uses">
@@ -144,7 +145,7 @@ export function Vocabulary({ learned }: { learned: string[] }) {
                       <ul>
                         {w.phrases.map((id) => (
                           <li key={id}>
-                            <FrLine line={PHRASES[id]} size="sm" />
+                            <EnLine line={PHRASES[id]} size="sm" />
                             <span className="muted small">{PHRASES[id].es}</span>
                           </li>
                         ))}

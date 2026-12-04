@@ -3,11 +3,11 @@ import type { Unit } from '../../types';
 /* Esqueleto de la línea; el texto está en u23.text.ts. */
 export const u23: Unit = {
   id: 'u23',
-  line: 'T2',
+  line: 'Manchester',
   title: 'El planeta',
-  titleFr: 'La planète',
+  titleEn: 'La planète',
   description: 'Habla de ecología y de tus costumbres, y explica causas y consecuencias.',
-  color: '#a3305e',
+  color: '#C2185B',
   level: 'B1',
   can: ['Hablar de ecología y de tus costumbres', 'Explicar la causa con parce que, comme y car', 'Distinguir grâce à y à cause de', 'Expresar la consecuencia con donc, c’est pourquoi y si bien que'],
   phrases: [],

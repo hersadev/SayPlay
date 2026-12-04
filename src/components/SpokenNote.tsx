@@ -1,4 +1,4 @@
-import { frText, L } from '../data/line';
+import { enText, L } from '../data/line';
 import type { Phrase } from '../types';
 import { SpeakButton } from './ui';
 
@@ -8,12 +8,12 @@ import { SpeakButton } from './ui';
  */
 export function SpokenNote({ phrase, compact = false }: { phrase: Phrase; compact?: boolean }) {
   if (!phrase.oral) return null;
-  const line = L(phrase.oral.fr, phrase.es);
+  const line = L(phrase.oral.en, phrase.es);
   return (
     <div className={`spoken-note${compact ? ' compact' : ''}`}>
       {!compact && <div className="spoken-kicker">🗣️ Así se dice de verdad</div>}
       <div className="spoken-row">
-        <span lang="fr" className="spoken-fr grow">{frText(line)}</span>
+        <span lang="en" className="spoken-en grow">{enText(line)}</span>
         <SpeakButton line={line} small withSlow={false} />
       </div>
       <p className="spoken-why">{phrase.oral.note}</p>

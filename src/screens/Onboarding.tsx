@@ -14,7 +14,7 @@ import { Session } from './Session';
 type Level = 'zero' | 'basic' | 'intermediate';
 
 const LEVELS: { id: Level; label: string; detail: string }[] = [
-  { id: 'zero', label: 'Nada o casi nada', detail: 'Empiezas por la línea 1. Te recomendaremos la guía de pronunciación.' },
+  { id: 'zero', label: 'Nada o casi nada', detail: 'Empiezas por la primera línea, la Victoria. Te recomendaremos la guía de pronunciación.' },
   { id: 'basic', label: 'Me defiendo un poco (A1–A2)', detail: 'Empiezas por el principio, pero puedes saltar con un examen las líneas que ya sepas.' },
   { id: 'intermediate', label: 'Ya tengo un nivel intermedio (B1)', detail: 'Ve saltando líneas con sus exámenes hasta llegar a tu nivel.' },
 ];
@@ -26,8 +26,8 @@ const FIRST = LESSONS[0];
 
 /**
  * Por dónde va la bienvenida:
- * - `start`: solo la portada, con «Probar mi primera lección» y «Ya sé algo de francés».
- * - `trial`: haciendo la 1·01, sin vidas. Lo primero que se ve de la app es francés, no un formulario.
+ * - `start`: solo la portada, con «Probar mi primera lección» y «Ya sé algo de inglés».
+ * - `trial`: haciendo la 1·01, sin vidas. Lo primero que se ve de la app es inglés, no un formulario.
  * - `after-trial`: 1·01 superada; se pregunta lo justo (nombre, ritmo, voz) y se empieza de cero.
  * - `guided`: quien ya sabe algo elige su nivel antes de empezar, como siempre.
  */
@@ -86,10 +86,10 @@ export function Onboarding() {
           <>
             <img src="icons/icon-192.png" alt="" className="onb-logo" />
             <h1>SayPlay</h1>
-            <p className="onb-fr" lang="fr">On parle français ?</p>
-            <p className="onb-lead">Aprende francés desde cero hasta el B2: lecciones cortas, conversaciones reales y la gramática justa en cada línea.</p>
+            <p className="onb-en" lang="en">Fancy a chat?</p>
+            <p className="onb-lead">Aprende inglés británico desde cero hasta el C1: lecciones cortas, conversaciones reales y la gramática justa en cada línea.</p>
             <ul className="onb-points">
-              <li><span aria-hidden="true">🚇</span> Una ruta como un plano de metro, de la zona A1 a la B2</li>
+              <li><span aria-hidden="true">🚇</span> Una ruta como el metro de Londres: de la zona 1 (A1) a la 5 (C1)</li>
               <li><span aria-hidden="true">💬</span> Diálogos de la vida real, con tu y con vous</li>
               <li><span aria-hidden="true">🔥</span> Lecciones de 3 minutos, rachas y repaso espaciado</li>
               <li><span aria-hidden="true">📴</span> Gratis, sin registro y también sin conexión</li>
@@ -100,8 +100,8 @@ export function Onboarding() {
           <>
             {path === 'after-trial' ? (
               <>
-                <Stamp text="Validé" size={88} animate />
-                <p className="onb-passed">Primera estación superada. Ya sabes saludar en francés.</p>
+                <Stamp text="Passed" size={88} animate />
+                <p className="onb-passed">Primera estación superada. Ya sabes saludar en inglés.</p>
               </>
             ) : (
               <span className="page-mark big" aria-hidden="true">👋</span>
@@ -128,8 +128,8 @@ export function Onboarding() {
               />
             </form>
             {cleanName(name) && (
-              <p className="onb-fr" lang="fr">
-                Enchanté, {cleanName(name)} !
+              <p className="onb-en" lang="en">
+                Lovely to meet you, {cleanName(name)}!
               </p>
             )}
           </>
@@ -137,8 +137,8 @@ export function Onboarding() {
         {step === 'level' && (
           <>
             <span className="page-mark big" aria-hidden="true">🇫🇷</span>
-            <h1>¿Cuánto francés sabes?</h1>
-            <p className="muted">La ruta empieza en el A1 y llega al B2. Cada línea tiene un examen para saltarla si ya la dominas.</p>
+            <h1>¿Cuánto inglés sabes?</h1>
+            <p className="muted">La ruta empieza en el A1 y llega al C1. Cada línea tiene un examen para saltarla si ya la dominas.</p>
             <div className="goal-options">
               {LEVELS.map((l) => (
                 <button key={l.id} type="button" className={`goal-opt level-opt ${level === l.id ? 'selected' : ''}`} onClick={() => setLevel(l.id)}>
@@ -168,8 +168,8 @@ export function Onboarding() {
         {step === 'voice' && (
           <>
             <span className="page-mark big" aria-hidden="true">🔊</span>
-            <h1>Escucha el francés</h1>
-            <p className="muted">SayPlay usa la voz francesa de tu dispositivo para leer las frases. Comprueba que suena:</p>
+            <h1>Escucha el inglés</h1>
+            <p className="muted">SayPlay usa la voz inglesa de tu dispositivo para leer las frases. Comprueba que suena:</p>
             <p className="muted small">¿No puedes poner sonido ahora? En cada lección tienes «No puedo escuchar ahora» para saltar los audios.</p>
             <VoiceCheck />
           </>
@@ -190,7 +190,7 @@ export function Onboarding() {
                 setI(1);
               }}
             >
-              Ya sé algo de francés
+              Ya sé algo de inglés
             </button>
           </>
         ) : (

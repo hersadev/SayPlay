@@ -1,7 +1,7 @@
 import { FUNCTION_GLOSS } from '../data/glossary';
 import { LESSON_UNIT, LESSONS, PHRASES, PHRASE_UNIT, isWord, lessonById, lessonIndex, phrasesBefore, resolve } from '../data';
 import { VERBS } from '../data/verbs';
-import { frText, wordTokens } from '../data/line';
+import { enText, wordTokens } from '../data/line';
 import type { Conversation, Exercise, Lesson, Line, Phrase, ResolvedConversation, Respond, Token, Unit } from '../types';
 import { matchesLine } from './answer';
 import { conjugate, slots, verbOfStat } from './conjugation';
@@ -15,7 +15,7 @@ import { CHALLENGE_LENGTH, PRACTICE_MAX, PRACTICE_MIN } from './sizes';
 import { buildPairs } from './pairs';
 
 export interface BuildOptions {
-  /** Hay voz francesa disponible: se añaden ejercicios de escucha. */
+  /** Hay voz inglesa disponible: se añaden ejercicios de escucha. */
   audio: boolean;
   /** Se puede usar el micrófono: se añaden ejercicios de hablar. */
   speak?: boolean;
@@ -31,7 +31,7 @@ export interface BuildOptions {
 /** Palabras gramaticales: no son vocabulario ni sirven de pista (ver FUNCTION_GLOSS). */
 const FUNCTION_WORDS = new Set(Object.keys(FUNCTION_GLOSS));
 
-export const isContentWord = (t: Token) => !t.punct && !FUNCTION_WORDS.has(t.fr.toLowerCase());
+export const isContentWord = (t: Token) => !t.punct && !FUNCTION_WORDS.has(t.en.toLowerCase());
 
 function phrase(id: string): Phrase {
   const p = PHRASES[id];
@@ -59,8 +59,8 @@ function distractorPool(target: Phrase, preferred: Phrase[]): Phrase[] {
 
 function pickOthers(target: Phrase, preferred: Phrase[], n: number, rng: Rng): Phrase[] {
   const pool = distractorPool(target, preferred);
-  const tfr = frText(target).toLowerCase();
-  const firstChoices = pool.slice(0, Math.max(n + 3, 6)).filter((p) => p.es !== target.es && frText(p).toLowerCase() !== tfr);
+  const tfr = enText(target).toLowerCase();
+  const firstChoices = pool.slice(0, Math.max(n + 3, 6)).filter((p) => p.es !== target.es && enText(p).toLowerCase() !== tfr);
   return sample(firstChoices, n, rng);
 }
 
@@ -69,9 +69,9 @@ function pickMeaning(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
   return { type: 'pickMeaning', line: p, options: shuffle([p.es, ...others], rng), answer: p.es, phraseId: p.id };
 }
 
-function pickFrench(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
+function pickEnglish(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
   const options = shuffle([p, ...pickOthers(p, preferred, 2, rng)], rng);
-  return { type: 'pickFrench', es: p.es, options, answer: options.indexOf(p), phraseId: p.id };
+  return { type: 'pickEnglish', es: p.es, options, answer: options.indexOf(p), phraseId: p.id };
 }
 
 function listen(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
@@ -80,11 +80,11 @@ function listen(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
 }
 
 let proper: Set<string> | null = null;
-/** Palabras que van con mayúscula también a mitad de frase (Marie, Paris, Madame…). */
+/** Palabras que van con mayúscula también a mitad de frase (Tom, London, Mr…). */
 export const properNouns = () => {
   if (proper) return proper;
   proper = new Set<string>();
-  for (const p of Object.values(PHRASES)) wordTokens(p).forEach((t, i) => i > 0 && /^\p{Lu}/u.test(t.fr) && proper!.add(t.fr));
+  for (const p of Object.values(PHRASES)) wordTokens(p).forEach((t, i) => i > 0 && /^\p{Lu}/u.test(t.en) && proper!.add(t.en));
   return proper;
 };
 
@@ -94,13 +94,13 @@ export const properNouns = () => {
  */
 export function tilesOf(line: Line): Token[] {
   return wordTokens(line).map((t, i) => {
-    const fr = i === 0 && !properNouns().has(t.fr) && !/^\p{Lu}{2}/u.test(t.fr) ? t.fr.charAt(0).toLowerCase() + t.fr.slice(1) : t.fr;
-    return { fr };
+    const en = i === 0 && !properNouns().has(t.en) && !/^\p{Lu}{2}/u.test(t.en) ? t.en.charAt(0).toLowerCase() + t.en.slice(1) : t.en;
+    return { en };
   });
 }
 
 /** Lo que dicen unas fichas, para comparar el orden sin distinguir mayúsculas. */
-export const tilesText = (tiles: Token[]) => tiles.map((t) => t.fr.toLowerCase()).join(' ');
+export const tilesText = (tiles: Token[]) => tiles.map((t) => t.en.toLowerCase()).join(' ');
 
 /**
  * Ordenar fichas. Con `hard` (frases ya aprendidas) hay más fichas de distracción: no basta
@@ -108,13 +108,13 @@ export const tilesText = (tiles: Token[]) => tiles.map((t) => t.fr.toLowerCase()
  */
 function build(p: Phrase, preferred: Phrase[], rng: Rng, hard = false): Exercise {
   const words = tilesOf(p);
-  const used = new Set(words.map((t) => t.fr.toLowerCase()));
+  const used = new Set(words.map((t) => t.en.toLowerCase()));
   const extra: Token[] = [];
   const want = (words.length > 3 ? 3 : 2) + (hard ? 2 : 0);
   for (const other of shuffle(distractorPool(p, preferred).slice(0, hard ? 16 : 12), rng)) {
     for (const t of shuffle(tilesOf(other), rng)) {
-      if (used.has(t.fr.toLowerCase())) continue;
-      used.add(t.fr.toLowerCase());
+      if (used.has(t.en.toLowerCase())) continue;
+      used.add(t.en.toLowerCase());
       extra.push(t);
       break;
     }
@@ -129,7 +129,7 @@ function fill(p: Phrase, rng: Rng): Exercise | null {
   if (!candidates.length) return null;
   const { t, i } = sample(candidates, 1, rng)[0];
   const wrong = sample(t.gap!, 2, rng);
-  return { type: 'fill', line: p, blank: i, options: shuffle([t.fr, ...wrong], rng), phraseId: p.id };
+  return { type: 'fill', line: p, blank: i, options: shuffle([t.en, ...wrong], rng), phraseId: p.id };
 }
 
 function dictation(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
@@ -144,7 +144,7 @@ function trueFalse(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
 }
 
 /** Frases que no son demasiado largas para escribirlas enteras con el teclado del móvil. */
-export const writable = (p: Line) => frText(p).length <= 34;
+export const writable = (p: Line) => enText(p).length <= 34;
 
 function write(p: Phrase): Exercise {
   return { type: 'write', line: p, phraseId: p.id };
@@ -152,14 +152,14 @@ function write(p: Phrase): Exercise {
 
 /** Decir la frase en voz alta; si no se puede hablar, se ordena (o se elige) en su lugar. */
 function speak(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
-  const fallback = wordTokens(p).length >= 2 ? build(p, preferred, rng) : pickFrench(p, preferred, rng);
+  const fallback = wordTokens(p).length >= 2 ? build(p, preferred, rng) : pickEnglish(p, preferred, rng);
   return { type: 'speak', line: p, fallback, phraseId: p.id };
 }
 
 function match(items: Phrase[], rng: Rng): Exercise {
   const unique: Phrase[] = [];
-  for (const p of items) if (!unique.some((u) => u.es === p.es || frText(u) === frText(p))) unique.push(p);
-  return { type: 'match', pairs: shuffle(unique, rng).slice(0, 5).map((p) => ({ fr: p, es: p.es, phraseId: p.id })) };
+  for (const p of items) if (!unique.some((u) => u.es === p.es || enText(u) === enText(p))) unique.push(p);
+  return { type: 'match', pairs: shuffle(unique, rng).slice(0, 5).map((p) => ({ en: p, es: p.es, phraseId: p.id })) };
 }
 
 export function resolveRespond(r: Respond, rng: Rng): Exercise {
@@ -193,7 +193,7 @@ export function resolveConversation(c: Conversation, rng: Rng): ResolvedConversa
 function practiceExercise(p: Phrase, preferred: Phrase[], opts: BuildOptions, rng: Rng): Exercise {
   const kinds: ((p: Phrase) => Exercise | null)[] = [
     (x) => pickMeaning(x, preferred, rng),
-    (x) => pickFrench(x, preferred, rng),
+    (x) => pickEnglish(x, preferred, rng),
     (x) => (wordTokens(x).length >= 2 ? build(x, preferred, rng, true) : null),
     (x) => (wordTokens(x).length >= 2 ? build(x, preferred, rng, true) : null),
     (x) => fill(x, rng),
@@ -233,10 +233,10 @@ function buildVocab(lesson: Lesson, opts: BuildOptions, rng: Rng): Exercise[] {
   for (const p of toWrite) practice.push(write(p));
   // Cada ejercicio, con una palabra distinta: las que no se escriben, por turno.
   const rest = order.filter((p) => !toWrite.includes(p));
-  // Sin teclado, se eligen en francés las que se habrían escrito.
-  while (practice.length < VOCAB_WRITES) practice.push(pickFrench(rest.shift()!, preferred, rng));
+  // Sin teclado, se eligen en inglés las que se habrían escrito.
+  while (practice.length < VOCAB_WRITES) practice.push(pickEnglish(rest.shift()!, preferred, rng));
   const heard = rest.shift()!;
-  practice.push(opts.audio ? listen(heard, preferred, rng) : pickFrench(heard, preferred, rng));
+  practice.push(opts.audio ? listen(heard, preferred, rng) : pickEnglish(heard, preferred, rng));
   practice.push(trueFalse(rest.shift()!, preferred, rng));
   if (opts.speak) practice.push(speak(rest.shift()!, preferred, rng));
 
@@ -266,7 +266,7 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
 
   // 2) Práctica variada de lo nuevo y repaso de algo anterior.
   const practice: Exercise[] = [];
-  for (const p of fresh) practice.push(wordTokens(p).length >= 2 ? build(p, preferred, rng) : pickFrench(p, preferred, rng));
+  for (const p of fresh) practice.push(wordTokens(p).length >= 2 ? build(p, preferred, rng) : pickEnglish(p, preferred, rng));
   if (opts.audio) {
     // Una escucha y un dictado (si la frase tiene varias palabras).
     const [a, b] = sample(fresh, 2, rng);
@@ -386,7 +386,7 @@ function reviewExercise(id: string, learned: Phrase[], opts: BuildOptions, rng: 
 }
 
 /**
- * Desafío del trébol: preguntas corregibles (sin presentaciones ni parejas)
+ * Desafío del paraguas: preguntas corregibles (sin presentaciones ni parejas)
  * sobre frases ya aprendidas. Recorre todas las frases antes de repetir alguna.
  */
 export function buildChallenge(
@@ -452,23 +452,23 @@ export const withoutMic = (ex: Exercise): Exercise => (ex.type === 'speak' ? ex.
 export function withoutAudio(ex: Exercise): Exercise {
   if (ex.type === 'dictation') return { type: 'build', es: ex.line.es, line: ex.line, tiles: ex.tiles, phraseId: ex.phraseId };
   // Sin audio, el par mínimo se elige por su traducción.
-  if (ex.type === 'pair') return { type: 'pickFrench', es: ex.line.es, options: ex.options.map((o) => o.line), answer: ex.answer };
+  if (ex.type === 'pair') return { type: 'pickEnglish', es: ex.line.es, options: ex.options.map((o) => o.line), answer: ex.answer };
   if (ex.type !== 'listen') return ex;
-  return { type: 'pickFrench', es: ex.line.es, options: ex.options, answer: ex.answer, phraseId: ex.phraseId };
+  return { type: 'pickEnglish', es: ex.line.es, options: ex.options, answer: ex.answer, phraseId: ex.phraseId };
 }
 
 /** Comprueba la respuesta de un ejercicio corregible. */
 export function isCorrect(ex: Exercise, value: unknown): boolean {
   switch (ex.type) {
     case 'pickMeaning':
-    case 'pickFrench':
+    case 'pickEnglish':
     case 'listen':
     case 'pair':
     case 'respond':
     case 'trueFalse':
       return value === ex.answer;
     case 'fill':
-      return value === ex.line.tokens[ex.blank].fr;
+      return value === ex.line.tokens[ex.blank].en;
     case 'write':
       return typeof value === 'string' && matchesLine(ex.line, value);
     case 'conjugate':
@@ -488,7 +488,7 @@ export function solutionOf(ex: Exercise): Line | string | null {
   switch (ex.type) {
     case 'pickMeaning':
       return ex.answer;
-    case 'pickFrench':
+    case 'pickEnglish':
     case 'listen':
     case 'respond':
       return ex.options[ex.answer];
@@ -507,4 +507,4 @@ export function solutionOf(ex: Exercise): Line | string | null {
 }
 
 /** Una forma verbal como línea, para corregirla como lo escrito (sin mayúsculas y con tildes indulgentes). */
-export const formLine = (fr: string): Line => ({ tokens: [{ fr }], es: '' });
+export const formLine = (en: string): Line => ({ tokens: [{ en }], es: '' });

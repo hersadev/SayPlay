@@ -20,7 +20,7 @@ export function Basics() {
           <h1>Pronunciación</h1>
         </div>
       </header>
-      <p className="muted">El francés se escribe con nuestras mismas letras, pero no se leen igual. Esto es lo que más despista al principio. Toca 🔊 para oír cada ejemplo.</p>
+      <p className="muted">El inglés se escribe con nuestras mismas letras, pero no se lee como se escribe. Esto es lo que más despista al principio. Toca 🔊 para oír cada ejemplo.</p>
       <EarLink />
       <div className="guide-cards">
         {SOUNDS.map((sec) => (
@@ -30,12 +30,12 @@ export function Basics() {
             </h3>
             <p>{sec.body}</p>
             {sec.examples.map((e) => (
-              <div key={e.fr} className="example">
+              <div key={e.en} className="example">
                 <div className="example-row">
-                  <div lang="fr" className="example-fr grow">
-                    {e.fr}
+                  <div lang="en" className="example-en grow">
+                    {e.en}
                   </div>
-                  <SpeakButton line={{ tokens: [{ fr: e.fr }], es: e.es }} small />
+                  <SpeakButton line={{ tokens: [{ en: e.en }], es: e.es }} small />
                 </div>
                 <div className="muted small">{e.es}</div>
               </div>

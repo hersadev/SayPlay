@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { applyChallengeWin, applySession, applyStats, audioActive, AUDIO_PAUSE_MINUTES, micActive, reconcileOnOpen, type PhraseStat, type Progress, type SessionResult, type SessionSummary } from '../engine/progress';
 import { dayKey } from '../engine/dates';
-import { setGender } from '../data';
 import { configureFeedback } from '../services/feedback';
 import { configureSpeech } from '../services/speech';
 import { applyTheme, watchSystemTheme } from '../services/theme';
@@ -32,7 +31,7 @@ interface Store {
   /** «No puedo hablar ahora»: sin ejercicios de hablar durante un rato. */
   pauseMic: () => void;
   resumeMic: () => void;
-  /** Desafío superado: suma un trébol y devuelve los logros nuevos. */
+  /** Desafío superado: suma un paraguas y devuelve los logros nuevos. */
   winChallenge: () => string[];
   /** Empieza el desafío: gasta el intento de hoy (si se falla o se abandona, hasta mañana). */
   startChallenge: () => void;
@@ -45,14 +44,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<Progress>(boot.progress);
   const ref = useRef(progress);
   const [notice, setNotice] = useState<Notice | null>(() => {
-    if (boot.usedFreezes) return { emoji: '🍀', text: `Tu trébol ha protegido la racha (${boot.usedFreezes} día${boot.usedFreezes > 1 ? 's' : ''} sin practicar).` };
+    if (boot.usedFreezes) return { emoji: '☂️', text: `Tu paraguas ha protegido la racha (${boot.usedFreezes} día${boot.usedFreezes > 1 ? 's' : ''} sin practicar).` };
     if (boot.lost > 1) return { emoji: '🥲', text: `Has perdido tu racha de ${boot.lost} días. ¡Empieza una nueva hoy!` };
     return null;
   });
-
-  // Las frases en el género de quien aprende. Durante el render, no en un efecto: así ya están
-  // en su sitio cuando una pantalla genera la lección (no hace nada si no ha cambiado).
-  setGender(progress.settings.gender);
 
   // Progreso que acaba de llegar de otra pestaña: ya está guardado, no se vuelve a escribir.
   const external = useRef<Progress | null>(null);

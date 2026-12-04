@@ -8,7 +8,7 @@
  */
 
 export interface PairOption {
-  fr: string;
+  en: string;
   es: string;
   /** Transcripción fonética, entre corchetes. */
   ipa: string;
@@ -25,7 +25,7 @@ export interface PairGroup {
   sets: PairOption[][];
 }
 
-const o = (fr: string, es: string, ipa: string): PairOption => ({ fr, es, ipa });
+const o = (en: string, es: string, ipa: string): PairOption => ({ en, es, ipa });
 
 export const PAIR_GROUPS: PairGroup[] = [
   {

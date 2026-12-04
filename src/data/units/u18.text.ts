@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -19,26 +19,26 @@ const text: LineText = {
     P('u18-salle', 'Tu sais où {est|es|sont} la salle de réunion ?', '¿Sabes dónde está la sala de reuniones?', 'La salle de réunion: la sala de reuniones. En la pregunta indirecta (tu sais où…), el verbo va después de où.'),
     P('u18-revaudrai', 'Merci , je te revaudrai ça !', 'Gracias, ¡te debo una!', 'Je te revaudrai ça: te lo devolveré, te debo una. Muy frecuente entre amigos y compañeros.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u18-w-imprimante', 'l’imprimante', 'la impresora', 'Femenino: une imprimante.'),
-    W('u18-w-mail', 'le mail', 'el correo electrónico', 'En Quebec y en los textos oficiales: le courriel.'),
-    W('u18-w-piecejointe', 'la pièce jointe', 'el archivo adjunto'),
-    W('u18-w-rapport', 'le rapport', 'el informe'),
-    W('u18-w-reunion', 'la réunion', 'la reunión'),
-    W('u18-w-delai', 'le délai', 'el plazo', 'Falso amigo: no es «retraso», que es le retard.'),
-    W('u18-w-ordredujour', 'l’ordre du jour', 'el orden del día', 'Masculino: un ordre du jour.'),
-    W('u18-w-pause', 'la pause', 'el descanso, la pausa', 'La pause déjeuner: el descanso para comer.'),
-    W('u18-w-agenda', 'l’agenda', 'la agenda', 'Masculino en francés: un agenda.'),
-    W('u18-w-badge', 'le badge', 'la tarjeta de acceso'),
-    W('u18-w-imprimer', 'imprimer', 'imprimir'),
-    W('u18-w-signer', 'signer', 'firmar'),
-    W('u18-w-annuler', 'annuler', 'cancelar, anular'),
-    W('u18-w-reporter', 'reporter', 'aplazar', 'Reporter une réunion: aplazarla.'),
-    W('u18-w-prevenir', 'prévenir', 'avisar', 'Falso amigo: «Préviens-moi si tu es en retard», avísame si llegas tarde.'),
-    W('u18-w-remplir', 'remplir', 'rellenar (un formulario)'),
-    W('u18-w-joindre', 'joindre', 'adjuntar; localizar a alguien', '«Je n’arrive pas à le joindre»: no consigo hablar con él.'),
-    W('u18-w-organiser', 'organiser', 'organizar'),
-    W('u18-w-collegue', 'le collègue', 'el compañero de trabajo', 'Femenino: la collègue.'),
-    W('u18-w-equipe', 'l’équipe', 'el equipo', 'Femenino: une équipe.'),
+    W('u18-w-imprimante', 'l’imprimante', 'la impresora', 'n.', 'Femenino: une imprimante.'),
+    W('u18-w-mail', 'le mail', 'el correo electrónico', 'n.', 'En Quebec y en los textos oficiales: le courriel.'),
+    W('u18-w-piecejointe', 'la pièce jointe', 'el archivo adjunto', 'n.'),
+    W('u18-w-rapport', 'le rapport', 'el informe', 'n.'),
+    W('u18-w-reunion', 'la réunion', 'la reunión', 'n.'),
+    W('u18-w-delai', 'le délai', 'el plazo', 'n.', 'Falso amigo: no es «retraso», que es le retard.'),
+    W('u18-w-ordredujour', 'l’ordre du jour', 'el orden del día', 'n.', 'Masculino: un ordre du jour.'),
+    W('u18-w-pause', 'la pause', 'el descanso, la pausa', 'n.', 'La pause déjeuner: el descanso para comer.'),
+    W('u18-w-agenda', 'l’agenda', 'la agenda', 'n.', 'Masculino en francés: un agenda.'),
+    W('u18-w-badge', 'le badge', 'la tarjeta de acceso', 'n.'),
+    W('u18-w-imprimer', 'imprimer', 'imprimir', 'v.'),
+    W('u18-w-signer', 'signer', 'firmar', 'v.'),
+    W('u18-w-annuler', 'annuler', 'cancelar, anular', 'v.'),
+    W('u18-w-reporter', 'reporter', 'aplazar', 'v.', 'Reporter une réunion: aplazarla.'),
+    W('u18-w-prevenir', 'prévenir', 'avisar', 'v.', 'Falso amigo: «Préviens-moi si tu es en retard», avísame si llegas tarde.'),
+    W('u18-w-remplir', 'remplir', 'rellenar (un formulario)', 'v.'),
+    W('u18-w-joindre', 'joindre', 'adjuntar; localizar a alguien', 'v.', '«Je n’arrive pas à le joindre»: no consigo hablar con él.'),
+    W('u18-w-organiser', 'organiser', 'organizar', 'v.'),
+    W('u18-w-collegue', 'le collègue', 'el compañero de trabajo', 'n.', 'Femenino: la collègue.'),
+    W('u18-w-equipe', 'l’équipe', 'el equipo', 'n.', 'Femenino: une équipe.'),
   ],
   respond: {
     'u18-l1': [
@@ -54,13 +54,9 @@ const text: LineText = {
       { context: 'Un cliente te da las gracias.', npc: L('Merci beaucoup pour votre réponse rapide .', 'Muchas gracias por su rápida respuesta.'), answer: 'u18-disposition', wrong: ['u18-sujet', 'u16-incroyable'] },
     ],
     'u18-l4': [
-      { context: 'Tienes demasiado trabajo y pasa una compañera.', npc: L('Ça va ? Tu as l’air stressé .', '¿Estás bien? Pareces estresado.', F('Ça va ? Tu as l’air stressée .', '¿Estás bien? Pareces estresada.')), answer: 'u18-coupdemain', wrong: ['u18-cordialement', 'u17-merci'] },
+      { context: 'Tienes demasiado trabajo y pasa una compañera.', npc: L('Ça va ? Tu as l’air stressé .', '¿Estás bien? Pareces estresado.'), answer: 'u18-coupdemain', wrong: ['u18-cordialement', 'u17-merci'] },
       { context: 'Tu compañera te ha ayudado con el informe.', npc: L('Voilà , c’est fini !', '¡Listo, ya está!'), answer: 'u18-revaudrai', wrong: ['u18-deranger', 'u18-salle'] },
     ],
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u18-jour': F('Le jour {où|que|dont} je suis arrivée , il pleuvait .'),
   },
   turns: {
     'u18-c': [

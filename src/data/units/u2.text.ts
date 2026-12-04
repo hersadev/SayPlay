@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { F, L, P, W } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -22,26 +22,26 @@ const text: LineText = {
     P('u2-avecunz', 'Pérez , avec un {z|s|c} à la fin .', 'Pérez, con zeta al final', 'Las letras son masculinas: un z, un a. La z se dice «zède», y la g [ʒe] y la j [ʒi] se parecen mucho: escúchalas bien.'),
     P('u2-saispas', 'Je ne sais pas comment ça s’écrit .', 'No sé cómo se escribe', 'Je ne sais pas: «no sé», de savoir. Detrás, comment ça s’écrit va en el orden de siempre, sin inversión.'),
     // Vocabulario: palabras sueltas, con su artículo.
-    W('u2-w-france', 'la France', 'Francia', 'Femenino: «en France». Los países en -e suelen ser femeninos.'),
-    W('u2-w-espagne', 'l’Espagne', 'España', 'Femenino: «en Espagne», «je viens d’Espagne».'),
-    W('u2-w-allemagne', 'l’Allemagne', 'Alemania', 'Femenino: «en Allemagne».'),
-    W('u2-w-italie', 'l’Italie', 'Italia', 'Femenino: «en Italie».'),
-    W('u2-w-angleterre', 'l’Angleterre', 'Inglaterra', 'Femenino: «en Angleterre».'),
-    W('u2-w-belgique', 'la Belgique', 'Bélgica', 'En Bélgica también se habla francés, sobre todo en el sur y en Bruselas.'),
-    W('u2-w-suisse', 'la Suisse', 'Suiza', 'El francés es una de sus cuatro lenguas nacionales.'),
-    W('u2-w-portugal', 'le Portugal', 'Portugal', 'Masculino, así que «au Portugal» (no «en»).'),
-    W('u2-w-mexique', 'le Mexique', 'México', 'Masculino, aunque acabe en -e: «au Mexique».'),
-    W('u2-w-etatsunis', 'les États-Unis', 'Estados Unidos', 'Masculino plural: «aux États-Unis».'),
-    W('u2-w-serveur', 'un serveur', 'un camarero', 'En femenino, une serveuse. La profesión va sin artículo: «je suis serveur».'),
-    W('u2-w-infirmier', 'un infirmier', 'un enfermero', 'En femenino, une infirmière.'),
-    W('u2-w-avocat', 'un avocat', 'un abogado', 'En femenino, une avocate. Ojo: un avocat es también un aguacate.'),
-    W('u2-w-ingenieur', 'un ingénieur', 'un ingeniero', 'En femenino, une ingénieure (suena igual).'),
-    W('u2-w-cuisinier', 'un cuisinier', 'un cocinero', 'En femenino, une cuisinière.'),
-    W('u2-w-vendeur', 'un vendeur', 'un dependiente', 'En femenino, une vendeuse.'),
-    W('u2-w-professeur', 'un professeur', 'un profesor', 'En femenino, une professeure. En la calle, «le prof».'),
-    W('u2-w-coiffeur', 'un coiffeur', 'un peluquero', 'En femenino, une coiffeuse.'),
-    W('u2-w-policier', 'un policier', 'un policía (la persona)', 'También se dice un agent de police.'),
-    W('u2-w-facteur', 'un facteur', 'un cartero', 'En femenino, une factrice.'),
+    W('u2-w-france', 'la France', 'Francia', 'n.', 'Femenino: «en France». Los países en -e suelen ser femeninos.'),
+    W('u2-w-espagne', 'l’Espagne', 'España', 'n.', 'Femenino: «en Espagne», «je viens d’Espagne».'),
+    W('u2-w-allemagne', 'l’Allemagne', 'Alemania', 'n.', 'Femenino: «en Allemagne».'),
+    W('u2-w-italie', 'l’Italie', 'Italia', 'n.', 'Femenino: «en Italie».'),
+    W('u2-w-angleterre', 'l’Angleterre', 'Inglaterra', 'n.', 'Femenino: «en Angleterre».'),
+    W('u2-w-belgique', 'la Belgique', 'Bélgica', 'n.', 'En Bélgica también se habla francés, sobre todo en el sur y en Bruselas.'),
+    W('u2-w-suisse', 'la Suisse', 'Suiza', 'n.', 'El francés es una de sus cuatro lenguas nacionales.'),
+    W('u2-w-portugal', 'le Portugal', 'Portugal', 'n.', 'Masculino, así que «au Portugal» (no «en»).'),
+    W('u2-w-mexique', 'le Mexique', 'México', 'n.', 'Masculino, aunque acabe en -e: «au Mexique».'),
+    W('u2-w-etatsunis', 'les États-Unis', 'Estados Unidos', 'n.', 'Masculino plural: «aux États-Unis».'),
+    W('u2-w-serveur', 'un serveur', 'un camarero', 'n.', 'En femenino, une serveuse. La profesión va sin artículo: «je suis serveur».'),
+    W('u2-w-infirmier', 'un infirmier', 'un enfermero', 'n.', 'En femenino, une infirmière.'),
+    W('u2-w-avocat', 'un avocat', 'un abogado', 'n.', 'En femenino, une avocate. Ojo: un avocat es también un aguacate.'),
+    W('u2-w-ingenieur', 'un ingénieur', 'un ingeniero', 'n.', 'En femenino, une ingénieure (suena igual).'),
+    W('u2-w-cuisinier', 'un cuisinier', 'un cocinero', 'n.', 'En femenino, une cuisinière.'),
+    W('u2-w-vendeur', 'un vendeur', 'un dependiente', 'n.', 'En femenino, une vendeuse.'),
+    W('u2-w-professeur', 'un professeur', 'un profesor', 'n.', 'En femenino, une professeure. En la calle, «le prof».'),
+    W('u2-w-coiffeur', 'un coiffeur', 'un peluquero', 'n.', 'En femenino, une coiffeuse.'),
+    W('u2-w-policier', 'un policier', 'un policía (la persona)', 'n.', 'También se dice un agent de police.'),
+    W('u2-w-facteur', 'un facteur', 'un cartero', 'n.', 'En femenino, une factrice.'),
   ],
   respond: {
     'u2-l1': [
@@ -67,22 +67,15 @@ const text: LineText = {
     ],
   },
   oral: {
-    'u2-tufaisquoi': { fr: 'Tu fais quoi dans la vie ?', note: 'Al hablar casi nadie dice qu’est-ce que: la pregunta va con quoi al final.' },
-    'u2-saispas': { fr: 'Chais pas comment ça s’écrit .', note: 'Je ne sais pas se queda en «chais pas» [ʃɛpa]: el ne desaparece y je sais se funde en «ché».' },
-  },
-  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
-  fem: {
-    'u2-jemappelle': F('Je m’appelle Lucía .', 'Me llamo Lucía', { note: 'También se puede decir «Je suis Lucía». La e de je desaparece delante de vocal: j’, m’, t’… se llama elisión.', accept: ['Je suis Lucía .'] }),
-    'u2-enchante': F('Enchantée !', '¡Encantada!', { note: 'Lo dice una mujer, así que lleva otra e; un hombre escribe enchanté. Suenan igual.' }),
-    'u2-jesuisespagnol': F('Je suis {espagnole|Espagne|espagnols} .', 'Soy española'),
-    'u2-jesuisetudiant': F('Je {suis|es|est} étudiante .', undefined, { note: 'Sin artículo: «Je suis étudiante», no «une étudiante». En masculino, étudiant.' }),
+    'u2-tufaisquoi': { en: 'Tu fais quoi dans la vie ?', note: 'Al hablar casi nadie dice qu’est-ce que: la pregunta va con quoi al final.' },
+    'u2-saispas': { en: 'Chais pas comment ça s’écrit .', note: 'Je ne sais pas se queda en «chais pas» [ʃɛpa]: el ne desaparece y je sais se funde en «ché».' },
   },
   turns: {
     'u2-c': [
       { npc: L('Salut ! Je m’appelle Antoine . Et toi ?', '¡Hola! Me llamo Antoine. ¿Y tú?') },
       { me: { answer: 'u2-jemappelle', wrong: ['u2-commenttutappelles', 'u1-derien'] } },
       { npc: L('Enchanté ! Tu viens d’où ?', '¡Encantado! ¿De dónde eres?') },
-      { me: { answer: L('Je suis espagnol . Je viens de Madrid .', 'Soy español. Soy de Madrid.', F('Je suis espagnole . Je viens de Madrid .', 'Soy española. Soy de Madrid.')), wrong: ['u2-tuparles', 'u2-japprends'], phrase: 'u2-jeviens' } },
+      { me: { answer: L('Je suis espagnol . Je viens de Madrid .', 'Soy español. Soy de Madrid.'), wrong: ['u2-tuparles', 'u2-japprends'], phrase: 'u2-jeviens' } },
       { npc: L('Ah , super ! Et qu’est-ce que tu fais dans la vie ?', '¡Ah, genial! ¿Y a qué te dedicas?') },
       { me: { answer: 'u2-jesuisetudiant', wrong: ['u2-tuviensdou', 'u1-aurevoir'] } },
       { npc: L('Moi aussi ! Tu parles quelles langues ?', '¡Yo también! ¿Qué idiomas hablas?') },
