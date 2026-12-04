@@ -27,7 +27,7 @@ redacciones de examen con lista para revisar y modelo.
 - [x] Nombre, clave de guardado (`sayplay:v1`), manifest, portada HTML, sitemap, puerto (5175) y
       service worker.
 - [x] El workflow comprueba y compila en cada push, pero solo publica a mano hasta la fase 2.
-- [ ] Activar GitHub Pages (Settings → Pages → Source: GitHub Actions).
+- [x] GitHub Pages activado (Source: GitHub Actions) en https://hersadev.github.io/SayPlay/.
 
 El contenido de francés se queda como andamio: quitarlo antes de adaptar el motor rompería
 `verify`. Se sustituye en las fases 1 y 2.
