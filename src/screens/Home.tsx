@@ -122,7 +122,11 @@ export function Home() {
             <span className="next-go">Empezar →</span>
           </button>
         ) : (
-          <p className="muted small">Has recorrido todas las líneas. Repasa para no oxidarte.</p>
+          <p className="muted small">
+            {LEVELS.every((lv) => UNITS.some((u) => u.level === lv.id))
+              ? 'Has recorrido todas las líneas. Repasa para no oxidarte.'
+              : 'Has recorrido todas las líneas abiertas. Las siguientes zonas están en obras: mientras llegan, repasa para no oxidarte.'}
+          </p>
         )}
         {exam && examAtStart && (
           <button type="button" className="next-stop exam-stop" onClick={() => navigate(`/examen/${exam.id}`)} style={unitVars(exam.color)}>

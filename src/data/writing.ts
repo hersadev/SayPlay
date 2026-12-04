@@ -1,14 +1,14 @@
 import type { Cefr } from '../types';
 
 /**
- * Redacciones: la producción escrita del DELF (una postal, un correo, una invitación…). La app
- * no puede corregir un texto libre, así que cada una trae la consigna, un modelo de respuesta y
- * una lista para que el alumno revise su propio texto. Se desbloquean con la conversación de la
- * línea que da lo necesario para escribirlas. Aquí está lo que se ve en la lista; la consigna,
- * la lista y el modelo, en data/writingTexts.ts, que va con la pantalla de la redacción.
+ * Redacciones: la producción escrita de los exámenes de Cambridge (un correo, un artículo, un
+ * ensayo…). La app no puede corregir un texto libre, así que cada una trae la consigna, un
+ * modelo de respuesta y una lista para que el alumno revise su propio texto. Se desbloquean con
+ * la conversación de la línea que da lo necesario para escribirlas. Aquí está lo que se ve en la
+ * lista; la consigna, la lista y el modelo, en data/writingTexts.ts, que va con su pantalla.
  *
- * Largo, como en el examen: A1, 40–50 palabras; A2, 60–80; B1, 160–180 (verify comprueba que
- * el modelo cabe). Una palabra es lo que va entre dos espacios: «j’habite» cuenta una.
+ * Las primeras llegan con el PET, en la zona 3 (fase 4 del ROADMAP), y con ellas los largos de
+ * Cambridge. Una palabra es lo que va entre dos espacios: «don’t» cuenta una.
  */
 export interface WritingMeta {
   id: string;
@@ -26,134 +26,23 @@ export interface WritingMeta {
 
 /** El texto de una redacción, en data/writingTexts.ts: va en el trozo de su pantalla. */
 export interface WritingText {
-  /** La consigna en francés, como en el examen. */
+  /** La consigna en inglés, como en el examen. */
   promptEn: string;
   /** La consigna en español. */
   prompt: string;
   /** Preguntas para revisar el propio texto antes de darlo por terminado. */
   checklist: string[];
-  /** Un modelo de respuesta, por párrafos (en francés), y su traducción, párrafo a párrafo. */
+  /** Un modelo de respuesta, por párrafos (en inglés), y su traducción, párrafo a párrafo. */
   model: string[];
   modelEs: string[];
 }
 
 export type WritingTask = WritingMeta & WritingText;
 
-export const WRITING: WritingMeta[] = [
-  {
-    id: 'w1',
-    title: 'Me presento',
-    titleEn: 'Je me présente',
-    emoji: '👋',
-    genre: 'Mensaje en un foro',
-    level: 'A1',
-    unlockAfter: 'u2-c',
-    words: [40, 50],
-  },
-  {
-    id: 'w2',
-    title: 'Un día normal',
-    titleEn: 'Une journée normale',
-    emoji: '⏰',
-    genre: 'Mensaje a un amigo',
-    level: 'A1',
-    unlockAfter: 'u5-c',
-    words: [40, 50],
-  },
-  {
-    id: 'w3',
-    title: 'Un plan para el sábado',
-    titleEn: 'Un plan pour samedi',
-    emoji: '🥾',
-    genre: 'Invitación',
-    level: 'A1',
-    unlockAfter: 'u8-c',
-    words: [40, 50],
-  },
-  {
-    id: 'w4',
-    title: 'Una postal de vacaciones',
-    titleEn: 'Une carte postale',
-    emoji: '🏖️',
-    genre: 'Postal',
-    level: 'A2',
-    unlockAfter: 'u9-c',
-    words: [60, 80],
-  },
-  {
-    id: 'w5',
-    title: 'Mi fin de semana',
-    titleEn: 'Mon week-end',
-    emoji: '🚲',
-    genre: 'Correo a una amiga',
-    level: 'A2',
-    unlockAfter: 'u10-c',
-    words: [60, 80],
-  },
-  {
-    id: 'w6',
-    title: 'Mi piso nuevo',
-    titleEn: 'Mon nouvel appartement',
-    emoji: '🏠',
-    genre: 'Correo a un amigo',
-    level: 'A2',
-    unlockAfter: 'u12-c',
-    words: [60, 80],
-  },
-  {
-    id: 'w7',
-    title: 'Una fiesta de fin de curso',
-    titleEn: 'Une fête de fin d’année',
-    emoji: '🎉',
-    genre: 'Invitación',
-    level: 'A2',
-    unlockAfter: 'u15-c',
-    words: [60, 80],
-  },
-  {
-    id: 'w8',
-    title: 'Un día en que todo salió mal',
-    titleEn: 'Une journée catastrophique',
-    emoji: '🌧️',
-    genre: 'Relato en un foro',
-    level: 'A2',
-    unlockAfter: 'u16-c',
-    words: [60, 80],
-  },
-  {
-    id: 'w9',
-    title: '¿Coches fuera del centro?',
-    titleEn: 'Des villes sans voitures ?',
-    emoji: '🚗',
-    genre: 'Opinión en un foro',
-    level: 'B1',
-    unlockAfter: 'u19-c',
-    words: [160, 180],
-  },
-  {
-    id: 'w10',
-    title: 'Una reclamación',
-    titleEn: 'Une lettre de réclamation',
-    emoji: '📦',
-    genre: 'Correo formal',
-    level: 'B1',
-    unlockAfter: 'u20-c',
-    words: [160, 180],
-  },
-  {
-    id: 'w11',
-    title: 'Si me tocara un millón',
-    titleEn: 'Si je gagnais un million',
-    emoji: '💶',
-    genre: 'Artículo para una revista',
-    level: 'B1',
-    unlockAfter: 'u22-c',
-    words: [160, 180],
-  },
-];
+export const WRITING: WritingMeta[] = [];
 
 /**
- * Palabras de un texto, como las cuenta el DELF: lo que va entre dos espacios («j’ai» es una).
+ * Palabras de un texto, como las cuenta Cambridge: lo que va entre dos espacios («don’t» es una).
  * Los signos sueltos («!», «–») no cuentan.
  */
 export const countWords = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;

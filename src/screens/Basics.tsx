@@ -59,7 +59,7 @@ export function EarLink() {
       <span aria-hidden="true">👂</span>
       <span className="grow">
         <strong>¿Cuál has oído?</strong>
-        <small className="muted">tu o tout, le o les, j’ai parlé o je parlais: entrena el oído con pares casi iguales</small>
+        <small className="muted">ship o sheep, full o fool, very o berry: entrena el oído con pares casi iguales</small>
       </span>
       <span aria-hidden="true">→</span>
     </button>

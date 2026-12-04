@@ -6,7 +6,7 @@ import { L } from '../line';
  * comprensión (q, la primera opción es la correcta) y decisión (c).
  */
 
-export const n = (src: string, es: string): StoryStep => ({ kind: 'line', who: 'narrateur', line: L(src, es) });
+export const n = (src: string, es: string): StoryStep => ({ kind: 'line', who: 'narrator', line: L(src, es) });
 export const s = (who: string, src: string, es: string): StoryStep => ({ kind: 'line', who, line: L(src, es) });
 export const q = (prompt: string, ...options: string[]): StoryStep => ({ kind: 'question', prompt, options });
 export const c = (prompt: string, ...opts: [Line, string, Line][]): StoryStep => ({
@@ -15,5 +15,5 @@ export const c = (prompt: string, ...opts: [Line, string, Line][]): StoryStep =>
   options: opts.map(([say, who, reply]) => ({ say, reply: { who, line: reply } })),
 });
 
-export const NARRATEUR: StoryCharacter = { name: 'Narración', avatar: '📖', voice: 'm' };
+export const NARRATOR: StoryCharacter = { name: 'Narración', avatar: '📖', voice: 'm' };
 export const ALEX: StoryCharacter = { name: 'Alex (tú)', avatar: '🧑‍🎓', voice: 'f' };

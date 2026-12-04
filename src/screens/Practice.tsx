@@ -72,7 +72,7 @@ export function Practice() {
             <span aria-hidden="true">👂</span>
             <span className="grow">
               <strong>¿Cuál has oído?</strong>
-              <small className="muted">Entrena el oído con pares casi iguales: tu o tout, le o les, j’ai parlé o je parlais</small>
+              <small className="muted">Entrena el oído con pares casi iguales: ship o sheep, cat o cut, very o berry</small>
             </span>
             <span aria-hidden="true">→</span>
           </button>

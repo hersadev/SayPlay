@@ -71,6 +71,7 @@ export const POS_LABEL: Record<Pos, string> = {
   'prep.': 'preposición',
   'conj.': 'conjunción',
   'pron.': 'pronombre',
+  'num.': 'número',
   'excl.': 'interjección',
 };
 

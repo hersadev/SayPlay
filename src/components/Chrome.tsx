@@ -1,5 +1,6 @@
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
 import { learnedPhrases } from '../data';
+import { hasReading } from '../data/reading';
 import { reviewIds } from '../engine/reviewItems';
 import { dayKey } from '../engine/dates';
 import { CHALLENGE_LENGTH } from '../engine/sizes';
@@ -195,9 +196,10 @@ function RankSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** Las pestañas de la barra inferior. Historias no sale hasta que haya algo que leer. */
 const TABS = [
   { path: '', label: 'Ruta', icon: '🚇' },
-  { path: 'historias', label: 'Historias', icon: '📖' },
+  ...(hasReading ? [{ path: 'historias', label: 'Historias', icon: '📖' }] : []),
   { path: 'practica', label: 'Repaso', icon: '🔁' },
   { path: 'logros', label: 'Sellos', icon: '🎫' },
   { path: 'perfil', label: 'Perfil', icon: '👤' },

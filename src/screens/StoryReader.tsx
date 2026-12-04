@@ -174,7 +174,7 @@ function Reader({ story, onExit }: { story: Story; onExit: () => void }) {
         {steps.slice(0, pos + 1).map((st, i) => {
           if (st.kind === 'line') {
             const ch = story.cast[st.who];
-            const narr = st.who === 'narrateur';
+            const narr = st.who === 'narrator';
             return (
               <div key={i} className={`story-line ${narr ? 'narration' : ''} ${st.who === 'alex' ? 'me' : ''}`}>
                 {!narr && (
@@ -296,7 +296,7 @@ function Reader({ story, onExit }: { story: Story; onExit: () => void }) {
 
 function ReplyLine({ story, who, line, showEs, onWord }: { story: Story; who: string; line: Line; showEs: boolean; onWord: (t: Token) => void }) {
   const ch = story.cast[who];
-  const narr = who === 'narrateur';
+  const narr = who === 'narrator';
   return (
     <div className={`story-line ${narr ? 'narration' : ''}`}>
       {!narr && (

@@ -2,46 +2,46 @@ import type { GuideSection } from '../../types';
 
 const guide: GuideSection[] = [
   {
-    title: 'Mon, ma, mes',
-    body: 'El posesivo concuerda con lo que se posee, no con quien lo posee: mon père, ma mère, mes parents. Delante de un femenino que empieza por vocal se usa mon, para que suene mejor: mon amie.',
+    title: 'Pedir con educación',
+    body: 'En una cafetería o una tienda se pide con una pregunta: Can I have…?, o más formal, Could I have…? Y casi siempre con please. «I want a coffee» es correcto, pero suena exigente. Para ofrecer algo se usa Would you like…?',
     examples: [
-      { en: 'mon frère · ma sœur · mes parents', es: 'mi hermano · mi hermana · mis padres' },
-      { en: 'ton père · ta mère · tes enfants', es: 'tu padre · tu madre · tus hijos' },
-      { en: 'son mari · sa femme · ses enfants', es: 'su marido · su mujer · sus hijos' },
+      { en: 'Can I have a coffee, please?', es: '¿Me pones un café, por favor?' },
+      { en: 'Could I have the bill, please?', es: '¿Me trae la cuenta, por favor?' },
+      { en: 'Would you like some cake?', es: '¿Quieres un poco de tarta?' },
     ],
   },
   {
-    title: 'La edad, con avoir',
-    body: 'Como en español, la edad se tiene: «j’ai vingt ans». Error típico de hispanohablantes con influencia del inglés: «je suis vingt ans». Y la palabra ans no se puede quitar.',
+    title: 'Contables e incontables',
+    body: 'Lo que se cuenta tiene plural y lleva a o an en singular: a sandwich, two sandwiches. Lo que no se cuenta (bread, milk, water, money, homework) no tiene plural ni lleva a. Muchas palabras son incontables en inglés aunque en español no lo sean: bread, advice, information, furniture.',
     examples: [
-      { en: 'Tu as quel âge ?', es: '¿Cuántos años tienes?' },
-      { en: 'Elle a trente-deux ans.', es: 'Tiene treinta y dos años.' },
+      { en: 'a sandwich, two sandwiches', es: 'un sándwich, dos sándwiches' },
+      { en: 'some bread', es: 'pan (nunca «a bread»)' },
     ],
   },
   {
-    title: 'Los números del 20 al 100',
-    body: 'Hasta 69 son regulares: vingt, trente, quarante, cinquante, soixante. A partir de ahí, en Francia se cuenta en veintenas: 70 es soixante-dix (60 + 10), 80 es quatre-vingts (4 × 20) y 90, quatre-vingt-dix (4 × 20 + 10). En Bélgica y Suiza dicen septante y nonante.',
+    title: 'Some y any',
+    body: 'Con incontables y plurales, some en las frases afirmativas y any en las negativas y las preguntas. A menudo no se traducen: «Have you got any sugar?» es «¿Tienes azúcar?». Excepción: al ofrecer o pedir algo se usa some aunque sea pregunta, porque se espera un sí.',
     examples: [
-      { en: 'vingt-cinq · trente et un', es: '25 · 31' },
-      { en: 'soixante-quinze · quatre-vingt-dix-neuf', es: '75 · 99' },
+      { en: 'We need some bread.', es: 'Necesitamos pan' },
+      { en: 'There isn’t any sugar.', es: 'No hay azúcar' },
+      { en: 'Can I have some water?', es: '¿Me das agua?' },
     ],
   },
   {
-    title: 'Adjetivos: dónde van y cómo cambian',
-    body: 'Casi todos los adjetivos van detrás del nombre y concuerdan en género y número: les yeux bleus, une fille brune. Unos pocos muy comunes van delante (grand, petit, beau, jeune, vieux): un grand appartement.',
+    title: 'There is, there are: hay',
+    body: 'Para decir «hay» se usa there is con una cosa o con incontables (there’s, en corto) y there are con plurales. Nunca «it has» ni «have». Para preguntar se da la vuelta: Is there…?, Are there…?',
     examples: [
-      { en: 'Il est grand. / Elle est grande.', es: 'Él es alto. / Ella es alta.' },
-      { en: 'Elle a les yeux bleus.', es: 'Tiene los ojos azules.' },
+      { en: 'There’s a table by the window.', es: 'Hay una mesa junto a la ventana' },
+      { en: 'There are two free tables.', es: 'Hay dos mesas libres' },
+      { en: 'Is there a toilet here?', es: '¿Hay un baño aquí?' },
     ],
   },
   {
-    title: 'Moi, toi, lui: los pronombres tónicos',
-    body: 'Je, tu, il… solo van pegados a un verbo. Cuando el pronombre va solo, detrás de c’est o de una preposición (chez, avec, pour), o cuando se quiere resaltar, se usa la forma tónica: moi, toi, lui, elle, nous, vous, eux, elles. Es el «yo» de «¿quién? — yo» y el «mí» de «para mí».',
+    title: 'Libras y peniques',
+    body: 'Una libra (pound, £) son cien peniques (pence, p). Los precios se dicen con las libras y luego los peniques, sin and: £4.50 es «four pounds fifty» o, en corto, «four fifty». Informalmente, a quid es una libra.',
     examples: [
-      { en: 'moi · toi · lui · elle', es: 'yo, mí · tú, ti · él · ella' },
-      { en: 'nous · vous · eux · elles', es: 'nosotros · vosotros, usted · ellos · ellas' },
-      { en: 'C’est moi. · Et toi ? · Moi aussi.', es: 'Soy yo. · ¿Y tú? · Yo también.' },
-      { en: 'chez eux · avec elle · pour lui', es: 'en su casa (de ellos) · con ella · para él' },
+      { en: 'That’s four pounds fifty.', es: 'Son cuatro libras con cincuenta' },
+      { en: 'It’s fifty pee.', es: 'Son cincuenta peniques' },
     ],
   },
 ];

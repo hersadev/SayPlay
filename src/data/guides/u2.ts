@@ -2,48 +2,46 @@ import type { GuideSection } from '../../types';
 
 const guide: GuideSection[] = [
   {
-    title: 'Être: ser y estar',
-    body: 'El francés tiene un solo verbo para «ser» y «estar»: être. Es irregular y hay que aprenderlo de memoria. Sin artículo delante de profesiones y nacionalidades: «je suis étudiant», no «un étudiant».',
+    title: 'Have got: tener',
+    body: 'En el inglés británico hablado, «tener» (una cosa, un hermano, un perro) se dice casi siempre have got. Con he, she e it es has got. Se contrae con el sujeto: I’ve got, she’s got. Para preguntar, have pasa delante (Have you got…?), y para negar, haven’t got o hasn’t got. Have a secas también es correcto y es lo normal en Estados Unidos.',
     examples: [
-      { en: 'je suis · tu es · il / elle est', es: 'yo soy · tú eres · él / ella es' },
-      { en: 'nous sommes · vous êtes · ils / elles sont', es: 'nosotros somos · vosotros sois · ellos / ellas son' },
+      { en: 'I’ve got two brothers.', es: 'Tengo dos hermanos' },
+      { en: 'She’s got a sister.', es: 'Tiene una hermana' },
+      { en: 'Have you got any children? – No, I haven’t.', es: '¿Tienes hijos? – No' },
     ],
   },
   {
-    title: 'Los verbos en -er',
-    body: 'La mayoría de los verbos franceses terminan en -er (parler, habiter, travailler) y todos se conjugan igual. Lo mejor: en singular y en la tercera del plural, las terminaciones -e, -es, -e, -ent suenan igual, así que «je parle», «tu parles» e «ils parlent» se pronuncian exactamente igual.',
+    title: 'La edad va con be',
+    body: 'En inglés la edad no se tiene, se es: I’m twenty-five. Decir «I have 25» es uno de los errores más típicos del hispanohablante. Si quieres, puedes añadir years old, pero entonces entero: I’m twenty-five years old.',
     examples: [
-      { en: 'je parle · tu parles · il parle', es: 'hablo · hablas · habla (las tres suenan igual)' },
-      { en: 'nous parlons · vous parlez · ils parlent', es: 'hablamos · habláis · hablan' },
+      { en: 'How old are you?', es: '¿Cuántos años tienes?' },
+      { en: 'My son is ten.', es: 'Mi hijo tiene diez años' },
     ],
   },
   {
-    title: 'La elisión: j’, m’, t’, d’',
-    body: 'Delante de vocal o de h muda, la e de je, me, te, de, le… desaparece y se cambia por un apóstrofo. No es opcional: «je habite» es incorrecto, se escribe y se dice «j’habite».',
+    title: 'Los posesivos',
+    body: 'My (mi), your (tu, su de usted, vuestro), his (su, de él), her (su, de ella), its (su, de una cosa), our (nuestro) y their (su, de ellos). No cambian en plural ni según la cosa: my brother, my sisters. His o her depende de quién tiene, no de lo que se tiene: her brother es el hermano de ella.',
     examples: [
-      { en: 'J’habite à Séville.', es: 'Vivo en Sevilla.' },
-      { en: 'Je m’appelle Pablo.', es: 'Me llamo Pablo.' },
+      { en: 'His name is Jack.', es: 'Se llama Jack (él)' },
+      { en: 'Her name is Anna.', es: 'Se llama Anna (ella)' },
+      { en: 'Their dog is called Max.', es: 'Su perro se llama Max' },
     ],
   },
   {
-    title: 'Masculino y femenino',
-    body: 'Muchas nacionalidades y profesiones añaden una e en femenino. A veces cambia la pronunciación (espagnol / espagnole: la l se oye más) y a veces no (étudiant / étudiante: la t final empieza a sonar).',
+    title: 'El ’s de quién es',
+    body: 'Para decir de quién es algo, se añade ’s al dueño y la cosa va detrás: Anna’s bag, el bolso de Anna. No confundas este ’s con el de she’s (she is o she has): aquí va pegado a un nombre.',
     examples: [
-      { en: 'Il est espagnol. / Elle est espagnole.', es: 'Él es español. / Ella es española.' },
-      { en: 'Il est français. / Elle est française.', es: 'Él es francés. / Ella es francesa.' },
+      { en: 'It’s Anna’s.', es: 'Es de Anna' },
+      { en: 'Tom’s car is red.', es: 'El coche de Tom es rojo' },
     ],
   },
   {
-    title: 'Preguntar sin complicarse',
-    body: 'En la conversación, para preguntar basta con subir la entonación: «Tu parles anglais ?». Las palabras interrogativas pueden ir al final: «Tu viens d’où ?». La inversión («Parlez-vous anglais ?») es más formal y escrita.',
-  },
-  {
-    title: 'Deletrear',
-    body: 'En Francia te pedirán a menudo que deletrees tu nombre: «Ça s’écrit comment ?» o «Vous pouvez épeler ?». Las letras son masculinas (un z, deux l) y unas pocas suenan muy distinto: la e es [ə], la g [ʒe] y la j [ʒi] se parecen mucho, la w es «double vé», la y, «i grec», y la z, «zède». Para las tildes: e accent aigu (é), e accent grave (è), c cédille (ç).',
+    title: 'Los números',
+    body: 'Del 13 al 19 acaban en -teen, con la fuerza al final (thirTEEN); las decenas acaban en -ty, con la fuerza al principio (THIRty). Es la única pista para no confundir 13 con 30 o 15 con 50. Entre las decenas y las unidades va un guion: twenty-five.',
     examples: [
-      { en: 'P, É accent aigu, R, E, Z', es: 'Pérez, letra a letra' },
-      { en: 'Ça s’écrit avec deux l.', es: 'Se escribe con dos eles.' },
-      { en: 'Je ne sais pas comment ça s’écrit.', es: 'No sé cómo se escribe.' },
+      { en: 'thirteen, thirty', es: '13, 30' },
+      { en: 'fifteen, fifty', es: '15, 50' },
+      { en: 'twenty-five', es: '25' },
     ],
   },
 ];

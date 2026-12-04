@@ -8,10 +8,9 @@ La ruta es un plano del metro de Londres: cada nivel del MCER es una **zona** (d
 5, el C1), cada unidad una **línea** con el nombre y el color de una línea real (Victoria, Central,
 Jubilee…; ver `src/data/tube.ts`) y cada lección una **estación**.
 
-> **Estado:** el motor ya está adaptado al inglés (voz `en-GB`, corrección con contracciones y
-> ortografía británica, formas verbales, líneas de Londres), pero el contenido sigue siendo el
-> andamio en francés heredado de MerciPlay, que se irá sustituyendo línea a línea. El plan está en [ROADMAP.md](ROADMAP.md). Mientras tanto, cada push
-> se comprueba y se compila, pero no se publica (ver «Despliegue»).
+> **Estado:** primera versión pública, con la zona 1 (A1) completa: las líneas Victoria, Central,
+> Circle y Piccadilly, la guía de pronunciación, los pares mínimos y un examen de nivel en la
+> bienvenida. Las zonas 2 a 5 están en obras; el plan está en [ROADMAP.md](ROADMAP.md).
 
 ```bash
 npm install
@@ -29,11 +28,9 @@ npm run dev      # http://localhost:5175 (también desde el móvil en la misma r
 
 ## Despliegue
 
-Cada push a `main` comprueba los tipos, ejecuta `verify` y compila
-([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). La publicación en GitHub Pages
-solo se lanza a mano (**Actions → Despliegue → Run workflow**) hasta que la ruta tenga contenido en
-inglés; entonces se vuelve a publicar con cada push. Hay que activar una vez **Settings → Pages →
-Source: GitHub Actions**.
+Cada push a `main` comprueba los tipos, ejecuta `verify`, compila y publica en GitHub Pages
+(https://hersadev.github.io/SayPlay/) ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
+También se puede lanzar a mano desde **Actions → Despliegue → Run workflow**.
 
 ## Estructura
 

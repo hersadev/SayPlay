@@ -32,8 +32,6 @@ jobs:
           path: dist
 
   deploy:
-    # Hasta que la ruta tenga contenido en inglés (fase 2 del ROADMAP), solo se publica a mano.
-    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment:

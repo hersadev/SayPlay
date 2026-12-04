@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { recognitionSupported } from '../services/recognition';
+import { STORIES } from '../data/stories';
 import { StreakWeek } from '../components/StreakWeek';
 import { UmbrellaIcon, ProgressBar, Sheet, StreakBadge, Toggle } from '../components/ui';
 import { VoiceCheck } from '../components/VoiceCheck';
@@ -175,7 +176,7 @@ export function Profile() {
             <input type="range" min={0.7} max={1.2} step={0.05} value={progress.settings.rate} onChange={(e) => setSetting('rate', Number(e.target.value))} />
           </label>
         )}
-        {progress.settings.voice && (
+        {progress.settings.voice && STORIES.length > 0 && (
           <div className="setting">
             <span>
               <strong>Voz de Alex</strong>

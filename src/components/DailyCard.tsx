@@ -13,8 +13,11 @@ const KICKER: Record<DailyKind, string> = {
 export function DailyCard({ today, onShown }: { today?: string; onShown?: () => void }) {
   // Avisa cuando ya ocupa su sitio (la portada espera a eso para centrar la estación actual).
   useEffect(() => onShown?.(), []);
-  const { item, kind } = dailyPick(today);
+  const pick = dailyPick(today);
   const countdown = nextCountdown(today);
+  // Sin nada para hoy (aún no hay contenido del día), no ocupa sitio.
+  if (!pick) return null;
+  const { item, kind } = pick;
   return (
     <section className="daily" aria-label={KICKER[kind]}>
       <div className="daily-kicker">

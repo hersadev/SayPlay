@@ -1,31 +1,33 @@
 import type { Unit } from '../../types';
 
-/* Esqueleto de la línea; el texto está en u4.text.ts. */
+/*
+ * Esqueleto de la línea: lo que se ve en la ruta. Las frases, las respuestas y los diálogos
+ * están en u4.text.ts, que se carga aparte (loadLines, en data/index.ts).
+ */
 export const u4: Unit = {
   id: 'u4',
   line: 'Piccadilly',
-  title: 'Familia',
-  titleEn: 'Ma famille',
-  description: 'Habla de tu familia, di cuántos años tienes y describe a la gente.',
+  title: 'En el café',
+  titleEn: 'At the café',
+  description: 'Pide en una cafetería, pregunta qué hay y paga.',
   color: '#003688',
   level: 'A1',
-  can: ['Hablar de mi familia', 'Decir y preguntar la edad (avoir)', 'Usar mon, ma, mes', 'Describir a una persona', 'La negación con pas de', 'Usar moi, toi, lui, elle, eux (pronombres tónicos)'],
+  can: ['Pedir con «Can I have…?»', 'Usar some y any', 'Decir qué hay con there is y there are', 'Preguntar el precio y pagar'],
   phrases: [],
   lessons: [
-    { id: 'u4-l1', title: 'Mi familia', kind: 'learn', phrases: ['u4-freres', 'u4-mamere', 'u4-monpere'] },
-    { id: 'u4-l2', title: 'La edad', kind: 'learn', phrases: ['u4-quelage', 'u4-vingtcinq', 'u4-trente'] },
-    { id: 'u4-v1', title: 'La familia', kind: 'vocab', phrases: ['u4-w-grandpere', 'u4-w-grandmere', 'u4-w-oncle', 'u4-w-tante', 'u4-w-cousin', 'u4-w-cousine', 'u4-w-mari', 'u4-w-neveu', 'u4-w-niece', 'u4-w-petitsenfants'] },
-    { id: 'u4-l3', title: 'Pareja e hijos', kind: 'learn', phrases: ['u4-marie', 'u4-enfants', 'u4-fille', 'u4-pasdenfants'] },
-    { id: 'u4-l4', title: 'Describir', kind: 'learn', phrases: ['u4-grand', 'u4-sympa', 'u4-retraite', 'u4-yeux'] },
-    { id: 'u4-v2', title: 'Cómo es', kind: 'vocab', phrases: ['u4-w-petit', 'u4-w-blond', 'u4-w-roux', 'u4-w-mince', 'u4-w-gros', 'u4-w-jeune', 'u4-w-vieux', 'u4-w-beau', 'u4-w-drole', 'u4-w-serieux'] },
-    { id: 'u4-l5', title: 'Moi, toi, lui', kind: 'learn', phrases: ['u4-cestmoi', 'u4-moije', 'u4-lui', 'u4-cheze'] },
+    { id: 'u4-l1', title: 'Pedir', kind: 'learn', phrases: ['u4-canihave', 'u4-tea', 'u4-eatin', 'u4-takeaway'] },
+    { id: 'u4-l2', title: 'Some y any', kind: 'learn', phrases: ['u4-bread', 'u4-anysugar', 'u4-nosugar', 'u4-cake'] },
+    { id: 'u4-v1', title: 'En la carta', kind: 'vocab', phrases: ['u4-w-sandwich', 'u4-w-juice', 'u4-w-scone', 'u4-w-biscuit', 'u4-w-crisps', 'u4-w-chips', 'u4-w-toast', 'u4-w-soup', 'u4-w-cup', 'u4-w-glass'] },
+    { id: 'u4-l3', title: 'There is, there are', kind: 'learn', phrases: ['u4-isthere', 'u4-twotables', 'u4-window', 'u4-vegan'], ear: ['cat-cut-cart'] },
+    { id: 'u4-l4', title: 'Pagar', kind: 'learn', phrases: ['u4-howmuch', 'u4-fourfifty', 'u4-bycard', 'u4-keepchange'] },
+    { id: 'u4-v2', title: 'El dinero', kind: 'vocab', phrases: ['u4-w-money', 'u4-w-pound', 'u4-w-pence', 'u4-w-cash', 'u4-w-receipt', 'u4-w-bill', 'u4-w-price', 'u4-w-cheap', 'u4-w-expensive', 'u4-w-tip'] },
     {
       id: 'u4-c',
-      title: 'Las fotos del móvil',
+      title: 'Un café para llevar',
       kind: 'conversation',
       conversation: {
-        scene: 'Estás en casa de tu amiga Sophie. Ve una foto en tu móvil y te pregunta quién es.',
-        partner: { name: 'Sophie', avatar: '👩', voice: 'f' },
+        scene: 'Antes de clase entras en una cafetería cerca de la estación de Piccadilly Circus. Te atiende Sam, el camarero.',
+        partner: { name: 'Sam', avatar: '🧑‍🍳', voice: 'm' },
         turns: [],
       },
     },

@@ -283,21 +283,27 @@ function MilestoneView({ milestone: m, name }: { milestone: Milestone; name: str
         </p>
         <p className="note-line">
           Para que se quede, sigue con el repaso y escucha y lee inglés de verdad: el nivel llega con el uso.
-          {next && <> Siguiente zona: {next.id} · {next.name}.</>}
+          {next && <> Siguiente zona: {next.id} · {next.name}{UNITS.some((u) => u.level === next.id) ? '' : ', en obras: llegará en una próxima versión'}.</>}
         </p>
       </div>
     );
   }
-  if (m.kind === 'route')
+  if (m.kind === 'route') {
+    // Mientras la ruta no llegue al C1, el final es provisional: el resto está en obras.
+    const whole = LEVELS.every((lv) => UNITS.some((u) => u.level === lv.id));
     return (
       <div className="milestone">
-        <Stamp text="The End" size={110} animate />
-        <h1>{personalize('¡Has recorrido todas las líneas{n}!', name)}</h1>
+        <Stamp text={whole ? 'The End' : 'Mind the gap'} size={110} animate />
+        <h1>{personalize(whole ? '¡Has recorrido todas las líneas{n}!' : '¡Has recorrido todas las líneas abiertas{n}!', name)}</h1>
         <p className="muted">
-          <b lang="en">Congratulations!</b> Has completado la ruta entera. Sigue repasando y leyendo historias para no oxidarte.
+          <b lang="en">Congratulations!</b>{' '}
+          {whole
+            ? 'Has completado la ruta entera. Sigue repasando y leyendo historias para no oxidarte.'
+            : 'Las líneas de las siguientes zonas están en obras y llegarán en próximas versiones. Mientras, sigue con el repaso para no oxidarte.'}
         </p>
       </div>
     );
+  }
   return (
     <div className="milestone">
       <Stamp text="The End" size={110} tone="blue" animate />

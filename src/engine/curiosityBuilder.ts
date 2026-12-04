@@ -66,7 +66,7 @@ export function curiosityReviewExercise(id: string, opts: CuriosityBuildOptions)
   const own = c ? curiosityPhrases(c) : [];
   const p = own.find((x) => x.id === id);
   if (!p) return null;
-  const kinds = ['meaning', 'french', ...(opts.audio ? ['listen'] : [])];
+  const kinds = ['meaning', 'english', ...(opts.audio ? ['listen'] : [])];
   const kind = kinds[Math.floor(rng() * kinds.length)];
   if (kind === 'meaning') {
     const options = shuffle([p.es, ...others(p, own, 3, rng).map((o) => o.es)], rng);

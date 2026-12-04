@@ -1,31 +1,33 @@
 import type { Unit } from '../../types';
 
-/* Esqueleto de la línea; el texto está en u2.text.ts. */
+/*
+ * Esqueleto de la línea: lo que se ve en la ruta. Las frases, las respuestas y los diálogos
+ * están en u2.text.ts, que se carga aparte (loadLines, en data/index.ts).
+ */
 export const u2: Unit = {
   id: 'u2',
   line: 'Central',
-  title: 'Presentarse',
-  titleEn: 'Je m’appelle…',
-  description: 'Di cómo te llamas, de dónde eres, qué idiomas hablas y a qué te dedicas.',
+  title: 'Mi familia',
+  titleEn: 'My family',
+  description: 'Presenta a tu familia, cuenta hasta veinte y di tu edad.',
   color: '#E32017',
   level: 'A1',
-  can: ['Presentarme y preguntar el nombre', 'Decir de dónde soy y dónde vivo', 'Hablar de los idiomas que hablo', 'Decir a qué me dedico', 'Los verbos être, venir, habiter y parler', 'Deletrear y preguntar cómo se escribe algo'],
+  can: ['Presentar a mi familia', 'Decir lo que tengo con have got', 'Usar my, your, his, her, our y their', 'Contar y decir mi edad'],
   phrases: [],
   lessons: [
-    { id: 'u2-l1', title: 'Mi nombre', kind: 'learn', phrases: ['u2-jemappelle', 'u2-commenttutappelles', 'u2-enchante'] },
-    { id: 'u2-l2', title: '¿De dónde eres?', kind: 'learn', phrases: ['u2-tuviensdou', 'u2-jesuisespagnol', 'u2-jeviens', 'u2-jhabite'] },
-    { id: 'u2-v1', title: 'Países', kind: 'vocab', phrases: ['u2-w-france', 'u2-w-espagne', 'u2-w-allemagne', 'u2-w-italie', 'u2-w-angleterre', 'u2-w-belgique', 'u2-w-suisse', 'u2-w-portugal', 'u2-w-mexique', 'u2-w-etatsunis'] },
-    { id: 'u2-l3', title: 'Idiomas', kind: 'learn', phrases: ['u2-jeparle', 'u2-tuparles', 'u2-japprends'] },
-    { id: 'u2-l4', title: 'A qué te dedicas', kind: 'learn', phrases: ['u2-tufaisquoi', 'u2-jesuisetudiant', 'u2-jetravaille', 'u2-ettoi'] },
-    { id: 'u2-v2', title: 'Profesiones', kind: 'vocab', phrases: ['u2-w-serveur', 'u2-w-infirmier', 'u2-w-avocat', 'u2-w-ingenieur', 'u2-w-cuisinier', 'u2-w-vendeur', 'u2-w-professeur', 'u2-w-coiffeur', 'u2-w-policier', 'u2-w-facteur'] },
-    { id: 'u2-l5', title: '¿Cómo se escribe?', kind: 'learn', phrases: ['u2-secrit', 'u2-epeler', 'u2-avecunz', 'u2-saispas'] },
+    { id: 'u2-l1', title: 'Esta es mi familia', kind: 'learn', phrases: ['u2-mum', 'u2-brother', 'u2-hisname', 'u2-parents'] },
+    { id: 'u2-l2', title: 'Have got', kind: 'learn', phrases: ['u2-ivegot', 'u2-shesgot', 'u2-haveyougot', 'u2-noihavent'] },
+    { id: 'u2-v1', title: 'La familia', kind: 'vocab', phrases: ['u2-w-mother', 'u2-w-father', 'u2-w-son', 'u2-w-daughter', 'u2-w-husband', 'u2-w-wife', 'u2-w-grandmother', 'u2-w-grandfather', 'u2-w-aunt', 'u2-w-cousin'] },
+    { id: 'u2-l3', title: '¿Cuántos años tienes?', kind: 'learn', phrases: ['u2-howold', 'u2-im25', 'u2-son', 'u2-phone'], ear: ['very-berry'] },
+    { id: 'u2-v2', title: 'Los números', kind: 'vocab', phrases: ['u2-w-three', 'u2-w-four', 'u2-w-five', 'u2-w-six', 'u2-w-seven', 'u2-w-eight', 'u2-w-nine', 'u2-w-eleven', 'u2-w-twelve', 'u2-w-twenty'] },
+    { id: 'u2-l4', title: '¿De quién es?', kind: 'learn', phrases: ['u2-ourhouse', 'u2-theirdog', 'u2-yourbag', 'u2-annas'] },
     {
       id: 'u2-c',
-      title: 'El primer día de clase',
+      title: 'La foto de familia',
       kind: 'conversation',
       conversation: {
-        scene: 'Primer día del curso de francés en Lyon. Tu compañero de mesa se vuelve hacia ti.',
-        partner: { name: 'Antoine', avatar: '🧑', voice: 'm' },
+        scene: 'Tu compañera de piso, Priya, ve en tu móvil una foto de tu familia y quiere saber quién es quién.',
+        partner: { name: 'Priya', avatar: '👩🏽', voice: 'f' },
         turns: [],
       },
     },

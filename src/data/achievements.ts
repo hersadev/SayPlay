@@ -1,5 +1,5 @@
 import type { Progress } from '../engine/progress';
-import { LESSONS, UNITS } from './index';
+import { LESSONS, LEVELS, UNITS } from './index';
 import { STORIES } from './stories';
 import { CURIOSITIES } from './curiosities';
 
@@ -54,16 +54,26 @@ export const ACHIEVEMENTS: Achievement[] = [
   goal('b1', '🏅', 'Nivel B1', 'Completa todas las líneas del B1.', (p) => levelDone(p, 'B1'), 1),
   goal('b2', '🏆', 'Nivel B2', 'Completa todas las líneas del B2.', (p) => levelDone(p, 'B2'), 1),
   goal('c1', '👑', 'Nivel C1', 'Completa todas las líneas del C1.', (p) => levelDone(p, 'C1'), 1),
-  goal('curieux', '🧭', 'Mente curiosa', 'Practica 3 curiosidades.', curiositiesDone, 3),
-  goal('francophile', '🇬🇧', 'Anglófilo/a', 'Practica todas las curiosidades.', curiositiesDone, CURIOSITIES.length),
-  goal('primera-historia', '📖', 'Primera historia', 'Lee tu primera historia.', storiesDone, 1),
-  goal('bibliotheque', '📚', 'Rata de biblioteca', 'Lee todas las historias.', storiesDone, STORIES.length),
+  // Los sellos de lo que aún no existe no se enseñan: no se podrían conseguir.
+  ...(CURIOSITIES.length
+    ? [
+        goal('curieux', '🧭', 'Mente curiosa', 'Practica 3 curiosidades.', curiositiesDone, Math.min(3, CURIOSITIES.length)),
+        goal('francophile', '🇬🇧', 'Anglófilo/a', 'Practica todas las curiosidades.', curiositiesDone, CURIOSITIES.length),
+      ]
+    : []),
+  ...(STORIES.length
+    ? [
+        goal('primera-historia', '📖', 'Primera historia', 'Lee tu primera historia.', storiesDone, 1),
+        goal('bibliotheque', '📚', 'Rata de biblioteca', 'Lee todas las historias.', storiesDone, STORIES.length),
+      ]
+    : []),
   goal('umbrella', '☂️', 'Por si llueve', 'Consigue un paraguas superando el desafío de 10 seguidas.', (p) => p.counters.challenges, 1),
   goal('repaso', '🔁', 'Repaso constante', 'Haz 5 sesiones de repaso.', (p) => p.counters.practice, 5),
   goal('disciplina', '✅', 'Disciplina', 'Cumple tu objetivo diario 7 días.', (p) => p.counters.goalDays, 7),
   goal('madrugador', '🌅', 'Madrugador/a', 'Completa una lección entre las 5 y las 8 de la mañana.', (p) => p.counters.early, 1),
   goal('buho', '🦉', 'Búho nocturno', 'Completa una lección después de las 23:00.', (p) => p.counters.night, 1),
-  goal('terminus', '🚉', 'Final de trayecto', 'Completa todas las líneas de la ruta.', unitsDone, UNITS.length),
+  // Hasta que la ruta llegue al C1, terminar las líneas que hay no es el final del trayecto.
+  ...(LEVELS.every((lv) => UNITS.some((u) => u.level === lv.id)) ? [goal('terminus', '🚉', 'Final de trayecto', 'Completa todas las líneas de la ruta.', unitsDone, UNITS.length)] : []),
 ];
 
 export const achievementById = (id: string) => ACHIEVEMENTS.find((a) => a.id === id);

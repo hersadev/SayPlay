@@ -14,6 +14,7 @@ import { Stories } from './screens/Stories';
 import { curiosityById } from './data/curiosities';
 import { STORIES } from './data/stories';
 import { WRITING } from './data/writing';
+import { hasReading } from './data/reading';
 import { examLine } from './engine/progress';
 
 // Lo que no hace falta para pintar la ruta se descarga al abrirlo (las lecciones, además, en cuanto
@@ -61,7 +62,7 @@ function Screen() {
   if (section === 'desafio') return <ChallengeRoute />;
   if (section === 'examen' && param) return <ExamRoute key={param} unitId={param} />;
 
-  const tab = ['historias', 'practica', 'logros', 'perfil'].includes(section) ? section : '';
+  const tab = [...(hasReading ? ['historias'] : []), 'practica', 'logros', 'perfil'].includes(section) ? section : '';
   return (
     <div className="shell">
       <TopBar />

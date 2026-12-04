@@ -133,11 +133,24 @@ export const MODE_LABEL: Record<VerbMode, string> = {
   question: 'pregunta',
 };
 
-/**
- * Los verbos de la ruta. Llegan con las líneas en inglés (la zona 1, en la fase 2): las líneas
- * que quedan del andamio en francés no conjugan.
- */
-export const VERBS: Verb[] = [];
+/** Los verbos de la ruta, en el orden en que se presentan. */
+export const VERBS: Verb[] = [
+  // Victoria · Hello!
+  V('u1-l2', 'be/was/been', 'estar, ser', 'present', 'fine today .', 'Am con I; is con he, she e it; are con todos los demás. Al hablar casi siempre se contrae: I’m, you’re, she’s, they’re.'),
+  V('u1-l4', 'be/was/been', 'ser', 'present', 'from London ?', 'En la pregunta, am, is o are pasan delante del sujeto: you are → are you? Con be no hace falta do.', undefined, 'question'),
+  V('u1-l4', 'be/was/been', 'ser', 'present', 'English .', 'La negativa añade not: I’m not, you aren’t, she isn’t. Con I no hay forma corta de am not: se dice I’m not.', undefined, 'negative'),
+  // Central · My family
+  V('u2-l2', 'have/had', 'tener (con got)', 'present', 'got a big family .', 'Have got es «tener» en el inglés británico. Con he, she e it, has: she has got. Al hablar se contrae: I’ve got, she’s got.'),
+  // Circle · My day
+  V('u3-l1', 'get/got/got/getting up', 'levantarse', 'present', 'early every day .', 'Con he, she e it la -s va en el verbo, no en la partícula: she gets up, nunca «she get ups».'),
+  V('u3-l1', 'work', 'trabajar', 'present', 'in an office .', 'El present simple es para la rutina y lo que es siempre así. Solo cambia la 3.ª persona: he works, she works.'),
+  V('u3-l3', 'go/went/gone', 'ir', 'present', 'to work by bus every day .', 'Go y do añaden -es con he, she e it: goes, does. Igual las que acaban en -sh, -ch o -s: watches, finishes.'),
+  V('u3-l3', 'live', 'vivir', 'present', 'near here ?', 'Las preguntas llevan do delante del sujeto; con he, she e it, does, y el verbo se queda sin -s: Does she live…?', undefined, 'question'),
+  V('u3-l4', 'like', 'gustar', 'present', 'coffee .', 'Negativa con don’t, o doesn’t con he, she e it, y el verbo en su forma base: she doesn’t like, nunca «doesn’t likes».', undefined, 'negative'),
+  // Piccadilly · At the café
+  V('u4-l2', 'need', 'necesitar', 'present', 'some milk .', 'Need se conjuga como cualquier verbo: she needs, does he need…? Con lo incontable en afirmativa, some: some milk.'),
+  V('u4-l4', 'want', 'querer', 'present', 'a receipt ?', 'Do you want…? es directo. Para ofrecer algo con más cortesía, en una tienda o en casa, se dice «Would you like…?».', undefined, 'question'),
+];
 
 /** Verbos por id. */
 export const VERB_BY_ID: Record<string, Verb> = Object.fromEntries(VERBS.map((v) => [v.id, v]));

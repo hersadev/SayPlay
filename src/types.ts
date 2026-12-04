@@ -1,4 +1,4 @@
-/** Una ficha de una frase en francés: una palabra (o grupo fijo, como «s'il vous plaît»). */
+/** Una ficha de una frase en inglés: una palabra (o grupo fijo, como «in front of»). */
 export interface Token {
   en: string;
   /** Signo de puntuación: se muestra, pero no es una ficha al construir frases. */
@@ -12,7 +12,7 @@ export interface Token {
   gap?: string[];
 }
 
-/** Una línea en francés con su traducción. */
+/** Una línea en inglés con su traducción. */
 export interface Line {
   tokens: Token[];
   es: string;
@@ -34,10 +34,10 @@ export interface Phrase extends Line {
 }
 
 /** Categoría de una palabra de vocabulario, como en los diccionarios. */
-export type Pos = 'n.' | 'v.' | 'phr. v.' | 'adj.' | 'adv.' | 'prep.' | 'conj.' | 'pron.' | 'excl.';
+export type Pos = 'n.' | 'v.' | 'phr. v.' | 'adj.' | 'adv.' | 'prep.' | 'conj.' | 'pron.' | 'num.' | 'excl.';
 
 /**
- * El francés que se oye en la calle: «Y a un balcon ?» por «Il y a un balcon ?». No se pide
+ * El inglés que se oye en la calle: «Wanna cuppa?» por «Do you want a cup of tea?». No se pide
  * al escribir ni al hablar; se enseña para entenderlo cuando se oiga.
  */
 export interface Spoken {

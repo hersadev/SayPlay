@@ -57,12 +57,10 @@ El contenido de francés se queda como andamio: quitarlo antes de adaptar el mot
 - [x] **verify**: reglas del inglés (contracciones, ortografía, palabras, verbos de prueba en todos
       los tiempos y modos, nombres y colores de las líneas).
 
-El andamio en francés sigue en pie hasta la fase 2, con los nombres y colores de Londres. Sus
-verbos se han quitado (los nuevos llegan con cada línea) y sus palabras llevan una categoría
-provisional. Las redacciones conservan los largos del DELF hasta que lleguen las de Cambridge
-(fase 4).
+El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redacciones conservan en
+`verify` los largos del DELF hasta que lleguen las de Cambridge (fase 4).
 
-## Fase 2 · Zona 1 (A1), corta, y primera versión pública
+## Fase 2 · Zona 1 (A1), corta, y primera versión pública ✅
 
 | Línea | Tema | Gramática |
 |---|---|---|
@@ -71,12 +69,20 @@ provisional. Las redacciones conservan los largos del DELF hasta que lleguen las
 | Circle | *My day* | *present simple*, la *-s*, la hora, la frecuencia |
 | Piccadilly | *At the café* | *can I have…?*, *some/any*, *there is/are* |
 
-- **Pronunciación, primera parte**: la *schwa*, la *e* de apoyo ante *s* + consonante (*espeak*),
-  la *h* frente a la *j*, las terminaciones *-s* y *-ed*. Pares mínimos: *ship/sheep*,
-  *full/fool*, *cat/cut/cart*, *very/berry*.
-- **Examen de nivel en la bienvenida** (nuevo): «Ya sé algo de inglés» lleva a un test que coloca
-  en A2, B1 o B2 y da por saltadas las líneas anteriores (sus frases pasan al repaso).
-- Se vuelve a publicar con cada push.
+- [x] **Las cuatro líneas**, cada una con 4 o 5 lecciones de frases, 2 estaciones de vocabulario,
+      su conversación, su guía y sus tablas de verbos (*be*, *have got* y el *present simple* en
+      afirmativa, negativa y pregunta).
+- [x] **Pronunciación, primera parte**: no se lee como se escribe, la *schwa*, sin *e* de apoyo
+      ante *s* + consonante, la *h* frente a la *j*, la *r* británica, vocales largas y cortas, la
+      *v* frente a la *b* y las terminaciones *-s* y *-ed*. Pares mínimos: *ship/sheep*,
+      *full/fool*, *cat/cut/cart*, *very/berry*, uno en cada línea.
+- [x] **Examen de nivel en la bienvenida** (nuevo): «Ya sé algo de inglés» lleva a un test por
+      bloques (A1, A2, B1, B2) que se para al suspender uno; coloca en A2, B1 o B2 y da por
+      saltadas las líneas anteriores (sus frases pasan al repaso).
+- [x] **Fuera el andamio en francés**: las líneas 5 a 24, las historias, las curiosidades, las
+      redacciones y lo del día. Lo que aún no tiene contenido en inglés no se enseña (la pestaña
+      Historias, lo del día, sus sellos) y vuelve solo cuando llegue en las fases 3 y 4.
+- [x] Se vuelve a publicar con cada push.
 
 ## Fase 3 · Zona 2 (A2): las siete líneas de metro restantes
 

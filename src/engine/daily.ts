@@ -34,7 +34,7 @@ function elapsed(item: SeasonalItem, today: string): number {
  * - Si no, los días impares del mes un tema de temporada (los recién empezados antes) y
  *   los pares la frase del día; en un mes sin temas, la frase todos los días.
  */
-export function dailyPick(today = dayKey()): { item: DailyItem; kind: DailyKind } {
+export function dailyPick(today = dayKey()): { item: DailyItem; kind: DailyKind } | null {
   const active = SEASON.map((item) => ({ item, d: elapsed(item, today) })).filter((x) => x.d >= 0);
   const events = active.filter((x) => isEvent(x.item)).sort((a, b) => spanDays(a.item) - spanDays(b.item));
   if (events.length) return { item: events[0].item, kind: 'event' };
@@ -42,6 +42,7 @@ export function dailyPick(today = dayKey()): { item: DailyItem; kind: DailyKind 
   const dom = Number(today.slice(8));
   if (themes.length && dom % 2 === 1) return { item: themes[((dom - 1) / 2) % themes.length], kind: 'season' };
   // Una frase por fecha: así nunca se repite dentro de un mes, haya temas o no.
+  if (!DAILY_PHRASES.length) return themes.length ? { item: themes[0], kind: 'season' } : null;
   const n = diffDays('2000-01-01', today);
   return { item: DAILY_PHRASES[n % DAILY_PHRASES.length], kind: 'phrase' };
 }

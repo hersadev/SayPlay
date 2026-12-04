@@ -25,13 +25,13 @@ export interface BuildOptions {
 }
 
 /**
- * Palabras gramaticales: no se cuentan como vocabulario (lista de Vocabulario) porque salen en
- * casi todas las frases.
+ * Palabras gramaticales (ver FUNCTION_GLOSS): no se cuentan como vocabulario (lista de
+ * Vocabulario) porque salen en casi todas las frases. Se comparan como las claves del glosario,
+ * en minúscula y con apóstrofo recto: I’m e I'm son la misma.
  */
-/** Palabras gramaticales: no son vocabulario ni sirven de pista (ver FUNCTION_GLOSS). */
 const FUNCTION_WORDS = new Set(Object.keys(FUNCTION_GLOSS));
 
-export const isContentWord = (t: Token) => !t.punct && !FUNCTION_WORDS.has(t.en.toLowerCase());
+export const isContentWord = (t: Token) => !t.punct && !FUNCTION_WORDS.has(t.en.toLowerCase().replace(/[’‘]/g, "'"));
 
 function phrase(id: string): Phrase {
   const p = PHRASES[id];
@@ -80,11 +80,14 @@ function listen(p: Phrase, preferred: Phrase[], rng: Rng): Exercise {
 }
 
 let proper: Set<string> | null = null;
-/** Palabras que van con mayúscula también a mitad de frase (Tom, London, Mr…). */
+/**
+ * Palabras que van con mayúscula también a mitad de frase (Tom, London, Mr…), las palabras de
+ * vocabulario que se escriben con mayúscula (Monday) y el pronombre I con sus formas cortas.
+ */
 export const properNouns = () => {
   if (proper) return proper;
-  proper = new Set<string>();
-  for (const p of Object.values(PHRASES)) wordTokens(p).forEach((t, i) => i > 0 && /^\p{Lu}/u.test(t.en) && proper!.add(t.en));
+  proper = new Set<string>(['I', 'I’m', 'I’ve', 'I’d', 'I’ll']);
+  for (const p of Object.values(PHRASES)) wordTokens(p).forEach((t, i) => (i > 0 || isWord(p.id)) && /^\p{Lu}/u.test(t.en) && proper!.add(t.en));
   return proper;
 };
 
@@ -297,7 +300,7 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
   const reviewOthers = reviewPool.filter((p) => !toWrite.includes(p));
   // El repaso de lo anterior ya no añade más frases para escribir: con dos basta.
   const reviewOpts = toWrite.length ? { ...opts, write: false } : opts;
-  // Con rondas de oído (que ya repasan lo anterior: j’ai parlé frente a je parlais), ocupan su sitio.
+  // Con rondas de oído (que ya repasan lo anterior: ship frente a sheep), ocupan su sitio.
   const ear = opts.audio && lesson.ear?.length ? buildPairs(lesson.ear, rng, EAR_PER_LESSON) : [];
   for (const p of sample(reviewOthers.length >= 2 ? reviewOthers : reviewPool, 2 - ear.length, rng)) practice.push(practiceExercise(p, preferred, reviewOpts, rng));
   practice.push(...ear);

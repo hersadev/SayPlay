@@ -48,6 +48,8 @@ import { BACKGROUNDS, contrastRatio, fillFor, inkFor, MIN_CONTRAST, textOn } fro
 import { V, VERBS } from '../src/data/verbs';
 import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows, wrongForms } from '../src/engine/conjugation';
 import { CONJ_PER_LESSON, EAR_PER_LESSON } from '../src/engine/lessonBuilder';
+import { PLACEMENT } from '../src/data/placement';
+import { placedLevel, placementBlock, placementGoesOn, placementSkips, PLACEMENT_BLOCK, PLACEMENT_LEVELS } from '../src/engine/placement';
 
 let errors = 0;
 let checks = 0;
@@ -106,12 +108,12 @@ for (const unit of UNITS) {
     check(!es.has(p.es), `traducción repetida «${p.es}» en ${p.id} y ${es.get(p.es)}`);
     es.set(p.es, p.id);
     const f = normalizeEn(enText(p));
-    check(!en.has(f), `francés repetido «${enText(p)}» en ${p.id} y ${en.get(f)}`);
+    check(!en.has(f), `inglés repetido «${enText(p)}» en ${p.id} y ${en.get(f)}`);
     en.set(f, p.id);
     check(!/\.$/.test(p.es), `${p.id}: la traducción no lleva punto final («${p.es}»)`);
     check(!p.tokens.some((t) => /^\s|\s$/.test(t.en)), `${p.id}: ficha con espacios sobrantes`);
-    // Tipografía francesa: espacio fino antes de ? ! : ; (lo pone enText), nunca uno normal escrito a mano.
-    check(!/ [?!:;]/.test(enText(p).replace(/ /g, '')), `${p.id}: espacio normal antes de un signo doble`);
+    // Tipografía inglesa: la puntuación va pegada a la palabra (la pega enText).
+    check(!/\s[?!:;,.]/.test(enText(p)), `${p.id}: espacio antes de un signo`);
     for (const t of p.tokens) {
       if (!t.gap) continue;
       check(!t.punct && t.gap.length >= 2, `${p.id}: el hueco «${t.en}» necesita al menos 2 opciones incorrectas`);
@@ -234,7 +236,7 @@ for (const st of FULL_STORIES) {
   check(!storyIds.has(st.id), `historia repetida: ${st.id}`);
   storyIds.add(st.id);
   check(LESSONS.some((l) => l.id === st.unlockAfter), `${st.id}: unlockAfter ${st.unlockAfter} no existe`);
-  check(st.cast.alex && st.cast.narrateur, `${st.id}: faltan alex o narrateur en el reparto`);
+  check(st.cast.alex && st.cast.narrator, `${st.id}: faltan alex o narrator en el reparto`);
   /** Cada palabra se puede tocar: lleva su significado, o lo da el glosario, o es un nombre propio. */
   const glossed = (line: { tokens: Token[] }, where: string) => {
     for (const [i, t] of line.tokens.entries()) {
@@ -267,7 +269,7 @@ for (const st of FULL_STORIES) {
 console.log('• Redacciones');
 {
   const ids = new Set<string>();
-  // Largo de cada nivel, como en el DELF.
+  // Largo de cada nivel (los de Cambridge llegan con las primeras redacciones, en la fase 4).
   const RANGE: Record<string, [number, number]> = { A1: [40, 50], A2: [60, 80], B1: [160, 180], B2: [250, 280] };
   check(Object.keys(WRITING_TEXTS).join() === WRITING.map((w) => w.id).join(), 'redacción: la lista y los textos no tienen las mismas redacciones');
   for (const meta of WRITING) {
@@ -291,7 +293,7 @@ console.log('• Redacciones');
   // Por orden de la ruta, como se desbloquean.
   const order = WRITING.map((w) => lessonIndex(w.unlockAfter));
   check(order.every((x, i) => i === 0 || x > order[i - 1]), 'redacción: no están en el orden en que se desbloquean');
-  check(countWords('Bonjour à tous ! J’ai vingt-huit ans – c’est-à-dire…') === 7, 'redacción: countWords no cuenta como el DELF');
+  check(countWords('Hi everyone ! I’m twenty-eight – that is…') === 6, 'redacción: countWords no cuenta las palabras como Cambridge');
 }
 
 // ---------- 1c. Curiosidades ----------
@@ -306,7 +308,7 @@ console.log('• Curiosidades');
     check(c.body.length >= 1 && c.body.every((p) => p.length > 40), `${c.id}: el texto está vacío o es muy corto`);
     check(c.words.length >= 4, `${c.id}: necesita al menos 4 palabras`);
     for (const w of c.words) {
-      check(w.en && w.es, `${c.id}: palabra sin francés o sin significado`);
+      check(w.en && w.es, `${c.id}: palabra sin inglés o sin significado`);
       check(!wordEs.has(w.es), `${c.id}: el significado «${w.es}» ya está en otra curiosidad`);
       check(!wordEn.has(w.en), `${c.id}: la palabra «${w.en}» ya está en otra curiosidad`);
       wordEs.add(w.es);
@@ -320,8 +322,8 @@ console.log('• Lo del día');
 {
   const dids = new Set<string>();
   const checkText = (where: string, t: { en: string; es: string }) => {
-    check(t.en.trim().length > 1 && t.es.trim().length > 1, `${where}: francés o traducción vacíos`);
-    check(!/[぀-ヿ一-鿿]/.test(t.en), `${where}: texto que no es francés`);
+    check(t.en.trim().length > 1 && t.es.trim().length > 1, `${where}: inglés o traducción vacíos`);
+    check(!/[぀-ヿ一-鿿]/.test(t.en), `${where}: texto que no es inglés`);
     check(enText(spokenLine(t)).length > 0, `${where}: no hay texto para la voz`);
   };
   for (const item of [...SEASON, ...DAILY_PHRASES]) {
@@ -337,13 +339,15 @@ console.log('• Lo del día');
     check(spanDays(item) >= 1 && spanDays(item) <= 120, `${item.id}: el periodo dura ${spanDays(item)} días`);
     check(!item.countdown || isEvent(item), `${item.id}: solo las fiestas llevan cuenta atrás`);
   }
+  // Sin contenido del día (llega con la zona 2), la portada no enseña nada.
+  if (!SEASON.length && !DAILY_PHRASES.length) check(dailyPick('2027-03-01') === null && nextCountdown('2027-03-01') === null, 'del día: sin contenido no debería salir nada');
   // Todos los días hay algo, y cada mes tiene algo de temporada.
-  for (const year of [2027, 2028]) {
+  else for (const year of [2027, 2028]) {
     const seasonMonths = new Set<string>();
     for (let d = `${year}-01-01`; d.startsWith(String(year)); d = addDays(d, 1)) {
       const pick = dailyPick(d);
-      check(!!pick.item, `del día: nada el ${d}`);
-      if (pick.kind !== 'phrase') seasonMonths.add(d.slice(5, 7));
+      check(!!pick, `del día: nada el ${d}`);
+      if (pick && pick.kind !== 'phrase') seasonMonths.add(d.slice(5, 7));
     }
     check(seasonMonths.size === 12, `del día: hay meses sin nada de temporada en ${year}`);
   }
@@ -352,13 +356,10 @@ console.log('• Lo del día');
     const seen: string[] = [];
     for (let d = `${month}-01`; d.startsWith(month); d = addDays(d, 1)) {
       const pick = dailyPick(d);
-      if (pick.kind === 'phrase') seen.push(pick.item.id);
+      if (pick?.kind === 'phrase') seen.push(pick.item.id);
     }
     check(new Set(seen).size === seen.length, `del día: se repite una expresión en ${month}`);
   }
-  check(dailyPick('2026-12-31').item.id === 'saint-sylvestre' && dailyPick('2027-01-01').item.id === 'nouvel-an', 'del día: Nochevieja y Año Nuevo');
-  check(dailyPick('2027-07-14').item.id === 'quatorze-juillet', 'del día: el 14 de julio');
-  check(nextCountdown('2026-12-31')?.item.id === 'nouvel-an' && nextCountdown('2026-12-31')?.days === 1, 'del día: en Nochevieja, mañana es Año Nuevo');
 }
 
 // ---------- 1e. Pronunciación ----------
@@ -369,11 +370,11 @@ console.log('• Pronunciación');
     check(!sids.has(sec.id), `pronunciación: id repetido ${sec.id}`);
     sids.add(sec.id);
     check(sec.body.length > 40 && sec.examples.length >= 2, `pronunciación ${sec.id}: texto corto o pocos ejemplos`);
-    check(sec.examples.every((e) => e.en && e.es), `pronunciación ${sec.id}: ejemplo sin francés o sin traducción`);
+    check(sec.examples.every((e) => e.en && e.es), `pronunciación ${sec.id}: ejemplo sin inglés o sin traducción`);
   }
   check(SOUNDS.some((s) => s.drill), 'pronunciación: ninguna sección lleva a «¿Cuál has oído?»');
 
-  // Pares mínimos: opciones distintas al oído (transcripción) y al leer (francés y traducción).
+  // Pares mínimos: opciones distintas al oído (transcripción) y al leer (inglés y traducción).
   const gids = new Set<string>();
   for (const g of PAIR_GROUPS) {
     check(!gids.has(g.id) && g.id !== 'todo', `pares: id repetido o reservado ${g.id}`);
@@ -395,7 +396,7 @@ console.log('• Pronunciación');
       check(n(true) === EAR_PER_LESSON && n(false) === 0, `${l.id}: rondas de oído mal repartidas`);
     }
   }
-  check(LESSONS.some((l) => l.ear?.includes('pc-imparfait')), 'oído: ninguna lección entrena j’ai parlé / je parlais');
+  check(PAIR_GROUPS.every((g) => LESSONS.some((l) => l.ear?.includes(g.id))), 'oído: hay grupos de pares mínimos que ninguna lección entrena');
   for (const group of [null, ...PAIR_GROUPS.map((g) => g.id)]) {
     for (let seed = 1; seed <= 20; seed++) {
       const exs = buildPairs(group ? [group] : null, seeded(seed));
@@ -823,7 +824,7 @@ for (const st of STORIES) {
   p = r.progress;
 }
 check(reached.filter((m) => m.kind === 'unit').length === UNITS.length, 'cada línea debe celebrarse una vez');
-check(reached.filter((m) => m.kind === 'route').length === 1 && reached.filter((m) => m.kind === 'stories').length === 1, 'la ruta y las historias deben celebrarse una vez');
+check(reached.filter((m) => m.kind === 'route').length === 1 && reached.filter((m) => m.kind === 'stories').length === (STORIES.length ? 1 : 0), 'la ruta y las historias deben celebrarse una vez');
 {
   const levelsWithLines = LEVELS.filter((lv) => UNITS.some((u) => u.level === lv.id)).map((lv) => lv.id);
   const celebrated = reached.flatMap((m) => (m.kind === 'level' ? [m.id] : []));
@@ -854,6 +855,28 @@ check(reached.filter((m) => m.kind === 'route').length === 1 && reached.filter((
   check(!r.progress.completed[l.id].skipped && r.progress.completed[l.id].times === 1 && r.progress.completed[l.id].best === 1, 'hacer una lección saltada debería quitarle la marca');
   check(examLine(allDone) === null, 'con todo hecho no hay examen');
 }
+// Examen de nivel de la bienvenida: preguntas con una sola respuesta, bloques que se paran al
+// suspender y, según el nivel, las líneas de antes saltadas con sus frases en el repaso.
+{
+  for (const level of PLACEMENT_LEVELS) {
+    check(PLACEMENT[level].length === PLACEMENT_BLOCK, `nivel: el bloque ${level} debería tener ${PLACEMENT_BLOCK} preguntas`);
+    for (const line of PLACEMENT[level]) {
+      const gaps = line.tokens.filter((t) => t.gap);
+      check(gaps.length === 1 && gaps[0].gap!.length >= 2, `nivel ${level}: «${enText(line)}» necesita un hueco con dos opciones incorrectas`);
+      check(new Set([gaps[0]?.en, ...(gaps[0]?.gap ?? [])].map((x) => x?.toLowerCase())).size === (gaps[0]?.gap?.length ?? 0) + 1, `nivel ${level}: opciones repetidas en «${enText(line)}»`);
+    }
+    for (let seed = 1; seed <= 10; seed++) placementBlock(level, seeded(seed)).forEach((ex, i) => checkExercise(ex, `nivel ${level}#${i}`));
+  }
+  check(placedLevel([3]) === 'A1' && placedLevel([5, 2]) === 'A2' && placedLevel([4, 4, 1]) === 'B1' && placedLevel([5, 5, 5, 3]) === 'B2' && placedLevel([5, 5, 5, 5]) === 'B2', 'nivel: el nivel es el del primer bloque suspendido');
+  check(placementGoesOn([5]) && !placementGoesOn([3]) && !placementGoesOn([5, 5, 5, 5]), 'nivel: el examen sigue solo mientras se aprueba');
+  check(placementSkips('A1').length === 0, 'nivel: empezar en el A1 no salta nada');
+  const zone1 = UNITS.filter((u) => u.level === 'A1').flatMap((u) => u.lessons.map((l) => l.id));
+  check(JSON.stringify(placementSkips('A2')) === JSON.stringify(zone1), 'nivel: empezar en el A2 salta la zona 1 entera');
+  check(placementSkips('B2').length === UNITS.filter((u) => ['A1', 'A2', 'B1'].includes(u.level)).reduce((n, u) => n + u.lessons.length, 0), 'nivel: empezar en el B2 salta las zonas 1 a 3');
+  const r = applySession({ ...initialProgress(), onboarded: true }, { kind: 'exam', skipLessons: placementSkips('A2'), graded: 10, mistakes: 1, phrases: {}, finishedAt: new Date(2026, 11, 1, 18) });
+  check(zone1.every((id) => r.progress.completed[id]?.skipped), 'nivel: las líneas saltadas quedan como saltadas');
+  check(LESSONS.filter((l) => zone1.includes(l.id)).flatMap((l) => l.phrases ?? []).every((id) => r.progress.stats[id]?.due), 'nivel: las frases saltadas entran en el repaso');
+}
 // Repetir una lección ya hecha no vuelve a celebrar nada.
 check(!applySession(p, { kind: sessionKind(LESSONS[0]), lessonId: LESSONS[0].id, graded: 5, mistakes: 0, phrases: {}, finishedAt: new Date() }).summary.milestones.length, 'repetir una lección no es un hito');
 // Repetir lo mismo da menos puntos: la mitad desde la tercera vez, y en el repaso si no había nada pendiente.
@@ -876,8 +899,9 @@ check(!applySession(p, { kind: sessionKind(LESSONS[0]), lessonId: LESSONS[0].id,
 }
 // Una redacción da sus puntos y queda hecha, pero sin «sin fallos»: nadie la ha corregido.
 {
-  const w = applySession(initialProgress(), { kind: 'writing', lessonId: WRITING[0].id, graded: 1, mistakes: 0, phrases: {}, finishedAt: new Date() });
-  check(w.summary.xp > 0 && !w.summary.perfect && w.progress.completed[WRITING[0].id] && w.progress.counters.perfect === 0, 'una redacción terminada no se apunta bien');
+  const writingId = WRITING[0]?.id ?? 'w1';
+  const w = applySession(initialProgress(), { kind: 'writing', lessonId: writingId, graded: 1, mistakes: 0, phrases: {}, finishedAt: new Date() });
+  check(w.summary.xp > 0 && !w.summary.perfect && w.progress.completed[writingId] && w.progress.counters.perfect === 0, 'una redacción terminada no se apunta bien');
   check(migrate({ ...initialProgress(), writings: undefined }).writings && !migrate({}).settings.hardConversations, 'migrate: faltan los borradores o el modo difícil');
 }
 // Modo difícil: en cada turno se enseña en español lo que hay que decir.
@@ -897,7 +921,7 @@ for (const l of LESSONS) {
 {
   let k: Progress = { ...initialProgress(), onboarded: true };
   for (const c of CURIOSITIES) k = applySession(k, { kind: 'curiosity', lessonId: c.id, graded: 8, mistakes: 0, phrases: {}, finishedAt: new Date() }).progress;
-  check(k.achievements['curieux'] && k.achievements['francophile'], 'los sellos de curiosidades no se desbloquean');
+  check(!CURIOSITIES.length || (k.achievements['curieux'] && k.achievements['francophile']), 'los sellos de curiosidades no se desbloquean');
   check(!LESSONS.some((l) => k.completed[l.id]), 'las curiosidades no deben completar lecciones de la ruta');
 }
 
@@ -913,7 +937,7 @@ check(cleanName('  Ana   María ') === 'Ana María' && cleanName('x'.repeat(50))
           const c = sessionCheer(ev, acc, name, rng);
           check(c.es && !c.es.includes('{') && !c.es.includes(' ,') && !c.es.includes(',,'), `mensaje mal formado (${ev}): ${c.es}`);
           check(!name || c.es.includes(name), `el mensaje (${ev}) no usa el nombre: ${c.es}`);
-          check(!c.en || !/[぀-ヿ一-鿿]/.test(c.en), `el mensaje (${ev}) no está en francés: ${c.en}`);
+          check(!c.en || !/[぀-ヿ一-鿿]/.test(c.en), `el mensaje (${ev}) no está en inglés: ${c.en}`);
         }
   for (const d of [1, 2, 7, 14, 30, 100, 101])
     for (const name of ['Ana', '']) {
@@ -924,11 +948,14 @@ check(cleanName('  Ana   María ') === 'Ana María' && cleanName('x'.repeat(50))
   check(greeting('', new Date(2026, 0, 1, 9)).en === 'Good morning' && greeting('', new Date(2026, 0, 1, 15)).en === 'Good afternoon' && greeting('', new Date(2026, 0, 1, 21)).en === 'Good evening', 'saludo: morning, afternoon y evening');
 }
 check(LESSONS.every((l) => p.completed[l.id]), 'no se completaron todas las lecciones');
-check(p.counters.stories === STORIES.length && p.achievements['primera-historia'], 'las historias no cuentan para sus sellos');
+check(p.counters.stories === STORIES.length && (!STORIES.length || p.achievements['primera-historia']), 'las historias no cuentan para sus sellos');
 check(p.streak.current === p.streak.best && p.streak.current > 7, `racha final inesperada: ${p.streak.current}`);
 for (const id of ['primeros-pasos', 'primera-charla', 'racha-7', 'poli', 'bavard', 'a1', 'xp-100'])
   check(p.achievements[id], `el logro ${id} no se desbloqueó en el recorrido`);
 check(ACHIEVEMENTS.every((a) => a.progress(p)[1] > 0), 'algún logro no tiene objetivo');
+// Los sellos de lo que aún no existe no se enseñan: no se podrían conseguir.
+check(!!STORIES.length === ACHIEVEMENTS.some((a) => a.id === 'primera-historia') && !!CURIOSITIES.length === ACHIEVEMENTS.some((a) => a.id === 'curieux'), 'logros: sellos de historias o curiosidades que no existen');
+check(LEVELS.every((lv) => UNITS.some((u) => u.level === lv.id)) === ACHIEVEMENTS.some((a) => a.id === 'terminus'), 'logros: el final de trayecto solo cuando la ruta llega al C1');
 check(new Set(ACHIEVEMENTS.map((a) => a.id)).size === ACHIEVEMENTS.length, 'logros con id repetido');
 
 // ---------- 4b. Repaso espaciado y vocabulario ----------
@@ -1009,9 +1036,8 @@ console.log('• Repaso de todo lo aprendido');
   const rec = { times: 1, best: 1, firstAt: '2026-03-01T10:00:00.000Z', lastAt: '2026-03-01T10:00:00.000Z' };
   const everything = Object.fromEntries([...LESSONS, ...CURIOSITIES].map((l) => [l.id, rec]));
   const rids = reviewIds(everything);
-  check(rids.some((id) => /^c\d+-\d+$/.test(id)) && rids.some((id) => PHRASES[id]), 'el repaso debe incluir frases y curiosidades');
+  check((!CURIOSITIES.length || rids.some((id) => /^c\d+-\d+$/.test(id))) && rids.some((id) => PHRASES[id]), 'el repaso debe incluir frases y curiosidades');
   check(VERBS.every((v) => rids.includes(conjStatId(v))), 'el repaso debe incluir los verbos de las tablas vistas');
-  // Sin verbos en el contenido (el andamio en francés no conjuga), no hay nada que comprobar aquí.
   if (VERBS.length) {
     const lesson = VERBS[0].lesson;
     const got = reviewIds({ [lesson]: rec }).filter((id) => id.startsWith('conj-'));
@@ -1093,12 +1119,12 @@ console.log('• Vocabulario');
   console.log(`    ${words.length} palabras, todas con significado; ${storyWords.size} palabras distintas en las historias`);
 
   const find = (q: string) => allIds.filter((id) => matchesQuery(q, phraseSearchText(id)));
-  const merci = allIds.find((id) => enText(PHRASES[id]).startsWith('Merci beaucoup'))!;
-  check(!!merci, 'falta una frase con «Merci beaucoup» para probar la búsqueda');
-  for (const q of ['gracias', 'GRACIAS', 'merci', 'MERCI beau', 'muchas'])
-    check(find(q).includes(merci), `buscar «${q}» debe encontrar «Merci beaucoup»`);
+  const thanks = allIds.find((id) => enText(PHRASES[id]) === 'Thank you!')!;
+  check(!!thanks, 'falta una frase con «Thank you!» para probar la búsqueda');
+  for (const q of ['gracias', 'GRACIAS', 'thank', 'THANK yo', '¡gra'])
+    check(find(q).includes(thanks), `buscar «${q}» debe encontrar «Thank you!»`);
   check(find('').length === allIds.length, 'sin búsqueda se ve todo');
-  check(find('etudiant').length > 0 && find('etudiant').length === find('étudiant').length, 'la búsqueda no distingue tildes');
+  check(find('cuantos').length > 0 && find('cuantos').length === find('cuántos').length, 'la búsqueda no distingue tildes');
 }
 
 // ---------- 5. Copias de seguridad ----------
