@@ -7,9 +7,10 @@ const KICKER: Record<DailyKind, string> = {
   event: 'Hoy en el Reino Unido',
   season: 'De temporada',
   phrase: 'Expresión del día',
+  fact: '¿Sabías que…?',
 };
 
-/** Lo nuevo de cada día en la portada: una fiesta, algo de temporada o la expresión del día. */
+/** Lo nuevo de cada día en la portada: una fiesta, algo de temporada, la expresión del día o un dato curioso. */
 export function DailyCard({ today, onShown }: { today?: string; onShown?: () => void }) {
   // Avisa cuando ya ocupa su sitio (la portada espera a eso para centrar la estación actual).
   useEffect(() => onShown?.(), []);

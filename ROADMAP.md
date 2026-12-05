@@ -98,7 +98,10 @@ El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redac
 
 - [ ] Las siete líneas.
 - [ ] Las primeras historias.
-- [ ] Lo del día (Bonfire Night, Pancake Day, Boxing Day…).
+- [x] **Lo del día**: 54 fiestas y temas de temporada repartidos por los doce meses (Burns Night,
+      Pancake Day, Bonfire Night, Boxing Day…), 108 expresiones y 111 datos curiosos («¿Sabías
+      que…?», nuevo). Expresiones y datos se alternan en una rotación de 219 días; `verify`
+      comprueba que nada se repite en medio año.
 - [x] **Curiosidades**: las colas, el té, el *sorry* y las rondas en el pub, con cuatro palabras
       cada una. La pestaña Historias aparece ya, solo con las vistas que tienen contenido.
 

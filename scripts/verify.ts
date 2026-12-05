@@ -16,9 +16,9 @@ import { learnedWords, matchesQuery, meaningOf, phraseSearchText } from '../src/
 import { FUNCTION_GLOSS, GLOSSARY } from '../src/data/glossary';
 import { buildChallenge, buildLesson, buildLineExam, buildPractice, EXAM_LENGTH, isContentWord, isCorrect, tilesText, writable } from '../src/engine/lessonBuilder';
 import { CHALLENGE_LENGTH } from '../src/engine/sizes';
-import { DAILY_PHRASES, SEASON } from '../src/data/daily';
+import { DAILY_FACTS, DAILY_PHRASES, SEASON } from '../src/data/daily';
 import { loadGuide } from '../src/data/guides';
-import { dailyPick, isEvent, nextCountdown, spanDays, spokenLine } from '../src/engine/daily';
+import { dailyPick, isEvent, nextCountdown, ROTATION, spanDays, spokenLine } from '../src/engine/daily';
 import { applyChallengeWin, CHALLENGE_COOLDOWN_DAYS, challengeStatus, type Milestone } from '../src/engine/progress';
 import { cleanName, greeting, personalize, sessionCheer, streakCheer, type CheerEvent } from '../src/engine/cheer';
 import { FREEZE_EVERY, MAX_FREEZES } from '../src/engine/streak';
@@ -326,7 +326,7 @@ console.log('• Lo del día');
     check(!/[぀-ヿ一-鿿]/.test(t.en), `${where}: texto que no es inglés`);
     check(enText(spokenLine(t)).length > 0, `${where}: no hay texto para la voz`);
   };
-  for (const item of [...SEASON, ...DAILY_PHRASES]) {
+  for (const item of [...SEASON, ...DAILY_PHRASES, ...DAILY_FACTS]) {
     check(!dids.has(item.id), `del día: id repetido ${item.id}`);
     dids.add(item.id);
     checkText(item.id, item);
@@ -340,25 +340,34 @@ console.log('• Lo del día');
     check(!item.countdown || isEvent(item), `${item.id}: solo las fiestas llevan cuenta atrás`);
   }
   // Sin contenido del día (llega con la zona 2), la portada no enseña nada.
-  if (!SEASON.length && !DAILY_PHRASES.length) check(dailyPick('2027-03-01') === null && nextCountdown('2027-03-01') === null, 'del día: sin contenido no debería salir nada');
+  if (!SEASON.length && !ROTATION.length) check(dailyPick('2027-03-01') === null && nextCountdown('2027-03-01') === null, 'del día: sin contenido no debería salir nada');
   // Todos los días hay algo, y cada mes tiene algo de temporada.
   else for (const year of [2027, 2028]) {
     const seasonMonths = new Set<string>();
     for (let d = `${year}-01-01`; d.startsWith(String(year)); d = addDays(d, 1)) {
       const pick = dailyPick(d);
       check(!!pick, `del día: nada el ${d}`);
-      if (pick && pick.kind !== 'phrase') seasonMonths.add(d.slice(5, 7));
+      if (pick && (pick.kind === 'event' || pick.kind === 'season')) seasonMonths.add(d.slice(5, 7));
     }
     check(seasonMonths.size === 12, `del día: hay meses sin nada de temporada en ${year}`);
   }
-  // Las expresiones del día no se repiten en un mes.
-  for (const month of ['2027-01', '2027-06', '2027-12']) {
-    const seen: string[] = [];
-    for (let d = `${month}-01`; d.startsWith(month); d = addDays(d, 1)) {
+  // Las expresiones y los datos curiosos no se repiten en medio año, y cada mes salen de los dos.
+  {
+    const en = [...DAILY_PHRASES, ...DAILY_FACTS].map((x) => x.en.toLowerCase());
+    check(new Set(en).size === en.length, 'del día: hay una expresión o un dato repetido');
+    check(ROTATION.length === DAILY_PHRASES.length + DAILY_FACTS.length, 'del día: la rotación pierde expresiones o datos');
+    const seen = new Map<string, string>();
+    for (let d = '2027-01-01'; d < '2027-07-01'; d = addDays(d, 1)) {
       const pick = dailyPick(d);
-      if (pick?.kind === 'phrase') seen.push(pick.item.id);
+      if (pick?.kind !== 'phrase' && pick?.kind !== 'fact') continue;
+      check(!seen.has(pick.item.id), `del día: ${pick.item.id} se repite (${seen.get(pick.item.id)} y ${d})`);
+      seen.set(pick.item.id, d);
     }
-    check(new Set(seen).size === seen.length, `del día: se repite una expresión en ${month}`);
+    for (const month of ['2027-01', '2027-03', '2027-06', '2027-12']) {
+      const kinds = new Set<string>();
+      for (let d = `${month}-01`; d.startsWith(month); d = addDays(d, 1)) kinds.add(dailyPick(d)?.kind ?? '');
+      check(!ROTATION.length || (kinds.has('phrase') && kinds.has('fact')), `del día: en ${month} no se mezclan expresiones y datos`);
+    }
   }
 }
 
