@@ -14,7 +14,7 @@ import { Stories } from './screens/Stories';
 import { curiosityById } from './data/curiosities';
 import { STORIES } from './data/stories';
 import { WRITING } from './data/writing';
-import { hasReading } from './data/reading';
+import { hasReading, readingView } from './data/reading';
 import { examLine } from './engine/progress';
 
 // Lo que no hace falta para pintar la ruta se descarga al abrirlo (las lecciones, además, en cuanto
@@ -68,7 +68,7 @@ function Screen() {
       <TopBar />
       <TabPane current={tab}>
         {tab === '' && <Home />}
-        {tab === 'historias' && <Stories view={param === 'curiosidades' || param === 'redaccion' ? param : 'historias'} />}
+        {tab === 'historias' && <Stories view={readingView(param)} />}
         {tab === 'practica' && <Practice />}
         {tab === 'logros' && <Achievements />}
         {tab === 'perfil' && (

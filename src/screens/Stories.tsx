@@ -4,27 +4,28 @@ import { LESSON_UNIT, lineName, UNITS } from '../data';
 import { CURIOSITIES, CURIOSITY_COLOR } from '../data/curiosities';
 import { STORIES } from '../data/stories';
 import { WRITING, WRITING_COLOR } from '../data/writing';
+import { READING_VIEWS, type ReadingView } from '../data/reading';
 import { navigate } from '../state/router';
 import { useStore } from '../state/store';
 import { unitVars } from '../engine/contrast';
 
-export type StoriesView = 'historias' | 'curiosidades' | 'redaccion';
+export type StoriesView = ReadingView;
+
+const VIEW_LABEL: Record<ReadingView, string> = { historias: 'Historias', curiosidades: 'Curiosidades', redaccion: 'Escribir' };
 
 /** Pestaña de lectura (historias y curiosidades del mundo británico) y de escritura (redacciones). */
 export function Stories({ view }: { view: StoriesView }) {
   return (
     <div className="page">
-      <div className="segmented">
-        <button type="button" className={view === 'historias' ? 'active' : ''} onClick={() => navigate('/historias', { replace: true })}>
-          Historias
-        </button>
-        <button type="button" className={view === 'curiosidades' ? 'active' : ''} onClick={() => navigate('/historias/curiosidades', { replace: true })}>
-          Curiosidades
-        </button>
-        <button type="button" className={view === 'redaccion' ? 'active' : ''} onClick={() => navigate('/historias/redaccion', { replace: true })}>
-          Escribir
-        </button>
-      </div>
+      {READING_VIEWS.length > 1 && (
+        <div className="segmented">
+          {READING_VIEWS.map((v) => (
+            <button key={v} type="button" className={view === v ? 'active' : ''} onClick={() => navigate(v === READING_VIEWS[0] ? '/historias' : `/historias/${v}`, { replace: true })}>
+              {VIEW_LABEL[v]}
+            </button>
+          ))}
+        </div>
+      )}
       {view === 'historias' ? <Library /> : view === 'curiosidades' ? <Curiosities /> : <Writings />}
     </div>
   );

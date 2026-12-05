@@ -96,8 +96,11 @@ El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redac
 | Hammersmith & City | Buscar piso | comparativos y superlativos |
 | Waterloo & City | Charlar y trabajar | *would like*, verbo + *-ing* o *to*, *could you…?* |
 
-Además: las primeras historias, lo del día (Bonfire Night, Pancake Day, Boxing Day…) y las
-curiosidades (las colas, el té, el *sorry*, pagar rondas en el pub).
+- [ ] Las siete líneas.
+- [ ] Las primeras historias.
+- [ ] Lo del día (Bonfire Night, Pancake Day, Boxing Day…).
+- [x] **Curiosidades**: las colas, el té, el *sorry* y las rondas en el pub, con cuatro palabras
+      cada una. La pestaña Historias aparece ya, solo con las vistas que tienen contenido.
 
 ## Fase 4 · Zona 3 (B1): Elizabeth line, DLR y Overground
 
