@@ -88,29 +88,37 @@ El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redac
 
 | Línea | Tema | Gramática |
 |---|---|---|
-| Northern | Por la ciudad | indicaciones, imperativo, preposiciones de lugar |
-| District | *Last weekend* | *past simple*, irregulares, *was/were* |
+| Northern | *Around town* (por la ciudad) | indicaciones, imperativo, *next to / opposite / between*, transporte |
+| District | *Last weekend* | *was/were*, *past simple* regular e irregular, *did* |
 | Jubilee | *Right now* | *present continuous* frente a *simple*; ropa y tiempo |
-| Bakerloo | Planes | *going to*, *will*; invitar y rechazar |
-| Metropolitan | En el médico | *should*, *have to*; el cuerpo |
-| Hammersmith & City | Buscar piso | comparativos y superlativos |
-| Waterloo & City | Charlar y trabajar | *would like*, verbo + *-ing* o *to*, *could you…?* |
+| Bakerloo | *Making plans* | *going to*, *will*, el continuous para planes; invitar y rechazar |
+| Metropolitan | *At the doctor’s* | *should*, *have to / don’t have to*; el cuerpo y la farmacia |
+| Hammersmith & City | *Flat hunting* | comparativos, superlativos, *too* |
+| Waterloo & City | *Work and small talk* | *I’d like*, *could you…?*, verbo + *-ing* o *to* |
 
-- [x] **Las siete líneas**, cada una con 4 lecciones de frases, 2 estaciones de vocabulario, su
-      conversación y su guía. 20 tablas de verbos nuevas: el *past simple* (regular, irregular,
-      negativa y pregunta), el *present continuous* (también para planes), *will*, *have to*,
-      *would like* y *enjoy* + *-ing*.
+- [x] **Las siete líneas**, cada una con 4 lecciones de frases, 2 estaciones de vocabulario de 10
+      palabras, su conversación y su guía: 112 frases y 140 palabras nuevas, con su significado
+      en el glosario.
+- [x] **20 tablas de verbos nuevas**: el *past simple* (regular, irregular, negativa y pregunta),
+      el *present continuous* (afirmativa, negativa, pregunta y planes), *will* y *won’t*,
+      *don’t have to*, *would like* y *enjoy* + *-ing*. *Going to* y los modales (*should*,
+      *could*) se practican con frases: el motor solo conjuga tiempos.
 - [x] **Pronunciación, segunda parte**: siete pares mínimos nuevos, uno por línea: *walk/work*,
       *work/worked* (la *-ed*), *bed/bad*, *yes/Jess*, *pot/port*, *ship/chip* y *they/day*.
 - [x] **«Así se dice de verdad»**: *gonna*, *wanna*, *whatcha* y *whadja*.
-- [x] **Las primeras historias**: cuatro, que se desbloquean al final de la Piccadilly, la
-      Northern, la Bakerloo y la Waterloo & City.
+- [x] **Las primeras historias**, con sus sellos: *The first day* (tras la Piccadilly), *Lost on
+      the Northern line* (tras la Northern), *The Sunday barbecue* (tras la Bakerloo) y *The
+      interview* (tras la Waterloo & City).
 - [x] **Lo del día**: 54 fiestas y temas de temporada repartidos por los doce meses (Burns Night,
       Pancake Day, Bonfire Night, Boxing Day…), 108 expresiones y 111 datos curiosos («¿Sabías
       que…?», nuevo). Expresiones y datos se alternan en una rotación de 219 días; `verify`
       comprueba que nada se repite en medio año.
 - [x] **Curiosidades**: las colas, el té, el *sorry* y las rondas en el pub, con cuatro palabras
-      cada una. La pestaña Historias aparece ya, solo con las vistas que tienen contenido.
+      cada una. La pestaña Historias enseña ya historias y curiosidades; las redacciones llegan
+      con la fase 4.
+
+En total, con la zona 2: 11 líneas, 78 lecciones, 179 frases, 220 palabras de vocabulario, 31
+tablas de verbos y 4 historias; `verify` genera unos 72.000 ejercicios.
 
 ## Fase 4 · Zona 3 (B1): Elizabeth line, DLR y Overground
 
