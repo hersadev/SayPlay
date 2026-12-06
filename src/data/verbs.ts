@@ -150,6 +150,33 @@ export const VERBS: Verb[] = [
   // Piccadilly · At the café
   V('u4-l2', 'need', 'necesitar', 'present', 'some milk .', 'Need se conjuga como cualquier verbo: she needs, does he need…? Con lo incontable en afirmativa, some: some milk.'),
   V('u4-l4', 'want', 'querer', 'present', 'a receipt ?', 'Do you want…? es directo. Para ofrecer algo con más cortesía, en una tienda o en casa, se dice «Would you like…?».', undefined, 'question'),
+  // Northern · Around town
+  V('u5-l4', 'take/took/taken', 'coger (un transporte)', 'present', 'the bus to work every day .', 'Take vale para el transporte (take the bus, take the Tube) y para el tiempo: it takes ten minutes. Irregular: take – took – taken.'),
+  // District · Last weekend
+  V('u6-l1', 'be/was/been', 'estar, ser', 'past', 'at home all weekend .', 'Was con I, he, she e it; were con you, we y they. Be es el único verbo con dos formas en el past simple.'),
+  V('u6-l2', 'watch', 'ver (la tele, una peli)', 'past', 'a film last night .', 'Pasado regular: -ed, igual para todas las personas. Detrás de ch, sh, s, k o p, la -ed suena [t]: watched [wɒtʃt].'),
+  V('u6-l3', 'go/went/gone', 'ir', 'past', 'to the beach .', 'Went es el pasado de go, y es igual para todas las personas. Los irregulares hay que aprenderlos de memoria.', 'Last summer ,'),
+  V('u6-l4', 'go/went/gone out', 'salir', 'past', 'last night .', 'Negativa en pasado: didn’t + la forma base, para todas las personas. Nunca «didn’t went»: el pasado ya lo lleva did.', undefined, 'negative'),
+  V('u6-l4', 'do/did/done', 'hacer', 'past', 'anything at the weekend ?', 'Pregunta en pasado: did delante del sujeto y el verbo en su forma base. Aquí do es el verbo hacer: Did you do…?', undefined, 'question'),
+  // Jubilee · Right now
+  V('u7-l1', 'cook', 'cocinar', 'continuous', 'dinner right now .', 'Present continuous: am, is o are + verbo en -ing. Es para lo que está pasando ahora mismo: right now, at the moment.'),
+  V('u7-l1', 'listen', 'escuchar', 'continuous', 'to the radio ?', 'En la pregunta, am, is o are van delante del sujeto: Are you listening? Listen lleva siempre to delante de lo que se escucha.', undefined, 'question'),
+  V('u7-l2', 'work', 'trabajar', 'continuous', 'today .', 'Negativa: am not, aren’t o isn’t + -ing. Hoy no trabajo, pero el resto de la semana sí: lo temporal va en continuous.', undefined, 'negative'),
+  V('u7-l3', 'wear/wore/worn', 'llevar puesto', 'continuous', 'a coat today .', 'Wear es llevar ropa puesta; con today, en continuous. La ea de wear suena como la air de hair: [weə].'),
+  // Bakerloo · Making plans
+  V('u8-l1', 'go/went/gone', 'ir (un plan fijado)', 'continuous', 'to the cinema tonight .', 'El present continuous sirve también para planes ya fijados, con hora o fecha: I’m going to the cinema tonight.'),
+  V('u8-l2', 'be/was/been', 'estar', 'will', 'there at eight .', 'Will + verbo en su forma base, igual para todas las personas. Al hablar casi siempre se contrae: I’ll, you’ll, it’ll.'),
+  V('u8-l2', 'forget/forgot/forgotten/forgetting', 'olvidar', 'will', 'your birthday .', 'Won’t es la forma corta de will not, para todas las personas. Sirve para prometer: I won’t forget.', undefined, 'negative'),
+  // Metropolitan · At the doctor’s
+  V('u9-l1', 'feel/felt', 'encontrarse, sentirse', 'present', 'better today ?', 'Do you feel…? pregunta cómo te encuentras. Con he y she, does, y el verbo sin -s: Does she feel better?', undefined, 'question'),
+  V('u9-l3', 'have/had', 'tener (que)', 'present', 'to work on Saturdays .', 'Don’t have to es no tener que, no hace falta. Have to se niega con do, como cualquier verbo: she doesn’t have to, nunca «hasn’t to».', undefined, 'negative'),
+  // Hammersmith & City · Flat hunting
+  V('u10-l1', 'look for', 'buscar', 'continuous', 'a flat near the centre .', 'Look for, buscar: se conjuga look y for va siempre detrás. En continuous, algo que estás haciendo estos días.'),
+  V('u10-l3', 'move', 'mudarse', 'past', 'to a quieter street last year .', 'Move, mudarse de casa. Pasado regular: moved. Detrás de un sonido con voz, como la v, la -ed suena [d].'),
+  // Waterloo & City · Work and small talk
+  V('u11-l1', 'like', 'querer (would like)', 'would', 'a window seat , please .', 'Would like es «querría», más educado que want. Es igual para todas las personas y casi siempre se contrae: I’d like, she’d like.'),
+  V('u11-l1', 'like', 'querer (would you like…?)', 'would', 'something to drink ?', 'Would you like…? para ofrecer algo con educación. Would va delante del sujeto y like no cambia.', undefined, 'question'),
+  V('u11-l3', 'enjoy', 'disfrutar, gustar', 'present', 'reading in the park .', 'Enjoy va con un nombre o con -ing: I enjoy reading. Con he y she, enjoys: la y detrás de vocal no cambia.'),
 ];
 
 /** Verbos por id. */

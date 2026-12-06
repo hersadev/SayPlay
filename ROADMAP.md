@@ -84,7 +84,7 @@ El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redac
       Historias, lo del día, sus sellos) y vuelve solo cuando llegue en las fases 3 y 4.
 - [x] Se vuelve a publicar con cada push.
 
-## Fase 3 · Zona 2 (A2): las siete líneas de metro restantes
+## Fase 3 · Zona 2 (A2): las siete líneas de metro restantes ✅
 
 | Línea | Tema | Gramática |
 |---|---|---|
@@ -96,8 +96,15 @@ El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redac
 | Hammersmith & City | Buscar piso | comparativos y superlativos |
 | Waterloo & City | Charlar y trabajar | *would like*, verbo + *-ing* o *to*, *could you…?* |
 
-- [ ] Las siete líneas.
-- [ ] Las primeras historias.
+- [x] **Las siete líneas**, cada una con 4 lecciones de frases, 2 estaciones de vocabulario, su
+      conversación y su guía. 20 tablas de verbos nuevas: el *past simple* (regular, irregular,
+      negativa y pregunta), el *present continuous* (también para planes), *will*, *have to*,
+      *would like* y *enjoy* + *-ing*.
+- [x] **Pronunciación, segunda parte**: siete pares mínimos nuevos, uno por línea: *walk/work*,
+      *work/worked* (la *-ed*), *bed/bad*, *yes/Jess*, *pot/port*, *ship/chip* y *they/day*.
+- [x] **«Así se dice de verdad»**: *gonna*, *wanna*, *whatcha* y *whadja*.
+- [x] **Las primeras historias**: cuatro, que se desbloquean al final de la Piccadilly, la
+      Northern, la Bakerloo y la Waterloo & City.
 - [x] **Lo del día**: 54 fiestas y temas de temporada repartidos por los doce meses (Burns Night,
       Pancake Day, Bonfire Night, Boxing Day…), 108 expresiones y 111 datos curiosos («¿Sabías
       que…?», nuevo). Expresiones y datos se alternan en una rotación de 219 días; `verify`
