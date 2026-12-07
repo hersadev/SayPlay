@@ -41,6 +41,9 @@ export const TUBE_LINES: TubeLine[] = [
   { name: 'Bath', code: 'BAT', color: '#A67C3D', kind: 'rail' },
   { name: 'Manchester', code: 'MAN', color: '#C2185B', kind: 'rail' },
   { name: 'Edinburgh', code: 'EDI', color: '#3F4E8C', kind: 'rail' },
+  { name: 'York', code: 'YRK', color: '#6D4C41', kind: 'rail' },
+  { name: 'Cardiff', code: 'CDF', color: '#7A8B1F', kind: 'rail' },
+  { name: 'Cambridge', code: 'CAM', color: '#5E9C8A', kind: 'rail' },
 ];
 
 export const TUBE_LINE: Record<string, TubeLine> = Object.fromEntries(TUBE_LINES.map((l) => [l.name, l]));

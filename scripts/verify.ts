@@ -51,6 +51,8 @@ import { V, VERBS } from '../src/data/verbs';
 import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows, wrongForms } from '../src/engine/conjugation';
 import { CONJ_PER_LESSON, EAR_PER_LESSON } from '../src/engine/lessonBuilder';
 import { PLACEMENT } from '../src/data/placement';
+import { UOE } from '../src/data/useOfEnglish';
+import { spotSentence, UOE_PER_LESSON, UOE_PER_MOCK, uoeExercise, uoeSentence, uoeStatId } from '../src/engine/useOfEnglish';
 import { placedLevel, placementBlock, placementGoesOn, placementSkips, PLACEMENT_BLOCK, PLACEMENT_LEVELS } from '../src/engine/placement';
 
 let errors = 0;
@@ -536,10 +538,13 @@ console.log('• Formas verbales');
   const led = conjSentence(V('x', 'go/went/gone', 'ir', 'past', 'to the beach .', 'x', 'Last summer ,'), 0, 'I');
   check(enText(led.line) === 'Last summer, I went to the beach.' && led.before === 'Last summer, I', 'verbos: con un marcador delante');
   check(matchesLine(L('I don’t like coffee .', ''), 'I do not like coffee') && tableRows(neg)[2].speak === 'He doesn’t like', 'verbos: la negativa se oye con el sujeto');
+  check(V('x', 'work', 'trabajar', 'futureContinuous', 'here .', 'x').forms[2] === 'will be working' && V('x', 'finish', 'terminar', 'futurePerfect', 'it .', 'x', undefined, 'negative').forms[0] === 'won’t have finished', 'verbos: future continuous y future perfect');
+  const wh = conjSentence(V('x', 'go/went/gone', 'ir', 'wouldHave', 'there ?', 'x', undefined, 'question'), 1, 'you');
+  check(V('x', 'go/went/gone', 'ir', 'wouldHave', 'home .', 'x').forms[0] === 'would have gone' && enText(wh.line) === 'Would you have gone there?', 'verbos: would have');
 }
 {
   // Verbos de prueba en todos los tiempos y modos, y los de la ruta: cada ejercicio, una sola respuesta.
-  const TENSES: Tense[] = ['present', 'past', 'continuous', 'pastContinuous', 'perfect', 'perfectContinuous', 'pastPerfect', 'will', 'would'];
+  const TENSES: Tense[] = ['present', 'past', 'continuous', 'pastContinuous', 'perfect', 'perfectContinuous', 'pastPerfect', 'will', 'would', 'futureContinuous', 'futurePerfect', 'wouldHave'];
   const sample = TENSES.flatMap((t) => [
     V('x', 'go/went/gone', 'ir', t, 'home .', 'x'),
     V('x', 'work', 'trabajar', t, 'here .', 'x', undefined, 'negative'),
@@ -584,6 +589,66 @@ console.log('• Formas verbales');
   check(SUBJECTS.flat().length === 7, 'conjugación: faltan sujetos');
 }
 
+// ---------- 1h. Use of English ----------
+console.log('• Use of English');
+{
+  const uids = new Set<string>();
+  const hasStraight = (x: string) => /'/.test(x);
+  for (const u of UOE) {
+    const where = `uoe ${u.id}`;
+    check(!uids.has(u.id), `${where}: id repetido`);
+    uids.add(u.id);
+    const lesson = LESSONS.find((l) => l.id === u.lesson);
+    check(lesson?.kind === 'learn', `${where}: su lección ${u.lesson} no existe o no es de frases`);
+    check(lesson && ['B2', 'C1'].includes(LESSON_UNIT[lesson.id].level), `${where}: el formato del First empieza en el B2`);
+    check(u.id.startsWith(`${u.lesson.split('-')[0]}-`), `${where}: el id empieza por la línea de su lección`);
+    check(u.es && !/\.$/.test(u.es), `${where}: la traducción falta o lleva punto final`);
+    check(u.note.length >= 30 && u.note.length <= 220, `${where}: la nota debería tener entre 30 y 220 caracteres (${u.note.length})`);
+    check(![u.text, u.source ?? '', ...u.answer, ...u.wrong].some(hasStraight), `${where}: apóstrofo recto`);
+    check(u.answer.length >= 1 && new Set(u.answer.map(normalizeEn)).size === u.answer.length, `${where}: respuestas vacías o repetidas`);
+    if (u.kind === 'error') {
+      check((u.text.match(/\[/g) ?? []).length === 1 && /\[[^\]\s]+\]/.test(u.text), `${where}: el error va entre corchetes, uno solo`);
+      const sp = spotSentence(u);
+      check(sp.wrong >= 0 && !sp.tokens[sp.wrong].punct, `${where}: el error no es una palabra`);
+      check(normalizeEn(u.answer[0]) !== normalizeEn(sp.tokens[sp.wrong].en), `${where}: la corrección es igual que el error`);
+      check(/[.?!]$/.test(enText(sp.line)), `${where}: la frase termina con su signo`);
+      continue;
+    }
+    check(u.text.split('___').length === 2, `${where}: necesita un hueco ___ y solo uno`);
+    check(u.wrong.length >= 2 && new Set(u.wrong.map(normalizeEn)).size === u.wrong.length, `${where}: pocas respuestas equivocadas o repetidas`);
+    check(u.wrong.every((w) => !u.answer.some((a) => normalizeEn(a) === normalizeEn(w))), `${where}: una equivocada es también una respuesta`);
+    const { line } = uoeSentence(u);
+    check(/[.?!]$/.test(enText(line)) && !/\s[?!:;,.]/.test(enText(line)), `${where}: la frase termina con su signo y sin espacios antes`);
+    if (u.kind === 'transform') {
+      check(!!u.source && /[.?!]$/.test(u.source) && !!u.key && !u.key.includes(' '), `${where}: falta la frase de partida o la palabra dada`);
+      const n = (a: string) => a.split(' ').length + (a.match(/’/g) ?? []).length;
+      for (const a of u.answer) {
+        check(new RegExp(`(^|\\s)${u.key}(\\s|$)`, 'i').test(a), `${where}: «${a}» no lleva la palabra dada (${u.key})`);
+        check(n(a) >= 2 && n(a) <= 5, `${where}: «${a}» tiene que tener de dos a cinco palabras`);
+      }
+    }
+    if (u.kind === 'wordForm') {
+      check(!!u.key && /^[a-z]+$/.test(u.key), `${where}: la palabra de partida, en minúscula y sola`);
+      check(u.answer.every((a) => !a.includes(' ') && normalizeEn(a) !== normalizeEn(u.key!)), `${where}: la respuesta es una palabra distinta de ${u.key}`);
+    }
+    if (u.kind === 'cloze') check(u.answer.every((a) => !a.includes(' ')), `${where}: el open cloze es de una sola palabra`);
+  }
+  // En cada lección caben las suyas, y cada línea del B2 en adelante trae las de su gramática.
+  for (const l of LESSONS) {
+    const n = UOE.filter((u) => u.lesson === l.id).length;
+    check(n <= (LESSON_UNIT[l.id].mock ? UOE_PER_MOCK : UOE_PER_LESSON), `${l.id}: más fichas del First de las que se practican (${n})`);
+  }
+  for (const unit of UNITS.filter((u) => ['B2', 'C1'].includes(u.level))) {
+    const own = UOE.filter((u) => LESSON_UNIT[u.lesson].id === unit.id);
+    check(own.length >= 6, `${unit.id}: pocas fichas del First (${own.length})`);
+    check(new Set(own.map((u) => u.kind)).size >= 3, `${unit.id}: las fichas del First deberían ser de al menos tres tipos`);
+  }
+  check(UNITS.filter((u) => u.mock).every((u) => u.lessons.at(-1)?.kind === 'conversation'), 'simulacro: termina con la prueba oral');
+  check(!UOE.length || new Set(UOE.map((u) => u.kind)).size === 4, 'Use of English: faltan tipos de ejercicio');
+  // Cada ficha, para elegir y para escribir.
+  for (const u of UOE) for (const write of [false, true]) for (let seed = 1; seed <= 4; seed++) checkExercise(uoeExercise(u, write, seeded(seed)), `uoe ${u.id}`);
+}
+
 // ---------- 2. Generación de lecciones ----------
 console.log('• Generación de ejercicios');
 function correctValue(ex: Exercise): unknown {
@@ -595,6 +660,8 @@ function correctValue(ex: Exercise): unknown {
     case 'trueFalse': return ex.answer;
     case 'write': return enText(ex.line);
     case 'conjugate': return ex.answer;
+    case 'uoe': return ex.item.answer[0];
+    case 'spot': return ex.wrong;
     default: return undefined;
   }
 }
@@ -675,6 +742,22 @@ function checkExercise(ex: Exercise, where: string) {
       }
       break;
     }
+    case 'uoe': {
+      check(ex.phraseId === uoeStatId(ex.item), `${where} uoe: id mal`);
+      check(normalizeEn(enText(ex.line)) === normalizeEn(`${ex.before} ${ex.item.answer[0]} ${ex.after}`), `${where} uoe: la frase no cuadra con el hueco`);
+      if (ex.options) {
+        check(ex.options.length === 3 && new Set(ex.options).size === 3 && ex.options.includes(ex.item.answer[0]), `${where} uoe: opciones repetidas, escasas o sin la respuesta`);
+        check(ex.options.filter((o) => o !== ex.item.answer[0]).every((o) => !isCorrect(ex, o)), `${where} uoe: otra opción también es correcta`);
+      } else {
+        check(ex.item.answer.every((a) => isCorrect(ex, a) && isCorrect(ex, a.toUpperCase()) && isCorrect(ex, a.replace(/’/g, "'"))), `${where} uoe: no se acepta alguna respuesta válida`);
+        check(ex.item.wrong.every((w) => !isCorrect(ex, w)), `${where} uoe: se acepta una respuesta equivocada`);
+      }
+      break;
+    }
+    case 'spot':
+      check(ex.phraseId === uoeStatId(ex.item) && ex.tokens.every((_, i) => i === ex.wrong || !isCorrect(ex, i)), `${where} spot: más de una palabra vale`);
+      check(normalizeEn(enText(ex.line)) !== normalizeEn(enText({ tokens: ex.tokens, es: '' })), `${where} spot: la frase corregida es igual`);
+      break;
     case 'match':
       check(ex.pairs.length >= 3, `${where} match: pocas parejas`);
       check(new Set(ex.pairs.map((p) => p.es)).size === ex.pairs.length, `${where} match: parejas ambiguas`);
@@ -690,7 +773,9 @@ for (const l of LESSONS) {
     const all = seed % 4 === 0;
     const exs = buildLesson(l, { audio: seed % 2 === 0, speak: all, write: seed % 4 !== 1, rng: seeded(seed) });
     check(exs.length > 0, `${l.id}: lección vacía`);
-    if (l.kind !== 'conversation') check(exs.length >= 8 && exs.length <= 28, `${l.id}: ${exs.length} ejercicios (esperado 8–28)`);
+    // La línea del simulacro lleva el doble de ejercicios del First: algo más larga.
+    const maxLen = LESSON_UNIT[l.id].mock ? 30 : 28;
+    if (l.kind !== 'conversation') check(exs.length >= 8 && exs.length <= maxLen, `${l.id}: ${exs.length} ejercicios (esperado 8–${maxLen})`);
     if (l.kind === 'learn') {
       // Conjugar: cada verbo nuevo con su tabla y su ejercicio; sin verbos nuevos, repaso de los vistos.
       const fresh = VERBS.filter((v) => v.lesson === l.id);
@@ -710,6 +795,13 @@ for (const l of LESSONS) {
       for (const e of conj) if (e.type === 'conjugate' && fresh.includes(e.verb)) check(exs.indexOf(e) > exs.findIndex((t) => t.type === 'conjTable' && t.verb === e.verb), `${l.id}: se conjuga ${e.verb.id} antes de ver su tabla`);
       if (seed % 4 === 1) check(conj.every((e) => e.type === 'conjugate' && e.options), `${l.id}: sin teclado no se escribe`);
       if (l.drill) check(conj.every((e) => e.type === 'conjugate' && l.drill!.includes(e.verb.id)), `${l.id}: no repasa los verbos que pide (drill)`);
+      // Use of English: las fichas de la lección siempre; si faltan, otras ya vistas.
+      const uFresh = UOE.filter((u) => u.lesson === l.id);
+      const uKnown = UOE.filter((u) => lessonIndex(u.lesson) < LESSONS.indexOf(l));
+      const uoe = exs.flatMap((e) => (e.type === 'uoe' || e.type === 'spot' ? [e.item] : []));
+      const uN = LESSON_UNIT[l.id].mock ? UOE_PER_MOCK : UOE_PER_LESSON;
+      check(uoe.length === Math.min(uN, uFresh.length + uKnown.length), `${l.id}: ${uoe.length} ejercicios del First`);
+      check(uFresh.every((u) => uoe.includes(u)) && uoe.every((u) => uFresh.includes(u) || uKnown.includes(u)) && new Set(uoe).size === uoe.length, `${l.id}: fichas del First que faltan, se repiten o aún no se han visto`);
     }
     if (l.kind !== 'conversation' && all) check(exs.some((e) => e.type === 'speak'), `${l.id}: falta el ejercicio de hablar`);
     if (l.kind === 'vocab') {
@@ -730,7 +822,7 @@ for (const l of LESSONS) {
   }
 }
 // Las tablas y la conjugación solo salen si el contenido tiene verbos (llegan con la zona 1).
-for (const t of ['intro', 'pickMeaning', 'pickEnglish', 'listen', 'build', 'fill', 'dictation', 'trueFalse', 'match', 'respond', 'conversation', 'write', 'speak', ...(VERBS.length ? ['conjTable', 'conjugate'] : [])])
+for (const t of ['intro', 'pickMeaning', 'pickEnglish', 'listen', 'build', 'fill', 'dictation', 'trueFalse', 'match', 'respond', 'conversation', 'write', 'speak', ...(VERBS.length ? ['conjTable', 'conjugate'] : []), ...(UOE.length ? ['uoe', 'spot'] : [])])
   check(seenTypes.has(t), `ninguna lección genera ejercicios de tipo ${t}`);
 const allDone = Object.fromEntries(LESSONS.map((l) => [l.id, true]));
 for (let seed = 1; seed <= 40; seed++) {

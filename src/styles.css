@@ -1214,6 +1214,17 @@ kbd {
 /* ---------- Conjugar ---------- */
 .write-input-short { text-align: center; }
 .conj-prompt { margin: 0; text-align: center; font-size: 1.05rem; }
+/* Use of English: la frase de partida, la palabra dada y la palabra de la que sale la respuesta. */
+.uoe-source { margin: 0; text-align: center; font-size: 1.1rem; color: var(--muted); }
+.uoe-key { margin: 0; text-align: center; }
+.uoe-key span, .uoe-root { display: inline-block; font-weight: 800; letter-spacing: 0.06em; border: 2px solid var(--ink); border-radius: 6px; padding: 1px 10px; }
+.uoe-root { margin-left: 10px; font-size: 0.95rem; vertical-align: middle; }
+.uoe-spot { line-height: 2.1; }
+.uoe-word { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--line-strong); border-radius: 4px; padding: 0 3px; cursor: pointer; }
+.uoe-word.selected { background: var(--shu-bg); border-bottom-color: var(--shu); }
+.uoe-word.is-wrong { background: var(--shu-bg); color: var(--shu); border-bottom: 2px solid var(--shu); text-decoration: line-through; }
+.uoe-word.is-miss { opacity: 0.6; }
+.uoe-word:disabled { cursor: default; }
 .conj-prompt b { font-size: 1.15rem; }
 .conj-tense { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
 .conj-head { display: flex; flex-direction: column; align-items: center; gap: 2px; }

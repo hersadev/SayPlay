@@ -75,6 +75,12 @@ function build(p: VerbParts, tense: Tense): { aux: string[] | null; main: string
       return { aux: all('will'), main: p.base, plain: all(`will ${p.base}`) };
     case 'would':
       return { aux: all('would'), main: p.base, plain: all(`would ${p.base}`) };
+    case 'futureContinuous':
+      return { aux: all('will'), main: `be ${p.ing}`, plain: all(`will be ${p.ing}`) };
+    case 'futurePerfect':
+      return { aux: all('will'), main: `have ${p.pp}`, plain: all(`will have ${p.pp}`) };
+    case 'wouldHave':
+      return { aux: all('would'), main: `have ${p.pp}`, plain: all(`would have ${p.pp}`) };
   }
 }
 
@@ -125,6 +131,9 @@ export const TENSE_LABEL: Record<Tense, string> = {
   pastPerfect: 'past perfect',
   will: 'futuro con will',
   would: 'condicional con would',
+  futureContinuous: 'future continuous',
+  futurePerfect: 'future perfect',
+  wouldHave: 'condicional con would have',
 };
 
 export const MODE_LABEL: Record<VerbMode, string> = {
@@ -204,6 +213,21 @@ export const VERBS: Verb[] = [
   // Liberty · In my opinion
   V('u19-l1', 'think/thought', 'creer, pensar', 'present', 'it’s a good idea .', 'Para opinar en contra se niega think: I don’t think it’s…, nunca «I think it isn’t». Con he y she, doesn’t think.', undefined, 'negative'),
   V('u19-l4', 'prefer/preferred/preferred/preferring', 'preferir', 'present', 'the countryside to the city .', 'Prefer A to B, preferir A a B. En el pasado y en la -ing se dobla la r: preferred, preferring.'),
+  // Oxford · I used to…
+  V('u20-l4', 'change', 'cambiar', 'perfect', 'a lot since we were students .', 'Con since y algo que sigue hasta hoy, present perfect: has changed. Nunca «changed since».'),
+  // Brighton · If only…
+  V('u21-l1', 'go/went/gone', 'ir', 'wouldHave', 'to the beach .', 'Tercer condicional: would have + participio, igual para todas las personas. Al hablar, I’d have gone, casi [aɪdəv].', 'If it had been sunny ,'),
+  V('u21-l3', 'miss', 'perder (un tren)', 'wouldHave', 'the train .', 'En negativa, wouldn’t have + participio: lo que no habría pasado. La otra parte va en past perfect: had left.', 'If we had left earlier ,', 'negative'),
+  // Manchester · I’d like to complain
+  V('u23-l1', 'have/had', 'hacer (que te hagan algo)', 'perfect', 'the boiler checked twice since October .', 'Have something done se conjuga en cualquier tiempo: have had the boiler checked. El primer had es el auxiliar; el segundo, el participio de have.'),
+  V('u23-l4', 'have/had', 'hacer (que te hagan algo)', 'continuous', 'the kitchen painted this week .', 'Have something done en continuous: lo que te están haciendo estos días. El participio va detrás de la cosa.'),
+  // York · He denied it
+  V('u25-l1', 'deny', 'negar', 'past', 'breaking the window .', 'Deny + -ing. La y detrás de consonante cambia a ie: denies, denied.', 'Yesterday ,'),
+  V('u25-l3', 'suggest', 'proponer', 'past', 'going to the cinema .', 'Suggest + -ing, nunca «suggested to go». La -ed suena [ɪd] detrás de la t: suggested.', 'Last night ,'),
+  // Cardiff · This time next year
+  V('u26-l1', 'lie/lay/lain', 'estar tumbado', 'futureContinuous', 'on a beach .', 'Future continuous: will be + -ing, igual para todas las personas. Lie hace lying: la ie pasa a y.', 'This time tomorrow ,'),
+  V('u26-l2', 'finish', 'terminar', 'futurePerfect', 'the project .', 'Future perfect: will have + participio, lo que ya estará hecho antes de una fecha. Va casi siempre con by.', 'By the end of the year ,'),
+  V('u26-l4', 'work', 'trabajar', 'futureContinuous', 'on the project .', 'Won’t be + -ing: lo que no estará en marcha en un momento del futuro. Igual para todas las personas.', 'This time next week ,', 'negative'),
 ];
 
 /** Verbos por id. */

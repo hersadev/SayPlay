@@ -13,6 +13,8 @@ import { reviewIds } from './reviewItems';
 import { curiosityReviewExercise } from './curiosityBuilder';
 import { CHALLENGE_LENGTH, PRACTICE_MAX, PRACTICE_MIN } from './sizes';
 import { buildPairs } from './pairs';
+import { UOE } from '../data/useOfEnglish';
+import { UOE_PER_LESSON, UOE_PER_MOCK, uoeAccepts, uoeExercise, uoeOfStat } from './useOfEnglish';
 
 export interface BuildOptions {
   /** Hay voz inglesa disponible: se añaden ejercicios de escucha. */
@@ -288,9 +290,16 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
   if (toWrite.length < 2) practice.push(trueFalse(sample(fresh, 1, rng)[0], preferred, rng));
   for (const p of toWrite) practice.push(write(p));
   if (opts.speak) practice.push(speak(sample(fresh, 1, rng)[0], preferred, rng));
+  // Rondas de oído (que ya repasan lo anterior: ship frente a sheep) y, desde el B2, los ejercicios
+  // del First, que repasan la gramática de otra manera: ocupan el sitio del repaso de frases y,
+  // si no caben, el de los huecos de completar, que practican lo mismo.
+  const ear = opts.audio && lesson.ear?.length ? buildPairs(lesson.ear, rng, EAR_PER_LESSON) : [];
+  const uoe = useOfEnglishFor(lesson, opts, rng);
+  const nReview = Math.max(0, 2 - ear.length - uoe.length);
+  const maxFills = Math.max(0, 2 - Math.max(0, ear.length + uoe.length - 2));
   let fills = 0;
   for (const p of shuffle(fresh, rng)) {
-    if (fills >= 2) break;
+    if (fills >= maxFills) break;
     const ex = fill(p, rng);
     if (ex) {
       practice.push(ex);
@@ -300,10 +309,8 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
   const reviewOthers = reviewPool.filter((p) => !toWrite.includes(p));
   // El repaso de lo anterior ya no añade más frases para escribir: con dos basta.
   const reviewOpts = toWrite.length ? { ...opts, write: false } : opts;
-  // Con rondas de oído (que ya repasan lo anterior: ship frente a sheep), ocupan su sitio.
-  const ear = opts.audio && lesson.ear?.length ? buildPairs(lesson.ear, rng, EAR_PER_LESSON) : [];
-  for (const p of sample(reviewOthers.length >= 2 ? reviewOthers : reviewPool, 2 - ear.length, rng)) practice.push(practiceExercise(p, preferred, reviewOpts, rng));
-  practice.push(...ear);
+  for (const p of sample(reviewOthers.length >= 2 ? reviewOthers : reviewPool, nReview, rng)) practice.push(practiceExercise(p, preferred, reviewOpts, rng));
+  practice.push(...ear, ...uoe);
 
   // Conjugar: las tablas nuevas se presentan tras las frases y se practican con otras personas.
   const { tables, drills } = conjugationFor(lesson, opts, rng);
@@ -346,6 +353,28 @@ function conjugationFor(lesson: Lesson, opts: BuildOptions, rng: Rng): { tables:
 }
 
 /**
+ * Use of English de una lección de frases: sus fichas y, si faltan, otras ya vistas (de la misma
+ * línea antes que de otras, y del mismo tipo que las suyas). Una se escribe si el teclado está
+ * activado, como en el examen. En la línea del simulacro salen el doble. Antes de que llegue la
+ * primera ficha, ninguna.
+ */
+export function useOfEnglishFor(lesson: Lesson, opts: BuildOptions, rng: Rng): Exercise[] {
+  const unit = LESSON_UNIT[lesson.id];
+  const idx = lessonIndex(lesson.id);
+  const fresh = UOE.filter((u) => u.lesson === lesson.id);
+  const known = UOE.filter((u) => lessonIndex(u.lesson) < idx);
+  if (!fresh.length && !known.length) return [];
+  const kinds = new Set(fresh.map((u) => u.kind));
+  const own = known.filter((u) => LESSON_UNIT[u.lesson].id === unit.id);
+  const sameKind = known.filter((u) => !own.includes(u) && kinds.has(u.kind));
+  const others = known.filter((u) => !own.includes(u) && !sameKind.includes(u));
+  const n = unit.mock ? UOE_PER_MOCK : UOE_PER_LESSON;
+  const chosen = [...shuffle(fresh, rng), ...(unit.mock ? [...shuffle(sameKind, rng), ...shuffle(own, rng)] : [...shuffle(own, rng), ...shuffle(sameKind, rng)]), ...shuffle(others, rng)].slice(0, n);
+  const typed = chosen.findIndex((u) => u.kind !== 'error');
+  return chosen.map((u, i) => uoeExercise(u, !!opts.write && i === typed, rng));
+}
+
+/**
  * Sesión de repaso: primero lo que toca (repaso espaciado), lo más atrasado antes; si
  * falta, completa con lo que más se falla y lo menos visto. Entra todo lo aprendido:
  * frases de la ruta y vocabulario de las curiosidades y de En pantalla. Si hay frases de
@@ -385,6 +414,8 @@ function reviewExercise(id: string, learned: Phrase[], opts: BuildOptions, rng: 
   if (PHRASES[id]) return practiceExercise(PHRASES[id], learned, opts, rng);
   const verb = verbOfStat(id);
   if (verb) return conjugate(verb, !!opts.write && rng() < 0.5, rng);
+  const uoe = uoeOfStat(id);
+  if (uoe) return uoeExercise(uoe, !!opts.write && rng() < 0.5, rng);
   return curiosityReviewExercise(id, { audio: opts.audio, rng });
 }
 
@@ -476,6 +507,10 @@ export function isCorrect(ex: Exercise, value: unknown): boolean {
       return typeof value === 'string' && matchesLine(ex.line, value);
     case 'conjugate':
       return ex.options ? value === ex.answer : typeof value === 'string' && matchesLine(formLine(ex.answer), value);
+    case 'uoe':
+      return ex.options ? value === ex.item.answer[0] : typeof value === 'string' && uoeAccepts(ex.item, value);
+    case 'spot':
+      return value === ex.wrong;
     case 'build':
     case 'dictation': {
       const chosen = (value as Token[] | undefined) ?? [];
@@ -503,6 +538,8 @@ export function solutionOf(ex: Exercise): Line | string | null {
     case 'trueFalse':
     case 'write':
     case 'conjugate':
+    case 'uoe':
+    case 'spot':
       return ex.line;
     default:
       return null;

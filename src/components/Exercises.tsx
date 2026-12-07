@@ -9,6 +9,7 @@ import { speakLine, speakToken, whenQuiet } from '../services/speech';
 import { useStore } from '../state/store';
 import type { Exercise, Line, Token, Voice } from '../types';
 import { tenseLabel } from '../engine/conjugation';
+import { UOE_LABEL } from '../engine/useOfEnglish';
 import { ConjTable, VerbParts } from './ConjTable';
 import { EnLine, SpeakButton, SpeakerIcon, WordInfo } from './ui';
 import { SpokenNote } from './SpokenNote';
@@ -872,6 +873,117 @@ export function ConjugateEx({ ex, locked, value, onChange }: ExerciseProps<'conj
   );
 }
 
+/** Cabecera de un ejercicio del First: qué es, cómo se llama la parte en el examen y qué pide. */
+function UoeHead({ kind }: { kind: keyof typeof UOE_LABEL }) {
+  const l = UOE_LABEL[kind];
+  return (
+    <>
+      <div className="ex-kicker">
+        <span className="kicker-tag">First</span> <span lang="en">{l.part}</span>
+      </div>
+      <h2 className="ex-title">{l.title}</h2>
+    </>
+  );
+}
+
+export function UoeEx({ ex, locked, value, onChange }: ExerciseProps<'uoe'>) {
+  const { item } = ex;
+  const write = !ex.options;
+  const shown = typeof value === 'string' && value.trim() ? value.trim() : null;
+  return (
+    <div className="ex">
+      <UoeHead kind={item.kind} />
+      {item.kind === 'transform' && (
+        <>
+          <p className="uoe-source" lang="en">{item.source}</p>
+          <p className="uoe-key">
+            <span lang="en">{item.key!.toUpperCase()}</span>
+          </p>
+        </>
+      )}
+      <div className="prompt-line center">
+        <span className="enline enline-lg" lang="en">
+          {ex.before}
+          {ex.before ? ' ' : ''}
+          <span className={`tok tok-blank ${shown ? 'filled' : ''}`}>{shown ?? '\u2003\u2003'}</span>
+          {ex.after && !/^[,.!?;:]/.test(ex.after) ? ' ' : ''}
+          {ex.after}
+        </span>
+        {item.kind === 'wordForm' && (
+          <span className="uoe-root" lang="en">
+            {item.key!.toUpperCase()}
+          </span>
+        )}
+      </div>
+      {write ? (
+        <EnInput locked={locked} onChange={onChange} placeholder={item.kind === 'transform' ? 'De dos a cinco palabras…' : 'Una palabra…'} label="Lo que va en el hueco" short />
+      ) : (
+        <div className="opts opts-row opts-wrap">
+          {ex.options!.map((o) => (
+            <button
+              key={o}
+              type="button"
+              className={optionClass(o, value, item.answer[0], locked) + ' opt-word'}
+              aria-pressed={isPicked(o, value)}
+              disabled={locked}
+              onClick={() => {
+                sfx.tap();
+                onChange(o);
+              }}
+            >
+              <span lang="en">{o}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {locked ? <p className="intro-note">💡 {item.note}</p> : <p className="tap-hint">{UOE_LABEL[item.kind].hint}</p>}
+    </div>
+  );
+}
+
+export function SpotEx({ ex, locked, value, onChange }: ExerciseProps<'spot'>) {
+  return (
+    <div className="ex">
+      <UoeHead kind="error" />
+      <div className="prompt-line center">
+        <span className="enline enline-lg uoe-spot" lang="en">
+          {ex.tokens.map((t, i) =>
+            t.punct ? (
+              <span key={i} className="tok">
+                {t.en}
+              </span>
+            ) : (
+              <span key={i}>
+                {i > 0 && ' '}
+                <button
+                  type="button"
+                  className={`uoe-word ${value === i ? 'selected' : ''} ${locked && i === ex.wrong ? 'is-wrong' : ''} ${locked && value === i && i !== ex.wrong ? 'is-miss' : ''}`}
+                  aria-pressed={value === i}
+                  disabled={locked}
+                  onClick={() => {
+                    sfx.tap();
+                    onChange(i);
+                  }}
+                >
+                  {t.en}
+                </button>
+              </span>
+            ),
+          )}
+        </span>
+      </div>
+      {locked ? (
+        <p className="intro-note">
+          💡 {ex.item.answer[0] ? <>Es <b lang="en">{ex.item.answer[0]}</b>. </> : <>Sobra. </>}
+          {ex.item.note}
+        </p>
+      ) : (
+        <p className="tap-hint">{UOE_LABEL.error.hint}</p>
+      )}
+    </div>
+  );
+}
+
 export function SpeakEx({ ex, value, onChange, onSkipMic }: ExerciseProps<'speak'>) {
   const { audioOn } = useStore();
   const [state, setState] = useState<'idle' | 'listening' | 'ok' | 'miss' | 'error'>('idle');
@@ -982,6 +1094,8 @@ export function ExerciseView(props: ExerciseProps) {
     case 'speak': return <SpeakEx {...(props as ExerciseProps<'speak'>)} />;
     case 'conjTable': return <ConjTableEx {...(props as ExerciseProps<'conjTable'>)} />;
     case 'conjugate': return <ConjugateEx {...(props as ExerciseProps<'conjugate'>)} />;
+    case 'uoe': return <UoeEx {...(props as ExerciseProps<'uoe'>)} />;
+    case 'spot': return <SpotEx {...(props as ExerciseProps<'spot'>)} />;
   }
 }
 

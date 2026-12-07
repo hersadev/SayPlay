@@ -288,7 +288,9 @@ export function Session({
         ? spellingSlip(item.ex.line, value)
         : item.ex.type === 'conjugate' && !item.ex.options
           ? spellingSlip(formLine(item.ex.answer), value)
-          : [];
+          : item.ex.type === 'uoe' && !item.ex.options
+            ? spellingSlip(formLine(item.ex.item.answer[0]), value)
+            : [];
   /** La frase en inglés del ejercicio, para escucharla después de comprobar. */
   const heard: Line | null =
     'line' in item.ex

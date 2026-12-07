@@ -147,6 +147,11 @@ export interface Unit {
   can: string[];
   /** Vacío hasta que se carga el texto de las líneas (loadLines). */
   phrases: Phrase[];
+  /**
+   * La línea del simulacro, al final de una zona: sus lecciones llevan el doble de ejercicios con
+   * el formato del examen (Use of English) y su conversación es la prueba oral.
+   */
+  mock?: boolean;
   lessons: Lesson[];
   /* La guía de gramática va aparte: data/guides.ts. */
 }
@@ -155,9 +160,23 @@ export interface Unit {
 
 /**
  * Tiempos que se conjugan en la ruta: present simple, past simple, present continuous, past
- * continuous, present perfect (simple y continuous), past perfect y los modales will y would.
+ * continuous, present perfect (simple y continuous), past perfect, los modales will y would y,
+ * desde el B2, el future continuous (will be working), el future perfect (will have finished) y
+ * el would have del tercer condicional.
  */
-export type Tense = 'present' | 'past' | 'continuous' | 'pastContinuous' | 'perfect' | 'perfectContinuous' | 'pastPerfect' | 'will' | 'would';
+export type Tense =
+  | 'present'
+  | 'past'
+  | 'continuous'
+  | 'pastContinuous'
+  | 'perfect'
+  | 'perfectContinuous'
+  | 'pastPerfect'
+  | 'will'
+  | 'would'
+  | 'futureContinuous'
+  | 'futurePerfect'
+  | 'wouldHave';
 
 /** Afirmativa, negativa (don’t go, hasn’t gone) o pregunta (Does she go…?, con el auxiliar en el hueco). */
 export type VerbMode = 'affirmative' | 'negative' | 'question';
@@ -197,6 +216,43 @@ export interface Verb {
   /** Lo que sigue al verbo, en la notación de las frases. Vale para las seis personas. */
   rest: string;
   /** Lo que hay que fijarse en la tabla. */
+  note: string;
+}
+
+// ---------- Use of English (el formato del First) ----------
+
+/**
+ * Los ejercicios de la parte de Use of English del First: transformar una frase con una palabra
+ * dada (key word transformation), formar una palabra a partir de otra (word formation), completar
+ * con una palabra sin opciones (open cloze) y encontrar el error típico del hispanohablante.
+ */
+export type UoeKind = 'transform' | 'wordForm' | 'cloze' | 'error';
+
+/** Un ejercicio de Use of English escrito a mano (data/useOfEnglish.ts). */
+export interface UoeItem {
+  id: string;
+  /** Lección de frases en la que se presenta. */
+  lesson: string;
+  kind: UoeKind;
+  /**
+   * La frase en la notación de las frases, con el hueco escrito ___: 'She ___ live in Leeds .'.
+   * En un error, la palabra que sobra o está mal va entre corchetes: 'People [is] very friendly .'.
+   */
+  text: string;
+  /** Transformación: la frase de partida, que hay que decir de otra manera. */
+  source?: string;
+  /** Transformación: la palabra dada, que no cambia. Formación: la palabra de la que sale la respuesta. */
+  key?: string;
+  /**
+   * Lo que va en el hueco: la primera forma es la que se enseña y las demás también valen. En un
+   * error, la corrección ('are'), o una cadena vacía si la palabra sobra.
+   */
+  answer: string[];
+  /** Respuestas equivocadas para elegir cuando no se escribe (no hacen falta en un error). */
+  wrong: string[];
+  /** La frase entera, ya corregida, en español. */
+  es: string;
+  /** Por qué: se ve al corregir. */
   note: string;
 }
 
@@ -244,7 +300,17 @@ export type Exercise =
       options?: string[];
       line: Line;
       phraseId: string;
-    };
+    }
+  /**
+   * Use of English: una frase con un hueco. Con `options` se elige; sin ellas, se escribe (lo
+   * normal en el examen). `line` es la frase entera ya resuelta, para oírla y para la solución.
+   */
+  | { type: 'uoe'; item: UoeItem; before: string; after: string; options?: string[]; line: Line; phraseId: string }
+  /**
+   * ¿Dónde está el error?: se toca la palabra que está mal o sobra (`wrong`, su posición entre
+   * las fichas). `line` es la frase corregida.
+   */
+  | { type: 'spot'; item: UoeItem; tokens: Token[]; wrong: number; line: Line; phraseId: string };
 
 export type ResolvedTurn =
   | { npc: Line }

@@ -19,16 +19,24 @@ import { u16 } from './units/u16';
 import { u17 } from './units/u17';
 import { u18 } from './units/u18';
 import { u19 } from './units/u19';
+import { u20 } from './units/u20';
+import { u21 } from './units/u21';
+import { u22 } from './units/u22';
+import { u23 } from './units/u23';
+import { u24 } from './units/u24';
+import { u25 } from './units/u25';
+import { u26 } from './units/u26';
+import { u27 } from './units/u27';
 
 /** Las líneas de la ruta, en orden. Cada una pertenece a un nivel del MCER, de A1 a C1. */
-export const UNITS: Unit[] = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19];
+export const UNITS: Unit[] = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20, u21, u22, u23, u24, u25, u26, u27];
 
 /** Los niveles en orden, con lo que significa cada uno: cada uno es una zona del plano, de la 1 a la 5. */
 export const LEVELS: { id: Cefr; zone: number; name: string; detail: string }[] = [
   { id: 'A1', zone: 1, name: 'Acceso', detail: 'Presentarte, pedir lo básico y entender frases muy cotidianas.' },
   { id: 'A2', zone: 2, name: 'Plataforma', detail: 'Contar lo que has hecho, hablar de tu entorno y resolver gestiones sencillas.' },
   { id: 'B1', zone: 3, name: 'Umbral', detail: 'Desenvolverte en casi cualquier situación de viaje, contar experiencias y dar tu opinión con razones.' },
-  { id: 'B2', zone: 4, name: 'Avanzado', detail: 'Argumentar con matices, entender textos complejos y hablar con nativos con fluidez.' },
+  { id: 'B2', zone: 4, name: 'Avanzado', detail: 'Argumentar con matices, entender textos complejos y hablar con nativos con fluidez. Ojo: el B2 pide unas 4.000 palabras, y la ruta sola no llega; lee y escucha inglés de verdad.' },
   { id: 'C1', zone: 5, name: 'Dominio operativo eficaz', detail: 'Expresarte con soltura y precisión, captar lo implícito y la ironía, y usar el inglés en el trabajo o la universidad.' },
 ];
 
@@ -64,6 +72,14 @@ const TEXT: Record<string, () => Promise<{ default: LineText }>> = {
   u17: () => import('./units/u17.text'),
   u18: () => import('./units/u18.text'),
   u19: () => import('./units/u19.text'),
+  u20: () => import('./units/u20.text'),
+  u21: () => import('./units/u21.text'),
+  u22: () => import('./units/u22.text'),
+  u23: () => import('./units/u23.text'),
+  u24: () => import('./units/u24.text'),
+  u25: () => import('./units/u25.text'),
+  u26: () => import('./units/u26.text'),
+  u27: () => import('./units/u27.text'),
 };
 
 let loading: Promise<void> | null = null;

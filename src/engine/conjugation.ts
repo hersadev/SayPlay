@@ -66,6 +66,9 @@ const CONFUSED: Record<Tense, Tense[]> = {
   pastPerfect: ['perfect', 'past'],
   will: ['present', 'would'],
   would: ['will', 'past'],
+  futureContinuous: ['will', 'continuous', 'would'],
+  futurePerfect: ['will', 'perfect', 'would'],
+  wouldHave: ['would', 'pastPerfect', 'will'],
 };
 
 /**
@@ -81,7 +84,7 @@ export function wrongForms(v: Verb, slot: number): string[] {
     ...CONFUSED[v.tense].map((t) => formsOf(p, t, v.mode).forms[slot]),
   ];
   if (v.mode === 'affirmative') {
-    if (v.tense === 'perfect' || v.tense === 'pastPerfect') pool.push(answer.replace(p.pp, p.past), answer.replace(p.pp, p.base));
+    if (['perfect', 'pastPerfect', 'futurePerfect', 'wouldHave'].includes(v.tense)) pool.push(answer.replace(p.pp, p.past), answer.replace(p.pp, p.base));
     if (v.tense === 'past') pool.push(p.pp, p.ing);
     if (v.tense === 'present') pool.push(p.ing);
     if (p.irregular && v.tense === 'past') pool.push(`${p.base}ed`);
