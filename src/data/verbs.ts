@@ -177,6 +177,33 @@ export const VERBS: Verb[] = [
   V('u11-l1', 'like', 'querer (would like)', 'would', 'a window seat , please .', 'Would like es «querría», más educado que want. Es igual para todas las personas y casi siempre se contrae: I’d like, she’d like.'),
   V('u11-l1', 'like', 'querer (would you like…?)', 'would', 'something to drink ?', 'Would you like…? para ofrecer algo con educación. Would va delante del sujeto y like no cambia.', undefined, 'question'),
   V('u11-l3', 'enjoy', 'disfrutar, gustar', 'present', 'reading in the park .', 'Enjoy va con un nombre o con -ing: I enjoy reading. Con he y she, enjoys: la y detrás de vocal no cambia.'),
+  // Elizabeth · Have you ever…?
+  V('u12-l1', 'be/was/been', 'estar (haber estado en)', 'perfect', 'to Scotland three times this year .', 'Been to, haber estado en un sitio. Have con I, you, we y they; has con he, she e it. Casi siempre se contrae: I’ve, she’s.'),
+  V('u12-l2', 'finish', 'terminar', 'perfect', 'the report yet ?', 'En la pregunta, have o has pasan delante del sujeto: Have you finished…? Yet, al final, es «ya».', undefined, 'question'),
+  V('u12-l3', 'meet/met', 'conocer (a alguien)', 'past', 'Tom ten years ago .', 'Con ago, yesterday o last year el momento está terminado: past simple, nunca present perfect. Meet – met – met.'),
+  // DLR · How long…?
+  V('u13-l1', 'live', 'vivir', 'perfect', 'here since March .', 'Present perfect + since o for para algo que empezó y sigue. En español va en presente: vivo aquí desde marzo.'),
+  V('u13-l2', 'wait', 'esperar', 'perfectContinuous', 'long ?', 'En la pregunta, have o has delante del sujeto y been waiting detrás. Has she been waiting long?, ¿lleva mucho esperando?', undefined, 'question'),
+  V('u13-l3', 'know/knew/known', 'conocer (a alguien)', 'perfect', 'Tom since we were at school .', 'Know no va en continuous: para lo que dura hasta ahora se usa el present perfect simple. I’ve known him for years.'),
+  // Lioness · What happened?
+  V('u14-l1', 'sit/sat/sat/sitting', 'estar sentado', 'pastContinuous', 'on a plane .', 'Was o were + -ing para lo que estaba en marcha en un momento del pasado. Sit dobla la t: sitting.', 'This time yesterday ,'),
+  V('u14-l2', 'walk', 'andar, ir a pie', 'pastContinuous', 'home when it started to rain .', 'El past continuous es la acción larga; la corta que la interrumpe va en past simple: when it started.'),
+  V('u14-l3', 'eat/ate/eaten', 'comer', 'pastPerfect', 'all the popcorn .', 'Had + participio: lo que ya había pasado antes de otro momento del pasado. Igual para todas las personas.', 'By the time the film started ,'),
+  // Mildmay · What if…?
+  V('u15-l1', 'stay', 'quedarse', 'will', 'at home .', 'Primer condicional: will + verbo en la parte sin if, que va en presente. Al hablar se contrae: I’ll, she’ll, we’ll.', 'If it rains tomorrow ,'),
+  V('u15-l3', 'buy/bought', 'comprar', 'would', 'a house by the sea .', 'Segundo condicional: if + pasado y would + verbo, igual para todas las personas. Al hablar, I’d, she’d, they’d.', 'If we won the lottery ,'),
+  // Windrush · Get on with it
+  V('u16-l1', 'tidy up', 'ordenar, recoger', 'present', 'the kitchen every evening .', 'En un phrasal verb se conjuga el verbo y la partícula no cambia: she tidies up, nunca «she tidy ups».'),
+  V('u16-l2', 'grow/grew/grown up', 'criarse', 'past', 'in a small town in the eighties .', 'Grow up, criarse. Irregular: grow – grew – grown. Con una época ya terminada, past simple.'),
+  V('u16-l5', 'pick up', 'recoger', 'will', 'the kids from school tomorrow .', 'Will + phrasal verb para ofrecerte o prometer algo: I’ll pick up the kids. Se conjuga pick y up va siempre detrás.'),
+  // Weaver · House rules
+  V('u17-l3', 'have/had', 'tener (que)', 'past', 'to work late yesterday .', 'Must no tiene pasado: la obligación en pasado es had to, igual para todas las personas.'),
+  // Suffragette · It was built by…
+  V('u18-l3', 'tell/told', 'decir (a alguien), contar', 'past', 'the truth yesterday .', 'Tell – told – told. Tell the truth, decir la verdad; tell a lie, mentir. En estilo indirecto: she told me…'),
+  V('u18-l4', 'ask', 'preguntar; pedir', 'past', 'for help .', 'Ask for, pedir algo: ask for help, pedir ayuda. Pasado regular: asked, que suena [ɑːskt].', 'Last night ,'),
+  // Liberty · In my opinion
+  V('u19-l1', 'think/thought', 'creer, pensar', 'present', 'it’s a good idea .', 'Para opinar en contra se niega think: I don’t think it’s…, nunca «I think it isn’t». Con he y she, doesn’t think.', undefined, 'negative'),
+  V('u19-l4', 'prefer/preferred/preferred/preferring', 'preferir', 'present', 'the countryside to the city .', 'Prefer A to B, preferir A a B. En el pasado y en la -ing se dobla la r: preferred, preferring.'),
 ];
 
 /** Verbos por id. */

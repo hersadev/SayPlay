@@ -1,0 +1,97 @@
+import type { LineText } from '../../types';
+import { L, P, W } from '../line';
+
+/** Texto de la línea u14: sus frases, las respuestas de cada lección y el diálogo de la conversación. */
+const text: LineText = {
+  phrases: [
+    P('u14-whatdoing', 'What were you doing at eight ?', '¿Qué estabas haciendo a las ocho?', 'Was o were + -ing: algo que estaba en marcha en un momento del pasado.'),
+    P('u14-watching', 'I was {watching|watched|watch} TV .', 'Estaba viendo la tele', 'Was con I, he, she e it; were con you, we y they. Es nuestro «estaba + gerundio».'),
+    P('u14-sleeping', 'Sorry , were you sleeping ?', 'Perdona, ¿estabas durmiendo?', 'En la pregunta, was o were pasan delante del sujeto: were you sleeping?'),
+    P('u14-listening', 'Sorry , I wasn’t listening .', 'Perdona, no estaba escuchando', 'Wasn’t o weren’t + -ing. Listen lleva to delante de lo que se escucha: listen to me.'),
+    P('u14-rang', 'I was having a shower when the phone rang .', 'Me estaba duchando cuando sonó el teléfono', 'El continuous es la acción larga; el past simple, la corta que la interrumpe. Ring – rang – rung.'),
+    P('u14-while', 'While I was walking home , it started to rain .', 'Mientras volvía a casa andando, empezó a llover', 'While va con la acción larga, en continuous; when, con la corta.'),
+    P('u14-accident', 'I {saw|seen|see} an accident on my way home .', 'Vi un accidente al volver a casa', 'On my way home, de camino a casa. See casi nunca va en continuous: I saw, no «I was seeing».'),
+    P('u14-cut', 'He cut his finger while he was cooking .', 'Se cortó un dedo mientras cocinaba', 'Cut es igual en presente, en pasado y en participio: cut – cut – cut.'),
+    P('u14-left', 'When I got there , the train had already {left|leave|leaved} .', 'Cuando llegué, el tren ya se había ido', 'Had + participio: algo que pasó antes que otra cosa del pasado. Leave – left – left.'),
+    P('u14-hadnt', 'I hadn’t seen her before .', 'No la había visto antes', 'Hadn’t es had not. Before al final: antes, hasta ese momento.'),
+    P('u14-forgotten', 'I realised I’d forgotten my wallet .', 'Me di cuenta de que me había olvidado la cartera', 'I’d es aquí I had, no I would: va con un participio. Realise lleva -ise en británico.'),
+    P('u14-snow', 'I’d never seen snow before that day .', 'Nunca había visto la nieve antes de aquel día', 'Never + past perfect: nunca había… hasta ese momento.'),
+    P('u14-guess', 'Guess what happened !', '¡A que no sabes qué pasó!', 'Para empezar una anécdota. Happen, pasar, ocurrir.'),
+    P('u14-atfirst', 'At first , I didn’t notice anything .', 'Al principio no me di cuenta de nada', 'At first, al principio (y luego algo cambia). Notice, darse cuenta, fijarse.'),
+    P('u14-suddenly', 'Suddenly , the lights went out .', 'De repente, se fue la luz', 'Suddenly, de repente: le da emoción al relato. Go out, apagarse una luz o un fuego.'),
+    P('u14-intheend', 'In the end , everything was fine .', 'Al final, todo salió bien', 'In the end, al final, después de todo. At the end es al final de algo: at the end of the film.'),
+    P('u14-next', 'What happened next ?', '¿Y qué pasó después?', 'Para que te sigan contando. Next, después, a continuación.'),
+    P('u14-kidding', 'You’re kidding !', '¡No me digas!', 'Kid, bromear (informal). Se dice cuando algo parece increíble.'),
+    P('u14-awful', 'How awful !', '¡Qué horror!', 'How + adjetivo es «qué…»: How awful!, How funny!, How lovely!'),
+    P('u14-luckily', 'Luckily , nobody was hurt .', 'Por suerte, nadie se hizo daño', 'Luckily, por suerte. Hurt, hacerse daño: hurt – hurt – hurt.'),
+    // Vocabulario: palabras sueltas, sin artículo, con su categoría y la sílaba tónica.
+    W('u14-w-accident', '[ac]cident', 'accidente', 'n.', 'Have an accident, tener un accidente. By accident, sin querer.'),
+    W('u14-w-fire', 'fire', 'fuego; incendio', 'n.', 'Fire!, ¡fuego! Los bomberos son the fire brigade; un bombero, a firefighter.'),
+    W('u14-w-thief', 'thief', 'ladrón, ladrona', 'n.', 'En plural, thieves. La th es la de think: [θiːf].'),
+    W('u14-w-police', 'po[lice]', 'policía (el cuerpo)', 'n.', 'Va en plural: the police are coming. Un policía es a police officer.'),
+    W('u14-w-witness', '[wit]ness', 'testigo', 'n.', 'Quien ha visto un accidente o un delito. También es el verbo presenciar.'),
+    W('u14-w-wallet', '[wal]let', 'cartera (de bolsillo)', 'n.', 'La de los billetes. Un monedero es a purse.'),
+    W('u14-w-ambulance', '[am]bulance', 'ambulancia', 'n.', 'En el Reino Unido, el número de urgencias es el 999.'),
+    W('u14-w-injured', '[in]jured', 'herido', 'adj.', 'Herido en un accidente. Herido por un arma es wounded.'),
+    W('u14-w-lucky', '[luc]ky', 'afortunado, con suerte', 'adj.', 'You’re lucky!, ¡qué suerte tienes! Lucky you!, ¡qué suerte!'),
+    W('u14-w-strange', 'strange', 'raro, extraño', 'adj.', 'Strange es raro; a stranger es un desconocido, no un extranjero (a foreigner).'),
+    W('u14-w-suddenly', '[sud]denly', 'de repente', 'adv.', 'Suele ir al principio, con coma: Suddenly, the door opened.'),
+    W('u14-w-finally', '[fi]nally', 'por fin; por último', 'adv.', 'Finally, al final de una espera o de una lista. Para cerrar una historia, in the end.'),
+    W('u14-w-luckily', '[luc]kily', 'por suerte', 'adv.', 'Lo contrario es unfortunately. La y de lucky pasa a i: luckily.'),
+    W('u14-w-unfortunately', 'un[for]tunately', 'por desgracia', 'adv.', 'Para dar una mala noticia con suavidad: Unfortunately, the flight is cancelled.'),
+    W('u14-w-afterwards', '[af]terwards', 'después, luego', 'adv.', 'Va solo, sin nada detrás. Después de algo es after: after dinner.'),
+    W('u14-w-meanwhile', '[mean]while', 'mientras tanto', 'adv.', 'Para cambiar a lo que pasaba a la vez en otro sitio: Meanwhile, at home…'),
+    W('u14-w-happen', '[hap]pen', 'pasar, ocurrir', 'v.', 'What happened?, ¿qué ha pasado? Nunca en pasiva: «it was happened» no existe.'),
+    W('u14-w-notice', '[no]tice', 'darse cuenta, fijarse', 'v.', 'Darse cuenta de algo que se ve u oye. También es un aviso o cartel: a notice.'),
+    W('u14-w-realise', '[rea]lise', 'darse cuenta de', 'v.', 'Falso amigo: no es realizar, que es carry out. Con -ise en británico; realize en americano.'),
+    W('u14-w-shout', 'shout', 'gritar', 'v.', 'Shout at someone, gritarle a alguien. El grito es también a shout.'),
+  ],
+  respond: {
+    'u14-l1': [
+      { context: 'Un policía pregunta a los vecinos qué hacían anoche a las ocho.', npc: L('Good morning . Can I ask you a question ?', 'Buenos días. ¿Le puedo hacer una pregunta?'), answer: 'u14-whatdoing', wrong: ['u14-sleeping', 'u14-listening'] },
+      { context: 'Anoche a las ocho estabas en casa viendo la tele.', npc: 'u14-whatdoing', answer: 'u14-watching', wrong: ['u14-listening', 'u14-sleeping'] },
+      { context: 'Llamas a tu amiga y contesta con voz de recién levantada.', npc: L('Hello ?', '¿Diga?'), answer: 'u14-sleeping', wrong: ['u14-watching', 'u14-whatdoing'] },
+      { context: 'Estabas distraído y tu compañero te ha preguntado algo.', npc: L('So , what do you think ?', 'Bueno, ¿qué opinas?'), answer: 'u14-listening', wrong: ['u14-watching', 'u14-sleeping'] },
+    ],
+    'u14-l2': [
+      { context: 'No cogiste el teléfono porque estabas en la ducha.', npc: L('Why didn’t you answer the phone ?', '¿Por qué no cogiste el teléfono?'), answer: 'u14-rang', wrong: ['u14-cut', 'u14-accident'] },
+      { context: 'Llegas empapado a casa: empezó a llover cuando volvías.', npc: L('You’re all wet !', '¡Estás empapado!'), answer: 'u14-while', wrong: ['u14-rang', 'u14-cut'] },
+      { context: 'Hoy has visto un accidente volviendo a casa.', npc: L('You look worried . What’s wrong ?', 'Se te ve preocupado. ¿Qué pasa?'), answer: 'u14-accident', wrong: ['u14-while', 'u14-rang'] },
+      { context: 'Tu hermano lleva el dedo vendado: se lo cortó cocinando.', npc: L('What happened to your brother ?', '¿Qué le ha pasado a tu hermano?'), answer: 'u14-cut', wrong: ['u14-accident', 'u14-while'] },
+    ],
+    'u14-l3': [
+      { context: 'Llegaste tarde a la estación y perdiste el tren.', npc: L('Why didn’t you catch the train ?', '¿Por qué no cogiste el tren?'), answer: 'u14-left', wrong: ['u14-hadnt', 'u14-snow'] },
+      { context: 'En la fiesta había una chica a la que no conocías de nada.', npc: L('Who was that girl ?', '¿Quién era esa chica?'), answer: 'u14-hadnt', wrong: ['u14-forgotten', 'u14-left'] },
+      { context: 'En la caja del súper no pudiste pagar: no llevabas la cartera.', npc: L('Why didn’t you buy anything ?', '¿Por qué no compraste nada?'), answer: 'u14-forgotten', wrong: ['u14-snow', 'u14-hadnt'] },
+      { context: 'Te preguntan por tu primer invierno en Escocia.', npc: L('What do you remember about your first winter there ?', '¿Qué recuerdas de tu primer invierno allí?'), answer: 'u14-snow', wrong: ['u14-left', 'u14-forgotten'] },
+    ],
+    'u14-l4': [
+      { context: 'Te mueres por contarle a tu amiga lo que te pasó ayer.', npc: L('Hi ! How are you ?', '¡Hola! ¿Qué tal?'), answer: 'u14-guess', wrong: ['u14-intheend', 'u14-suddenly'] },
+      { context: 'Te robaron la cartera en el metro y no lo notaste.', npc: L('So , the man took your wallet ?', 'O sea, ¿el hombre te quitó la cartera?'), answer: 'u14-atfirst', wrong: ['u14-guess', 'u14-intheend'] },
+      { context: 'Cuentas la noche del apagón: estabas leyendo y de pronto todo se quedó a oscuras.', npc: L('And then ?', '¿Y entonces?'), answer: 'u14-suddenly', wrong: ['u14-atfirst', 'u14-guess'] },
+      { context: 'Fue un día de locos, pero terminó bien.', npc: L('What a day ! Was it OK ?', '¡Menudo día! ¿Salió bien?'), answer: 'u14-intheend', wrong: ['u14-suddenly', 'u14-atfirst'] },
+    ],
+    'u14-l5': [
+      { context: 'Tu amigo se ha quedado a medias en su historia y quieres saber cómo sigue.', npc: L('So I opened the door …', 'Así que abrí la puerta…'), answer: 'u14-next', wrong: ['u14-awful', 'u14-luckily'] },
+      { context: 'Tu amiga te cuenta algo increíble.', npc: L('I met the Prime Minister on the bus !', '¡Me encontré con el primer ministro en el autobús!'), answer: 'u14-kidding', wrong: ['u14-luckily', 'u14-next'] },
+      { context: 'Te cuentan algo terrible.', npc: L('Somebody stole my car last night .', 'Anoche me robaron el coche.'), answer: 'u14-awful', wrong: ['u14-kidding', 'u14-luckily'] },
+      { context: 'Viste un accidente, pero no hubo heridos.', npc: L('Was anybody hurt ?', '¿Hubo heridos?'), answer: 'u14-luckily', wrong: ['u14-awful', 'u14-next'] },
+    ],
+  },
+  turns: {
+    'u14-c': [
+      { npc: L('Why were you so late last night ?', '¿Por qué llegaste tan tarde anoche?') },
+      { me: { answer: 'u14-guess', wrong: ['u14-awful', 'u14-kidding'], hint: 'Empieza la historia.' } },
+      { npc: L('What ? Tell me !', '¿Qué? ¡Cuéntame!') },
+      { me: { answer: L('I was walking to the station when I saw an accident .', 'Iba andando a la estación cuando vi un accidente.'), wrong: ['u14-hadnt', 'u14-whatdoing'], phrase: 'u14-accident', hint: 'Ibas a la estación y viste un accidente.' } },
+      { npc: L('How awful ! Was anybody hurt ?', '¡Qué horror! ¿Hubo heridos?') },
+      { me: { answer: 'u14-luckily', wrong: ['u14-listening', 'u14-atfirst'], hint: 'Por suerte, nadie se hizo daño.' } },
+      { npc: 'u14-next' },
+      { me: { answer: L('When I got to the station , the last train had already left !', 'Cuando llegué a la estación, ¡el último tren ya se había ido!'), wrong: ['u14-sleeping', 'u14-intheend'], phrase: 'u14-left', hint: 'El último tren ya se había ido.' } },
+      { npc: L('Oh no ! So what did you do ?', '¡Oh, no! ¿Y qué hiciste?') },
+      { me: { answer: L('I took a taxi . In the end , everything was fine !', 'Cogí un taxi. Al final, ¡todo salió bien!'), wrong: ['u14-whatdoing', 'u14-kidding'], phrase: 'u14-intheend', hint: 'Cogiste un taxi y todo salió bien.' } },
+    ],
+  },
+};
+
+export default text;

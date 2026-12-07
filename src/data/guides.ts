@@ -16,6 +16,14 @@ const GUIDES: Record<string, () => Promise<{ default: GuideSection[] }>> = {
   u9: () => import('./guides/u9'),
   u10: () => import('./guides/u10'),
   u11: () => import('./guides/u11'),
+  u12: () => import('./guides/u12'),
+  u13: () => import('./guides/u13'),
+  u14: () => import('./guides/u14'),
+  u15: () => import('./guides/u15'),
+  u16: () => import('./guides/u16'),
+  u17: () => import('./guides/u17'),
+  u18: () => import('./guides/u18'),
+  u19: () => import('./guides/u19'),
 };
 
 export const hasGuide = (unitId: string) => unitId in GUIDES;

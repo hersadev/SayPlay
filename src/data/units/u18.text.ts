@@ -1,0 +1,95 @@
+import type { LineText } from '../../types';
+import { L, P, W } from '../line';
+
+/** Texto de la línea u18: sus frases, las respuestas de cada lección y el diálogo de la conversación. */
+const text: LineText = {
+  phrases: [
+    P('u18-made', 'It’s made in Scotland .', 'Se fabrica en Escocia', 'La pasiva: be + participio. Se usa cuando importa la cosa y no quién la hace: «se fabrica».'),
+    P('u18-spoken', 'English is spoken all over the world .', 'El inglés se habla en todo el mundo', 'All over the world, en todo el mundo. Speak – spoke – spoken.'),
+    P('u18-called', 'What’s this called in English ?', '¿Cómo se dice esto en inglés?', 'Be called, llamarse: es una pasiva. What’s this called?, ¿cómo se llama esto?'),
+    P('u18-included', 'Is breakfast {included|include|including} ?', '¿Está incluido el desayuno?', 'Is it included?, ¿está incluido? La pregunta de siempre en un hotel.'),
+    P('u18-built', 'The bridge was {built|build|builded} by the Victorians .', 'El puente lo construyeron los victorianos', 'Con by se dice quién lo hizo. Build – built – built. Los victorianos vivieron en el reinado de Victoria (1837–1901).'),
+    P('u18-painted', 'It was painted by Turner .', 'Lo pintó Turner', 'Turner es el gran pintor inglés del siglo XIX. Con la pasiva, en español solemos decir «lo pintó Turner».'),
+    P('u18-stolen', 'My bike was stolen last night .', 'Anoche me robaron la bici', 'Steal – stole – stolen. Lo que te roban se cuenta en pasiva: my bike was stolen.'),
+    P('u18-born', 'I was born in Valencia .', 'Nací en Valencia', 'Be born, nacer, es una pasiva: I was born, nunca «I born» ni «I am born».'),
+    P('u18-saidtired', 'She said she was tired .', 'Dijo que estaba cansada', 'En estilo indirecto el verbo da un paso atrás: «I’m tired» pasa a she said she was tired.'),
+    P('u18-told', 'He {told|said|spoke} me he was busy .', 'Me dijo que estaba ocupado', 'Tell lleva detrás a quién: he told me. Say, no: he said he was busy. Nunca «he said me».'),
+    P('u18-wouldcall', 'She said she would call later .', 'Dijo que llamaría más tarde', 'Will pasa a would: «I’ll call later» → she said she would call later.'),
+    P('u18-asked', 'He asked me where I lived .', 'Me preguntó dónde vivía', 'En la pregunta indirecta no hay do ni se cambia el orden: where I lived, nunca «where did I live».'),
+    P('u18-message', 'Can I take a message ?', '¿Quiere dejar un recado?', 'Al teléfono: take a message, tomar nota de un recado. Leave a message, dejarlo.'),
+    P('u18-callher', 'She asked you to call her back .', 'Te ha pedido que la llames', 'Ask someone to + verbo: pedir a alguien que haga algo. Sin subjuntivo.'),
+    P('u18-notworry', 'They told us not to worry .', 'Nos dijeron que no nos preocupáramos', 'Tell someone not to + verbo: una orden en negativa. Not va delante de to.'),
+    P('u18-whatsay', 'What did he say ?', '¿Qué dijo?', 'Say – said – said. Said suena [sed], no «seid».'),
+    P('u18-closed', 'The museum is closed on Mondays .', 'El museo cierra los lunes', 'Is closed, está cerrado: el participio como adjetivo. On Mondays, los lunes.'),
+    P('u18-nophotos', 'Photos are not allowed inside .', 'Dentro no se permiten fotos', 'Are not allowed, no se permiten: la pasiva de allow. Inside, dentro.'),
+    P('u18-designed', 'It was designed by a woman .', 'Lo diseñó una mujer', 'Design, diseñar. La pasiva pone el foco en la obra; by dice quién la hizo.'),
+    P('u18-vote', 'Women weren’t allowed to vote .', 'Las mujeres no podían votar', 'Las sufragistas (suffragettes) lucharon por el voto de las mujeres en el Reino Unido. Esta línea lleva su nombre.'),
+    // Vocabulario: palabras sueltas, sin artículo, con su categoría y la sílaba tónica.
+    W('u18-w-castle', '[cas]tle', 'castillo', 'n.', 'La t no suena: [ˈkɑːsl]. El de Windsor es el más antiguo habitado del mundo.'),
+    W('u18-w-palace', '[pa]lace', 'palacio', 'n.', 'Buckingham Palace, el palacio de Buckingham.'),
+    W('u18-w-tower', '[tow]er', 'torre', 'n.', 'The Tower of London, la Torre de Londres. Rima con flower.'),
+    W('u18-w-statue', '[sta]tue', 'estatua', 'n.', 'Sin e delante: [ˈstætʃuː]. En Parliament Square hay una de la sufragista Millicent Fawcett.'),
+    W('u18-w-cathedral', 'ca[the]dral', 'catedral', 'n.', 'La th suena como en think: [kəˈθiːdrəl]. St Paul’s es la catedral de Londres.'),
+    W('u18-w-monument', '[mo]nument', 'monumento', 'n.', 'En Londres, The Monument recuerda el gran incendio de 1666.'),
+    W('u18-w-gallery', '[gal]lery', 'galería, museo de arte', 'n.', 'The National Gallery, en Trafalgar Square, es gratis.'),
+    W('u18-w-guide', 'guide', 'guía (persona o libro)', 'n.', 'La u no suena: [ɡaɪd]. A tour guide, un guía turístico.'),
+    W('u18-w-tour', 'tour', 'visita guiada; gira', 'n.', 'A guided tour, una visita guiada. Un grupo de música va on tour, de gira.'),
+    W('u18-w-century', '[cen]tury', 'siglo', 'n.', 'In the nineteenth century, en el siglo XIX: en inglés, con ordinales.'),
+    W('u18-w-build', 'build', 'construir', 'v.', 'Irregular: build – built – built. La u no suena: [bɪld]. Building, edificio.'),
+    W('u18-w-design', 'de[sign]', 'diseñar', 'v.', 'La g no suena: [dɪˈzaɪn]. También es el diseño.'),
+    W('u18-w-invent', 'in[vent]', 'inventar', 'v.', 'Inventor, inventor; invention, invento.'),
+    W('u18-w-discover', 'dis[co]ver', 'descubrir', 'v.', 'Descubrir algo que existía. Inventar algo nuevo es invent.'),
+    W('u18-w-destroy', 'de[stroy]', 'destruir', 'v.', 'Regular: destroyed. El gran incendio de 1666 destruyó media ciudad.'),
+    W('u18-w-paint', 'paint', 'pintar', 'v.', 'Pintar un cuadro o una pared. También es la pintura.'),
+    W('u18-w-produce', 'pro[duce]', 'producir', 'v.', 'Como verbo, la tónica va al final; como nombre (productos del campo), al principio: PROduce.'),
+    W('u18-w-grow', 'grow', 'cultivar; crecer', 'v.', 'Irregular: grow – grew – grown. Grow vegetables, cultivar verduras.'),
+    W('u18-w-sell', 'sell', 'vender', 'v.', 'Irregular: sell – sold – sold. For sale, se vende.'),
+    W('u18-w-repair', 're[pair]', 'reparar, arreglar', 'v.', 'Al hablar se dice más fix: Can you fix my bike?'),
+  ],
+  respond: {
+    'u18-l1': [
+      { context: 'Una amiga admira tu jersey de lana escocesa.', npc: L('I love your jumper ! Where’s it from ?', '¡Me encanta tu jersey! ¿De dónde es?'), answer: 'u18-made', wrong: ['u18-spoken', 'u18-included'] },
+      { context: 'Te preguntan por qué es tan útil aprender inglés.', npc: L('Why are you learning English ?', '¿Por qué estudias inglés?'), answer: 'u18-spoken', wrong: ['u18-called', 'u18-made'] },
+      { context: 'En el mercado ves una fruta rara y no sabes su nombre.', npc: L('Can I help you ?', '¿Le ayudo en algo?'), answer: 'u18-called', wrong: ['u18-included', 'u18-spoken'] },
+      { context: 'En la recepción del hotel te dan el precio de la habitación.', npc: L('It’s ninety pounds a night .', 'Son noventa libras la noche.'), answer: 'u18-included', wrong: ['u18-made', 'u18-called'] },
+    ],
+    'u18-l2': [
+      { context: 'Haces de guía en un paseo por el Támesis. Os paráis ante un puente del siglo XIX.', npc: L('This bridge is beautiful . Is it old ?', 'Qué puente tan bonito. ¿Es antiguo?'), answer: 'u18-built', wrong: ['u18-painted', 'u18-born'] },
+      { context: 'En la Tate, una visitante pregunta por un cuadro de Turner.', npc: L('Who painted this ?', '¿Quién pintó esto?'), answer: 'u18-painted', wrong: ['u18-built', 'u18-stolen'] },
+      { context: 'Hoy has venido andando porque anoche te robaron la bici.', npc: L('Where’s your bike ?', '¿Dónde está tu bici?'), answer: 'u18-stolen', wrong: ['u18-born', 'u18-painted'] },
+      { context: 'Te preguntan dónde naciste. Fue en Valencia.', npc: L('Where are you from originally ?', '¿De dónde eres en realidad?'), answer: 'u18-born', wrong: ['u18-stolen', 'u18-built'] },
+    ],
+    'u18-l3': [
+      { context: 'Tu amiga se fue pronto de la fiesta y te preguntan por qué.', npc: L('Why did Kate go home ?', '¿Por qué se fue Kate a casa?'), answer: 'u18-saidtired', wrong: ['u18-asked', 'u18-wouldcall'] },
+      { context: 'Querías hablar con tu jefe, pero estaba muy liado.', npc: L('Did you talk to the boss ?', '¿Hablaste con el jefe?'), answer: 'u18-told', wrong: ['u18-wouldcall', 'u18-saidtired'] },
+      { context: 'Tu madre te dijo que llamaría luego.', npc: L('Has Mum called ?', '¿Ha llamado mamá?'), answer: 'u18-wouldcall', wrong: ['u18-told', 'u18-asked'] },
+      { context: 'Un señor muy curioso en el tren quería saber tu dirección.', npc: L('What did that man want ?', '¿Qué quería ese hombre?'), answer: 'u18-asked', wrong: ['u18-saidtired', 'u18-told'] },
+    ],
+    'u18-l4': [
+      { context: 'Llaman a tu compañera, pero ha salido.', npc: L('Hello , is Laura there ?', 'Hola, ¿está Laura?'), answer: 'u18-message', wrong: ['u18-whatsay', 'u18-notworry'] },
+      { context: 'Tu hermana ha llamado y quiere que tu madre la llame.', npc: L('Did anyone call ?', '¿Ha llamado alguien?'), answer: 'u18-callher', wrong: ['u18-message', 'u18-whatsay'] },
+      { context: 'El avión se retrasó, pero la tripulación os dijo que no pasaba nada.', npc: L('Were you scared ?', '¿Pasasteis miedo?'), answer: 'u18-notworry', wrong: ['u18-callher', 'u18-message'] },
+      { context: 'Tu compañero ha hablado con el profesor y quieres saber qué le contó.', npc: L('I spoke to the teacher about the exam .', 'He hablado con el profesor del examen.'), answer: 'u18-whatsay', wrong: ['u18-notworry', 'u18-callher'] },
+    ],
+    'u18-l5': [
+      { context: 'Un turista quiere ir mañana al museo. Mañana es lunes.', npc: L('Can I visit the museum tomorrow ?', '¿Puedo visitar el museo mañana?'), answer: 'u18-closed', wrong: ['u18-designed', 'u18-vote'] },
+      { context: 'Trabajas en una galería y un visitante saca el móvil para hacer fotos.', npc: L('Can I take a picture ?', '¿Puedo hacer una foto?'), answer: 'u18-nophotos', wrong: ['u18-closed', 'u18-designed'] },
+      { context: 'El edificio que visitáis lo diseñó una arquitecta.', npc: L('Who designed this building ?', '¿Quién diseñó este edificio?'), answer: 'u18-designed', wrong: ['u18-vote', 'u18-nophotos'] },
+      { context: 'Ante la estatua de una sufragista, tu sobrina pregunta qué hizo.', npc: L('Why is she famous ?', '¿Por qué es famosa?'), answer: L('She fought for the vote . Before , women weren’t allowed to vote .', 'Luchó por el voto. Antes, las mujeres no podían votar.'), phrase: 'u18-vote', wrong: ['u18-closed', 'u18-designed'] },
+    ],
+  },
+  turns: {
+    'u18-c': [
+      { npc: L('Hi ! Did anyone call while I was out ?', '¡Hola! ¿Ha llamado alguien mientras estaba fuera?') },
+      { me: { answer: L('Yes , Mr Patel called . He said he would be late .', 'Sí, llamó el señor Patel. Dijo que llegaría tarde.'), wrong: ['u18-born', 'u18-included'], phrase: 'u18-wouldcall', hint: 'Llamó el señor Patel: llegará tarde.' } },
+      { npc: L('Oh no . Did he say why ?', 'Vaya. ¿Dijo por qué?') },
+      { me: { answer: L('He said his car broke down .', 'Dijo que se le estropeó el coche.'), wrong: ['u18-called', 'u18-designed'], phrase: 'u18-saidtired', hint: 'Se le estropeó el coche.' } },
+      { npc: L('Poor man ! Anything else ?', '¡Pobre! ¿Algo más?') },
+      { me: { answer: L('He asked you to call him back .', 'Te ha pedido que le llames.'), wrong: ['u18-whatsay', 'u18-message'], phrase: 'u18-callher', hint: 'Quiere que le llames.' } },
+      { npc: L('OK , thanks . By the way , the new exhibition was opened by the mayor today !', 'Vale, gracias. Por cierto, ¡hoy el alcalde ha inaugurado la exposición nueva!') },
+      { me: { answer: L('Really ? That’s great news !', '¿De verdad? ¡Qué buena noticia!'), wrong: ['u18-notworry', 'u18-spoken'], phrase: 'u12-great', hint: 'Alégrate de la noticia.' } },
+    ],
+  },
+};
+
+export default text;
