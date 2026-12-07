@@ -1,9 +1,10 @@
 import { CURIOSITIES } from './curiosities';
+import { SCREEN } from './screen';
 import { STORIES } from './stories';
 import { WRITING } from './writing';
 
-/** Las tres vistas de la pestaña Historias. */
-export type ReadingView = 'historias' | 'curiosidades' | 'redaccion';
+/** Las cuatro vistas de la pestaña Historias. */
+export type ReadingView = 'historias' | 'curiosidades' | 'pantalla' | 'redaccion';
 
 /**
  * Las vistas que ya tienen contenido, en orden. Llegan por partes a partir de la zona 2 (fases 3
@@ -12,6 +13,7 @@ export type ReadingView = 'historias' | 'curiosidades' | 'redaccion';
 export const READING_VIEWS: ReadingView[] = [
   ...(STORIES.length ? (['historias'] as const) : []),
   ...(CURIOSITIES.length ? (['curiosidades'] as const) : []),
+  ...(SCREEN.length ? (['pantalla'] as const) : []),
   ...(WRITING.length ? (['redaccion'] as const) : []),
 ];
 

@@ -686,6 +686,9 @@ p { margin: 0 0 10px; line-height: 1.5; }
 .curiosity-emoji { display: block; font-size: 2.8rem; line-height: 1; margin-bottom: 8px; }
 .curiosity-text p { line-height: 1.6; margin: 0 0 12px; }
 .curiosity-text p:last-child { margin-bottom: 0; }
+.screen-quote { margin: 0 0 16px; }
+.screen-quote blockquote { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--unit) 10%, transparent); }
+.screen-quote figcaption { font-style: italic; }
 @media (min-width: 900px) {
   .curiosity { max-width: 1000px; }
   .curiosity-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }

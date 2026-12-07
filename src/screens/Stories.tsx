@@ -1,19 +1,21 @@
 import { Stamp } from '../components/ui';
 import { StoryCover } from '../components/StoryCover';
-import { LESSON_UNIT, lineName, UNITS } from '../data';
+import { LESSON_UNIT, lessonById, lineName, UNITS } from '../data';
 import { CURIOSITIES, CURIOSITY_COLOR } from '../data/curiosities';
+import { SCREEN, SCREEN_COLOR } from '../data/screen';
 import { STORIES } from '../data/stories';
 import { WRITING, WRITING_COLOR } from '../data/writing';
 import { READING_VIEWS, type ReadingView } from '../data/reading';
 import { navigate } from '../state/router';
 import { useStore } from '../state/store';
 import { unitVars } from '../engine/contrast';
+import { enText } from '../data/line';
 
 export type StoriesView = ReadingView;
 
-const VIEW_LABEL: Record<ReadingView, string> = { historias: 'Historias', curiosidades: 'Curiosidades', redaccion: 'Escribir' };
+const VIEW_LABEL: Record<ReadingView, string> = { historias: 'Historias', curiosidades: 'Curiosidades', pantalla: 'En pantalla', redaccion: 'Escribir' };
 
-/** Pestaña de lectura (historias y curiosidades del mundo británico) y de escritura (redacciones). */
+/** Pestaña de lectura (historias, curiosidades y frases de cine y series británicos) y de escritura (redacciones). */
 export function Stories({ view }: { view: StoriesView }) {
   return (
     <div className="page">
@@ -26,7 +28,7 @@ export function Stories({ view }: { view: StoriesView }) {
           ))}
         </div>
       )}
-      {view === 'historias' ? <Library /> : view === 'curiosidades' ? <Curiosities /> : <Writings />}
+      {view === 'historias' ? <Library /> : view === 'curiosidades' ? <Curiosities /> : view === 'pantalla' ? <OnScreen /> : <Writings />}
     </div>
   );
 }
@@ -57,6 +59,44 @@ function Curiosities() {
             {progress.completed[c.id] ? <span className="curio-done" aria-label="Practicada">✓</span> : <span className="chev">›</span>}
           </button>
         ))}
+      </div>
+    </>
+  );
+}
+
+/** Frases célebres del cine y la televisión británicos: se desbloquean al ver su gramática en la ruta. */
+function OnScreen() {
+  const { progress } = useStore();
+  const done = SCREEN.filter((q) => progress.completed[q.id]).length;
+  return (
+    <>
+      <header className="page-head">
+        <span className="page-mark" aria-hidden="true">🎬</span>
+        <div>
+          <h1>En pantalla</h1>
+          <p className="muted small">
+            Frases célebres de películas y series británicas: quién las dice, por qué se dicen así y cuatro palabras para practicar. Se desbloquean al llegar a su gramática. {done}/{SCREEN.length} practicadas.
+          </p>
+        </div>
+      </header>
+      <div className="conv-list curio-list" style={unitVars(SCREEN_COLOR)}>
+        {SCREEN.map((q) => {
+          const unit = LESSON_UNIT[q.unlockAfter];
+          const unlocked = !!progress.completed[q.unlockAfter];
+          return (
+            <button key={q.id} type="button" className={`conv-item ${unlocked ? '' : 'locked'}`} disabled={!unlocked} onClick={() => navigate(`/escena/${q.id}`)}>
+              <span className="conv-avatar" aria-hidden="true">{unlocked ? q.emoji : '🔒'}</span>
+              <span>
+                <strong lang="en">{unlocked ? `«${enText(q.quote)}»` : q.work}</strong>
+                <small>
+                  <span lang="en">{q.work}</span> · {q.medium} · {q.year}
+                  {!unlocked && ` · se desbloquea con la lección «${lessonById(q.unlockAfter)?.title}» de la línea ${lineName(UNITS.indexOf(unit))}`}
+                </small>
+              </span>
+              {progress.completed[q.id] ? <span className="curio-done" aria-label="Practicada">✓</span> : unlocked && <span className="chev">›</span>}
+            </button>
+          );
+        })}
       </div>
     </>
   );

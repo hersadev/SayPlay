@@ -2,6 +2,7 @@ import type { Progress } from '../engine/progress';
 import { LESSONS, LEVELS, UNITS } from './index';
 import { STORIES } from './stories';
 import { CURIOSITIES } from './curiosities';
+import { SCREEN } from './screen';
 
 export interface Achievement {
   id: string;
@@ -33,6 +34,7 @@ const levelDone = (p: Progress, level: string) => {
   return units.length && units.every((u) => u.lessons.every((l) => p.completed[l.id])) ? 1 : 0;
 };
 const curiositiesDone = (p: Progress) => CURIOSITIES.filter((c) => p.completed[c.id]).length;
+const screenDone = (p: Progress) => SCREEN.filter((q) => p.completed[q.id]).length;
 const unitsDone = (p: Progress) => UNITS.filter((u) => u.lessons.every((l) => p.completed[l.id])).length;
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -59,6 +61,12 @@ export const ACHIEVEMENTS: Achievement[] = [
     ? [
         goal('curieux', '🧭', 'Mente curiosa', 'Practica 3 curiosidades.', curiositiesDone, Math.min(3, CURIOSITIES.length)),
         goal('francophile', '🇬🇧', 'Anglófilo/a', 'Practica todas las curiosidades.', curiositiesDone, CURIOSITIES.length),
+      ]
+    : []),
+  ...(SCREEN.length
+    ? [
+        goal('claqueta', '🎬', 'Claqueta', 'Practica 3 frases de En pantalla.', screenDone, Math.min(3, SCREEN.length)),
+        goal('cinefilo', '🍿', 'Cinéfilo/a', 'Practica todas las frases de En pantalla.', screenDone, SCREEN.length),
       ]
     : []),
   ...(STORIES.length

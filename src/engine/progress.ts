@@ -215,7 +215,7 @@ export function nextReview(p: Pick<Progress, 'completed' | 'stats'>, today = day
 }
 
 export interface SessionResult {
-  kind: 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'exam' | 'writing';
+  kind: 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'screen' | 'exam' | 'writing';
   lessonId?: string;
   /** Examen de línea aprobado: estas lecciones quedan hechas sin hacerlas. */
   skipLessons?: string[];

@@ -193,3 +193,30 @@ Además: ensayos del Advanced (220–260 palabras) y un simulacro final.
   4.000–8.000 palabras que piden esos niveles, y la app lo dirá así.
 - **Voces grabadas** (opcional): Piper tiene voces `en_GB`; revisar la licencia de cada una antes
   de usarla.
+
+## En pantalla: frases de cine y series
+
+Una cuarta vista en la pestaña Historias con frases célebres del cine y la televisión británicos.
+Cada ficha da la cita (corta, con su obra y su año), quién la dice, por qué se dice así (la
+gramática, el registro y la cultura que hay detrás) y cuatro palabras para practicar. Se
+desbloquea al terminar la lección en la que se ve su gramática.
+
+**Límite**: solo citas breves con fines docentes (`verify` no deja pasar de 20 palabras). Nada de
+escenas enteras, audios, fotogramas ni carteles: la voz es la del sintetizador. Cada cita se
+comprueba palabra por palabra antes de añadirla, porque muchas circulan mal citadas.
+
+- [x] **16 fichas de la zona 1 a la 3**: *Bond. James Bond.*, *You’re a wizard, Harry*, *Nobody
+      expects the Spanish Inquisition!*, *Lovely jubbly!*, *Don’t mention the war!*, *Notting
+      Hill*, *The Italian Job*, *What’s occurring?*, *It’s just a flesh wound*, *Doctor Who*,
+      *Downton Abbey*, *Sherlock*, *Four Weddings and a Funeral*, las dos de *Paddington* y *Love
+      Actually*.
+- [x] **Práctica**: la cita se presenta, se ordena, se completa su hueco (*you’re/your*,
+      *bigger/more big*, *actually/currently*) y, con voz, se escribe al dictado; sus palabras
+      entran en el repaso espaciado como las de las curiosidades.
+- [x] **Sellos**: *Claqueta* (3 fichas) y *Cinéfilo/a* (todas).
+- [ ] **Fichas del B2 y el C1** a medida que lleguen sus zonas: *understatement*, ironía e *idioms*
+      dan para muchas.
+- [ ] **Escenas originales «de género»** (desde la zona 4): conversaciones largas escritas por
+      nosotros, sin personajes ni tramas reales (un interrogatorio de detective, una cena en una
+      casa de época, una oficina de *sitcom*), en el modo conversación.
+- [ ] Algunas citas en la rotación de lo del día.

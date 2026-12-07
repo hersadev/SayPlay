@@ -39,6 +39,8 @@ import { reviewIds } from '../src/engine/reviewItems';
 import { applyStats } from '../src/engine/progress';
 import { backupDue, BACKUP_EVERY_DAYS, lastBackupLabel } from '../src/engine/backup';
 import { buildCuriosityPractice } from '../src/engine/curiosityBuilder';
+import { QUOTE_MAX_WORDS, SCREEN, SCREEN_COLOR } from '../src/data/screen';
+import { buildScreenPractice } from '../src/engine/screenBuilder';
 import { expansions, matchesLine, normalizeEn, spellingSlip, spokenMatches } from '../src/engine/answer';
 import { SOUNDS } from '../src/data/basics';
 import { PAIR_GROUPS } from '../src/data/pairs';
@@ -315,6 +317,44 @@ console.log('• Curiosidades');
       wordEn.add(w.en);
     }
   }
+}
+
+// ---------- 1c bis. En pantalla ----------
+console.log('• En pantalla');
+{
+  const qids = new Set<string>();
+  const wordEs = new Set<string>();
+  const wordEn = new Set<string>();
+  const vocab = new Set(Object.values(PHRASES).filter((ph) => isWord(ph.id)).map((ph) => ph.tokens[0].en.toLowerCase()));
+  const curio = new Set(CURIOSITIES.flatMap((c) => c.words.map((w) => w.en.toLowerCase())));
+  for (const q of SCREEN) {
+    const taken = [LESSONS, STORIES, CURIOSITIES, WRITING].some((list) => list.some((x) => x.id === q.id));
+    check(/^p\d+$/.test(q.id) && !qids.has(q.id) && !taken, `pantalla: id repetido o mal formado ${q.id}`);
+    qids.add(q.id);
+    check(LESSONS.some((l) => l.id === q.unlockAfter), `${q.id}: se desbloquea con una lección que no existe (${q.unlockAfter})`);
+    check(q.work.trim() && q.who.length > 40 && q.year >= 1930 && q.year <= 2026, `${q.id}: falta la obra, quién lo dice o el año`);
+    check(q.body.length >= 2 && q.body.every((para) => para.length > 40), `${q.id}: el texto está vacío o es muy corto`);
+    check(q.quote.id === `${q.id}-q` && q.quote.es.trim(), `${q.id}: la cita necesita su id (${q.id}-q) y su traducción`);
+    const n = wordTokens(q.quote).length;
+    check(n >= 2 && n <= QUOTE_MAX_WORDS, `${q.id}: una cita breve lleva de 2 a ${QUOTE_MAX_WORDS} palabras (${n})`);
+    check(!q.quote.tokens.some((t) => /'/.test(t.en)), `${q.id}: apóstrofo recto en la cita (se escribe ’)`);
+    const gaps = q.quote.tokens.filter((t) => t.gap);
+    check(gaps.length <= 1 && gaps.every((t) => t.gap!.length >= 2), `${q.id}: la cita lleva como mucho un hueco, con dos opciones incorrectas o más`);
+    check(q.words.length === 4, `${q.id}: lleva 4 palabras`);
+    for (const w of q.words) {
+      check(w.en && w.es, `${q.id}: palabra sin inglés o sin significado`);
+      check(!wordEs.has(w.es), `${q.id}: el significado «${w.es}» ya está en otra ficha`);
+      check(!wordEn.has(w.en), `${q.id}: la palabra «${w.en}» ya está en otra ficha`);
+      check(!vocab.has(w.en.toLowerCase()), `${q.id}: «${w.en}» ya está en el vocabulario de la ruta`);
+      check(!curio.has(w.en.toLowerCase()), `${q.id}: «${w.en}» ya está en una curiosidad`);
+      check(!/'/.test(w.en), `${q.id}: apóstrofo recto en «${w.en}» (se escribe ’)`);
+      wordEs.add(w.es);
+      wordEn.add(w.en);
+    }
+  }
+  // Por orden de la ruta, como se desbloquean.
+  const order = SCREEN.map((q) => lessonIndex(q.unlockAfter));
+  check(order.every((x, i) => i === 0 || x >= order[i - 1]), 'pantalla: no están en el orden en que se desbloquean');
 }
 
 // ---------- 1d. Lo del día ----------
@@ -730,6 +770,19 @@ for (const unit of UNITS) {
   }
 }
 
+// Práctica de En pantalla
+for (const q of SCREEN) {
+  for (let seed = 1; seed <= 40; seed++) {
+    const exs = buildScreenPractice(q, { audio: seed % 2 === 0, rng: seeded(seed) });
+    check(exs.length >= 12 && exs.length <= 28, `${q.id}: ${exs.length} ejercicios (esperado 12–28)`);
+    check(exs.filter((e) => e.type === 'intro').length === q.words.length + 1, `${q.id}: no se presentan la cita y sus palabras`);
+    check(exs.some((e) => e.type === 'build' && e.phraseId === q.quote.id), `${q.id}: no se ordena la cita`);
+    check(!q.quote.tokens.some((t) => t.gap) || exs.some((e) => e.type === 'fill'), `${q.id}: no se completa el hueco de la cita`);
+    exs.forEach((ex, i) => checkExercise(ex, `${q.id}#${i}`));
+    generated += exs.length;
+  }
+}
+
 // Práctica de las curiosidades
 for (const c of CURIOSITIES) {
   for (let seed = 1; seed <= 40; seed++) {
@@ -931,6 +984,8 @@ for (const l of LESSONS) {
   let k: Progress = { ...initialProgress(), onboarded: true };
   for (const c of CURIOSITIES) k = applySession(k, { kind: 'curiosity', lessonId: c.id, graded: 8, mistakes: 0, phrases: {}, finishedAt: new Date() }).progress;
   check(!CURIOSITIES.length || (k.achievements['curieux'] && k.achievements['francophile']), 'los sellos de curiosidades no se desbloquean');
+  for (const q of SCREEN) k = applySession(k, { kind: 'screen', lessonId: q.id, graded: 10, mistakes: 0, phrases: {}, finishedAt: new Date() }).progress;
+  check(!SCREEN.length || (k.achievements['claqueta'] && k.achievements['cinefilo']), 'los sellos de En pantalla no se desbloquean');
   check(!LESSONS.some((l) => k.completed[l.id]), 'las curiosidades no deben completar lecciones de la ruta');
 }
 
@@ -939,7 +994,7 @@ check(personalize('¡Bien hecho{n}!', 'Ana') === '¡Bien hecho, Ana!' && persona
 check(cleanName('  Ana   María ') === 'Ana María' && cleanName('x'.repeat(50)).length === 20, 'el nombre no se limpia bien');
 {
   const rng = seeded(7);
-  for (const ev of ['learn', 'conversation', 'practice', 'story', 'curiosity', 'exam', 'writing'] as CheerEvent[])
+  for (const ev of ['learn', 'conversation', 'practice', 'story', 'curiosity', 'screen', 'exam', 'writing'] as CheerEvent[])
     for (const acc of [1, 0.9, 0.5])
       for (let i = 0; i < 20; i++)
         for (const name of ['Ana', '']) {
@@ -1043,9 +1098,10 @@ console.log('• Repaso espaciado');
 console.log('• Repaso de todo lo aprendido');
 {
   const rec = { times: 1, best: 1, firstAt: '2026-03-01T10:00:00.000Z', lastAt: '2026-03-01T10:00:00.000Z' };
-  const everything = Object.fromEntries([...LESSONS, ...CURIOSITIES].map((l) => [l.id, rec]));
+  const everything = Object.fromEntries([...LESSONS, ...CURIOSITIES, ...SCREEN].map((l) => [l.id, rec]));
   const rids = reviewIds(everything);
   check((!CURIOSITIES.length || rids.some((id) => /^c\d+-\d+$/.test(id))) && rids.some((id) => PHRASES[id]), 'el repaso debe incluir frases y curiosidades');
+  check(!SCREEN.length || rids.some((id) => /^p\d+-\d+$/.test(id)), 'el repaso debe incluir las palabras de En pantalla');
   check(VERBS.every((v) => rids.includes(conjStatId(v))), 'el repaso debe incluir los verbos de las tablas vistas');
   if (VERBS.length) {
     const lesson = VERBS[0].lesson;
@@ -1162,7 +1218,7 @@ for (const [bad, why] of [
   check(!(await accepts(bad)), `se acepta una copia con ${why}`);
 
 console.log('• Colores');
-for (const { id, color } of [...UNITS, { id: 'curiosidades', color: CURIOSITY_COLOR }, { id: 'redacciones', color: WRITING_COLOR }]) {
+for (const { id, color } of [...UNITS, { id: 'curiosidades', color: CURIOSITY_COLOR }, { id: 'pantalla', color: SCREEN_COLOR }, { id: 'redacciones', color: WRITING_COLOR }]) {
   const ok = /^#[0-9a-f]{6}$/i.test(color);
   check(ok, `color: ${id} no es un hex de 6 cifras (${color})`);
   if (!ok) continue;

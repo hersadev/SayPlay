@@ -348,7 +348,7 @@ function conjugationFor(lesson: Lesson, opts: BuildOptions, rng: Rng): { tables:
 /**
  * Sesión de repaso: primero lo que toca (repaso espaciado), lo más atrasado antes; si
  * falta, completa con lo que más se falla y lo menos visto. Entra todo lo aprendido:
- * frases de la ruta y vocabulario de las curiosidades. Si hay frases de
+ * frases de la ruta y vocabulario de las curiosidades y de En pantalla. Si hay frases de
  * la ruta, añade un par de situaciones de diálogo y unas parejas.
  */
 export function buildPractice(

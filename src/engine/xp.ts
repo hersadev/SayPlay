@@ -41,6 +41,8 @@ export const XP = {
   practice: 8,
   story: 12,
   curiosity: 8,
+  /** Ficha de En pantalla practicada. */
+  screen: 8,
   /** Redacción terminada y revisada con su lista. */
   writing: 15,
   /** Examen de línea aprobado (una vez por línea). */

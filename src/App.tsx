@@ -12,6 +12,7 @@ import { Home } from './screens/Home';
 import { Practice } from './screens/Practice';
 import { Stories } from './screens/Stories';
 import { curiosityById } from './data/curiosities';
+import { screenById } from './data/screen';
 import { STORIES } from './data/stories';
 import { WRITING } from './data/writing';
 import { hasReading, readingView } from './data/reading';
@@ -27,6 +28,7 @@ const Guide = deferred(withContent(() => import('./screens/Guide')), (m) => m.Gu
 const Profile = deferred(() => import('./screens/Profile'), (m) => m.Profile);
 const StoryReader = deferred(withContent(() => import('./screens/StoryReader')), (m) => m.StoryReader);
 const CuriosityReader = deferred(withContent(() => import('./screens/Curiosity')), (m) => m.CuriosityReader);
+const ScreenQuoteReader = deferred(withContent(() => import('./screens/ScreenQuote')), (m) => m.ScreenQuoteReader);
 const WritingScreen = deferred(() => import('./screens/Writing'), (m) => m.WritingScreen);
 const LineExam = deferred(withContent(() => import('./screens/LineExam')), (m) => m.LineExam);
 const Challenge = deferred(withContent(() => import('./screens/Challenge')), (m) => m.Challenge);
@@ -53,6 +55,7 @@ function Screen() {
 
   if (section === 'leccion' && param) return <LessonRoute id={param} />;
   if (section === 'curiosidad' && param && curiosityById(param)) return <CuriosityReader key={param} id={param} onExit={() => goBack('/historias/curiosidades')} />;
+  if (section === 'escena' && param && screenById(param)) return <ScreenRoute id={param} />;
   if (section === 'practica' && param === 'sesion') return <PracticeRoute />;
   if (section === 'guia' && param) return <Guide unitId={param} />;
   if (section === 'basicos') return <Basics />;
@@ -89,6 +92,13 @@ function StoryRoute({ id }: { id: string }) {
     return <Redirect to="/historias" />;
   }
   return <StoryReader key={id} id={id} onExit={() => goBack('/historias')} />;
+}
+
+/** Una ficha de En pantalla, si ya está desbloqueada. */
+function ScreenRoute({ id }: { id: string }) {
+  const { progress } = useStore();
+  if (!progress.completed[screenById(id)!.unlockAfter]) return <Redirect to="/historias/pantalla" />;
+  return <ScreenQuoteReader key={id} id={id} onExit={() => goBack('/historias/pantalla')} />;
 }
 
 function WritingRoute({ id }: { id: string }) {

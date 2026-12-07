@@ -13,7 +13,7 @@ export interface Cheer {
   es: string;
 }
 
-export type CheerEvent = 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'exam' | 'writing';
+export type CheerEvent = 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'screen' | 'exam' | 'writing';
 
 /** Largo máximo del nombre: cabe en los títulos sin romper la maqueta. */
 export const NAME_MAX = 20;
@@ -47,6 +47,11 @@ const POOLS: Record<CheerEvent, Cheer[]> = {
     { en: 'Fancy that!', es: 'Ahora ya lo sabes{n}: una curiosidad más y unas palabras nuevas.' },
     { en: 'Who knew?', es: '¡Los británicos ya te sorprenden un poco menos{n}!' },
     { es: 'Cultura y vocabulario en el mismo viaje{n}. ¡Muy bien!' },
+  ],
+  screen: [
+    { en: 'That’s a wrap!', es: '¡Fin del rodaje{n}! Una frase de película más que ya entiendes sin subtítulos.' },
+    { en: 'And… cut!', es: '¡Corten{n}! Esa escena te ha salido a la primera.' },
+    { es: 'Cine, series y vocabulario en el mismo billete{n}. ¡Muy bien!' },
   ],
   exam: [
     { en: 'Passed!', es: '¡Aprobado{n}! Esa línea ya la llevabas en el bolsillo.' },

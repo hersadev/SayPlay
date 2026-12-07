@@ -19,6 +19,7 @@ const KIND_LABEL: Record<SessionResult['kind'], string> = {
   practice: 'Repaso terminado',
   story: 'Historia leída',
   curiosity: 'Curiosidad repasada',
+  screen: 'Escena practicada',
   exam: 'Examen de línea aprobado',
   writing: 'Redacción terminada',
 };
@@ -108,7 +109,7 @@ export function Complete({
               <p className="note-line">
                 {kind === 'practice'
                   ? 'No tenías frases pendientes de repaso: este repaso da la mitad de puntos.'
-                  : `Desde la ${FULL_XP_TIMES + 1}.ª vez, repetir ${kind === 'story' ? 'una historia' : kind === 'curiosity' ? 'una curiosidad' : kind === 'writing' ? 'una redacción' : 'una lección'} da la mitad de puntos.`}
+                  : `Desde la ${FULL_XP_TIMES + 1}.ª vez, repetir ${kind === 'story' ? 'una historia' : kind === 'curiosity' ? 'una curiosidad' : kind === 'screen' ? 'una escena' : kind === 'writing' ? 'una redacción' : 'una lección'} da la mitad de puntos.`}
               </p>
             )}
             {summary.goalReachedNow &&<p className="note-line">{personalize('Objetivo del día cumplido{n}.', name)}</p>}
