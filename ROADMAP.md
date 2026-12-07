@@ -155,23 +155,46 @@ tablas de verbos y 4 historias; `verify` genera unos 72.000 ejercicios.
 En total, con la zona 3: 19 líneas, 143 lecciones, 339 frases, 390 palabras de vocabulario, 50
 tablas de verbos, 6 historias y 4 redacciones; `verify` genera unos 131.000 ejercicios.
 
-## Fase 5 · Zona 4 (B2): trenes que salen de Londres
+## Fase 5 · Zona 4 (B2): trenes que salen de Londres ✅
 
-Líneas con el nombre de su destino (Oxford, Brighton, Bath, Manchester, Edinburgh…).
+Líneas con el nombre de su destino y un color propio, y una última de simulacro.
 
-- *used to / be used to / get used to*; relativos explicativos.
-- Condicional 3, *wish / if only*.
-- Deducción en pasado (*must have*, *can't have*).
-- Causativa (*have something done*), registro formal y reclamaciones.
-- Conectores (*although*, *despite*, *whereas*).
-- *Reporting verbs* (*deny*, *suggest* + *-ing*).
-- *Future continuous* y *future perfect*.
+| Línea | Tema | Gramática |
+|---|---|---|
+| Oxford | *I used to…* | *used to / would*, *be used to / get used to*, relativos explicativos |
+| Brighton | *If only…* | condicional 3, *wish / if only*, *should have* |
+| Bath | *It must have been…* | deducción en presente y en pasado (*must have*, *can’t have*, *might have*) |
+| Manchester | *I’d like to complain* | causativa (*have something done*), registro formal y reclamaciones |
+| Edinburgh | *Although…* | *although / even though*, *despite / in spite of*, *whereas*, *however* |
+| York | *He denied it* | *reporting verbs* (*deny* + *-ing*, *promise to*, *accuse of*) y estilo indirecto |
+| Cardiff | *This time next year* | *future continuous*, *future perfect*, *be about to / likely to* |
+| Cambridge | *Exam day* | **simulacro**: una lección por parte del *Use of English* y la prueba oral |
 
-**Ejercicios nuevos** con el formato del First: transformaciones con palabra dada (*key word
-transformation*), formación de palabras, *open cloze* y corrección de errores típicos del
-hispanohablante (*people is*, *I have 20 years*, *depend of*).
+- [x] **Las ocho líneas**, con 5 lecciones de frases, **3 estaciones de vocabulario** de 10
+      palabras, su conversación y su guía: 160 frases y 240 palabras nuevas, con su significado en
+      el glosario. La zona dice en el plano que el B2 pide unas 4.000 palabras y que la ruta sola
+      no llega.
+- [x] **Tres tiempos nuevos en el motor**: *future continuous* (*will be working*), *future
+      perfect* (*will have finished*) y el *would have* del condicional 3, en afirmativa, negativa
+      y pregunta. **10 tablas de verbos nuevas**.
+- [x] **Ejercicios del First** (nuevo): 71 fichas escritas a mano, repartidas por las lecciones
+      de la zona: transformación con palabra dada, formación de palabras, *open cloze* y el error
+      típico del hispanohablante (*people is*, *I have 25 years*, *depend of*, *despite of*), que
+      se encuentra tocando la palabra. Se escriben como en el examen (sin teclado, se elige entre
+      tres), salen dos por lección (cuatro en la Cambridge) y entran en el repaso espaciado.
+- [x] **La línea del simulacro**: la Cambridge trabaja una parte del *Use of English* en cada
+      lección, con el doble de fichas, y su conversación es la prueba oral con la examinadora.
+- [x] **Pronunciación, cuarta parte**: ocho pares mínimos nuevos, uno por línea: *light/right*,
+      *west/vest*, *hair/air*, *fan/van*, *bear/beer*, *won’t/want*, *thirteen/thirty* y
+      *look/luck*.
+- [x] **«Así se dice de verdad»**: *useta*, *shoulda*, *musta*, *s’posed to*, *flyin’*, la *t*
+      que se traga en *sor’ it out* y *you better*.
+- [x] **Redacciones del First** (140–190 palabras): dos ensayos, un correo formal de queja y una
+      crítica, con su consigna, la lista para revisar y un modelo.
+- [ ] Historias del B2.
 
-Además: ensayos del First (140–190 palabras) y una línea final de simulacro.
+En total, con la zona 4: 27 líneas, 215 lecciones, 499 frases, 630 palabras de vocabulario, 60
+tablas de verbos, 71 fichas del First, 6 historias y 8 redacciones.
 
 ## Fase 6 · Zona 5 (C1)
 

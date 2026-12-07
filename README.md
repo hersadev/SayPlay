@@ -8,10 +8,12 @@ La ruta es un plano del metro de Londres: cada nivel del MCER es una **zona** (d
 5, el C1), cada unidad una **línea** con el nombre y el color de una línea real (Victoria, Central,
 Jubilee…; ver `src/data/tube.ts`) y cada lección una **estación**.
 
-> **Estado:** las zonas 1 (A1), 2 (A2) y 3 (B1) están completas: las once líneas de metro, la
-> Elizabeth line, el DLR y seis líneas del Overground, con la guía de pronunciación, los pares
-> mínimos, un examen de nivel en la bienvenida, historias, curiosidades, lo del día y las primeras
-> redacciones (las del PET). Las zonas 4 y 5 están en obras; el plan está en [ROADMAP.md](ROADMAP.md).
+> **Estado:** las zonas 1 (A1) a 4 (B2) están completas: las once líneas de metro, la Elizabeth
+> line, el DLR, seis líneas del Overground y ocho trenes que salen de Londres, el último de ellos
+> un simulacro del First. Hay guía de pronunciación, pares mínimos, un examen de nivel en la
+> bienvenida, historias, curiosidades, lo del día, ejercicios con el formato del *Use of English*
+> y redacciones del PET y del First. La zona 5 (C1) está en obras; el plan está en
+> [ROADMAP.md](ROADMAP.md).
 
 ```bash
 npm install
