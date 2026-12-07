@@ -39,6 +39,22 @@ export const STORIES: StoryMeta[] = [
     summary: 'Tienes una entrevista de trabajo en una cafetería de la City. La entrevistadora habla muy deprisa.',
     unlockAfter: 'u11-c',
   },
+  {
+    id: 's5',
+    title: 'El apagón',
+    titleEn: 'The power cut',
+    emoji: '🕯️',
+    summary: 'Un viernes de noviembre se va la luz en toda la calle, con la pasta a medio hacer y sin una vela en casa.',
+    unlockAfter: 'u14-c',
+  },
+  {
+    id: 's6',
+    title: 'El cuadro desaparecido',
+    titleEn: 'The missing painting',
+    emoji: '🖼️',
+    summary: 'Lunes por la mañana, museo cerrado y un Turner que falta. Dev, el vigilante, dice que no vio a nadie…',
+    unlockAfter: 'u18-c',
+  },
 ];
 
 export const storyById = (id: string) => STORIES.find((st) => st.id === id);
@@ -49,6 +65,8 @@ const CONTENT: Record<string, () => Promise<{ default: StoryContent }>> = {
   s2: () => import('./stories/s2'),
   s3: () => import('./stories/s3'),
   s4: () => import('./stories/s4'),
+  s5: () => import('./stories/s5'),
+  s6: () => import('./stories/s6'),
 };
 
 /** Carga una historia entera (lista + texto). */
