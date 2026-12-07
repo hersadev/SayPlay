@@ -57,8 +57,8 @@ El contenido de francés se queda como andamio: quitarlo antes de adaptar el mot
 - [x] **verify**: reglas del inglés (contracciones, ortografía, palabras, verbos de prueba en todos
       los tiempos y modos, nombres y colores de las líneas).
 
-El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redacciones conservan en
-`verify` los largos del DELF hasta que lleguen las de Cambridge (fase 4).
+El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redacciones conservaron en
+`verify` los largos del DELF hasta que llegaron las de Cambridge (fase 4).
 
 ## Fase 2 · Zona 1 (A1), corta, y primera versión pública ✅
 
@@ -120,21 +120,40 @@ El andamio en francés siguió en pie hasta la fase 2, que lo retiró. Las redac
 En total, con la zona 2: 11 líneas, 78 lecciones, 179 frases, 220 palabras de vocabulario, 31
 tablas de verbos y 4 historias; `verify` genera unos 72.000 ejercicios.
 
-## Fase 4 · Zona 3 (B1): Elizabeth line, DLR y Overground
+## Fase 4 · Zona 3 (B1): Elizabeth line, DLR y Overground ✅
 
-| Línea | Gramática |
-|---|---|
-| Elizabeth | *present perfect* (*ever/never, already/yet/just*) |
-| DLR | *for/since*, *present perfect continuous* |
-| Lioness | contar historias: *past continuous*, *past perfect* |
-| Mildmay | condicionales 1 y 2, *unless* |
-| Windrush | **phrasal verbs** del día a día |
-| Weaver | *must / mustn't / don't have to* |
-| Suffragette | pasiva y estilo indirecto básico |
-| Liberty | opinar; relativos especificativos |
+| Línea | Tema | Gramática |
+|---|---|---|
+| Elizabeth | *Have you ever…?* | *present perfect* (*ever/never, already/yet/just*) frente al *past simple* |
+| DLR | *How long…?* | *for/since*, *present perfect continuous* |
+| Lioness | *What happened?* | contar historias: *past continuous*, *past perfect* |
+| Mildmay | *What if…?* | condicionales 1 y 2, *unless*, *if I were you* |
+| Windrush | *Get on with it* | **phrasal verbs** del día a día |
+| Weaver | *House rules* | *must / mustn't / have to / don't have to*, *be allowed to* |
+| Suffragette | *It was built by…* | pasiva y estilo indirecto básico |
+| Liberty | *In my opinion* | opinar; relativos especificativos |
 
-Además: redacciones del PET (correo y artículo de unas 100 palabras) y los **falsos amigos**
-(*actually*, *embarrassed*, *sensible*, *carpet*, *library*).
+- [x] **Las ocho líneas**, con 5 lecciones de frases cada una (una más que en el A2: el peso va en
+      lo alto), 2 estaciones de vocabulario de 10 palabras, su conversación y su guía: 160 frases y
+      170 palabras nuevas, con su significado en el glosario.
+- [x] **Falsos amigos**: una tercera estación en la Liberty (*actually*, *embarrassed*,
+      *sensible*, *carpet*, *library*, *eventually*, *sympathetic*, *pretend*, *lecture*,
+      *constipated*), más avisos en las notas (*realise*, *argument*, *reason*).
+- [x] **19 tablas de verbos nuevas**: el *present perfect* (afirmativa y pregunta), el *perfect
+      continuous* (pregunta), el *past continuous*, el *past perfect*, *will* y *would* en los
+      condicionales, *phrasal verbs* y *had to*. La pasiva, el estilo indirecto y los modales se
+      practican con frases: el motor solo conjuga tiempos.
+- [x] **Pronunciación, tercera parte**: ocho pares mínimos nuevos, uno por línea: *think/sink*,
+      *three/tree*, *Sue/zoo*, *sing/sin*, *cheap/jeep*, *coat/caught*, *hurt/heart* y *cap/cab*.
+- [x] **«Así se dice de verdad»**: *lemme*, *gotta*, *innit* y la *t* que se traga (*ge’ on*).
+- [x] **Redacciones del PET**: dos correos, una historia y un artículo de 100–120 palabras, con su
+      consigna, una lista para revisar el texto y un modelo. Vuelve la vista «Escribir» de la pestaña
+      Historias, y `verify` usa ya los largos de Cambridge.
+- [x] **Dos historias más**: *The power cut* (tras la Lioness) y *The missing painting* (tras la
+      Suffragette).
+
+En total, con la zona 3: 19 líneas, 143 lecciones, 339 frases, 390 palabras de vocabulario, 50
+tablas de verbos, 6 historias y 4 redacciones; `verify` genera unos 131.000 ejercicios.
 
 ## Fase 5 · Zona 4 (B2): trenes que salen de Londres
 
