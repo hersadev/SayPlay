@@ -5,7 +5,7 @@ import { WRITING, type WritingTask, type WritingText } from './writing';
  * descarga al abrirla: así la lista de data/writing.ts no carga con todo esto al arrancar.
  */
 
-/** Las del PET (B1): dos correos, una historia y un artículo, de unas 100 palabras. */
+/** Las del PET (B1), de unas 100 palabras, y las del First (B2), de 140 a 190. */
 export const WRITING_TEXTS: Record<string, WritingText> = {
   w1: {
     promptEn:
@@ -120,6 +120,126 @@ export const WRITING_TEXTS: Record<string, WritingText> = {
       'En mi opinión, la ciudad es el mejor sitio para la gente joven. Hay mucho trabajo y puedes ir a conciertos todos los fines de semana. Por otro lado, es ruidosa, está abarrotada y es muy cara.',
       'La vida en un pueblo es más tranquila y más sana. Además, la gente se conoce y se ayuda. El problema principal es que no hay mucho que hacer.',
       'Si pudiera elegir, viviría en un pueblo que esté cerca de una gran ciudad. ¡Así tendría lo mejor de los dos mundos!',
+    ],
+  },
+
+  // Las del First (B2): dos ensayos, un correo formal y una crítica, de 140 a 190 palabras.
+  w5: {
+    promptEn:
+      'In your English class you have been talking about studying abroad. Now your teacher has asked you to write an essay: “Is it a good idea for students to spend a year at a university abroad?” Write about: 1. learning a language, 2. money, 3. your own idea. Give reasons for your point of view. Write your essay in 140–190 words.',
+    prompt:
+      'En clase de inglés habéis hablado de estudiar en el extranjero, y la profesora os pide un ensayo: «¿Es buena idea que los estudiantes pasen un año en una universidad extranjera?». Tienes que hablar de: 1. aprender el idioma, 2. el dinero, 3. una idea tuya. Da razones para tu opinión, en 140 a 190 palabras.',
+    checklist: [
+      '¿Has tratado los tres puntos: el idioma, el dinero y una idea tuya?',
+      '¿Presentas el tema en el primer párrafo y das tu opinión clara en el último (In conclusion…)?',
+      '¿Tiene cada idea su párrafo y la enlazas con conectores (On the other hand, However, Another point is…)?',
+      '¿Has usado estructuras del B2: used to, get used to, relativos entre comas, un condicional?',
+      'Un ensayo es un texto formal, ¿has evitado las contracciones?',
+      '¿Tiene tu texto entre 140 y 190 palabras?',
+    ],
+    model: [
+      'Every year, thousands of students spend part of their degree at a foreign university. Although it can be a wonderful experience, it is not always easy.',
+      'The most obvious advantage is the language. When you live abroad, you have to use it every day, so you soon get used to understanding people and expressing yourself. I used to be very shy when I spoke English, but after a year in Oxford I was much more confident.',
+      'On the other hand, it can be very expensive. Accommodation and travel cost a lot, and not every family can afford them. However, many universities offer scholarships, which help students who have less money.',
+      'Another point is that living alone in a new country makes you more independent. You learn to solve problems, make new friends and organise your own life.',
+      'In conclusion, I believe that spending a year abroad is worth it, despite the cost. If I had the chance again, I would definitely do it.',
+    ],
+    modelEs: [
+      'Cada año, miles de estudiantes pasan parte de la carrera en una universidad extranjera. Aunque puede ser una experiencia maravillosa, no siempre es fácil.',
+      'La ventaja más evidente es el idioma. Cuando vives fuera, tienes que usarlo todos los días, así que pronto te acostumbras a entender a la gente y a expresarte. Antes yo era muy tímido cuando hablaba inglés, pero después de un año en Oxford tenía mucha más seguridad.',
+      'Por otro lado, puede ser muy caro. El alojamiento y los viajes cuestan mucho, y no todas las familias pueden permitírselo. Sin embargo, muchas universidades ofrecen becas, que ayudan a los estudiantes con menos dinero.',
+      'Otra cuestión es que vivir solo en un país nuevo te hace más independiente. Aprendes a resolver problemas, a hacer amigos nuevos y a organizarte la vida.',
+      'En conclusión, creo que pasar un año fuera merece la pena, a pesar de lo que cuesta. Si tuviera la oportunidad otra vez, lo haría sin dudarlo.',
+    ],
+  },
+  w6: {
+    promptEn:
+      'You recently bought a pair of headphones from an online shop, but there were several problems with your order. Write an email to the shop explaining what went wrong and saying what you would like them to do. Write your email in 140–190 words.',
+    prompt:
+      'Hace poco compraste unos cascos en una tienda online, pero el pedido tuvo varios problemas. Escribe un correo a la tienda contando qué falló y qué quieres que hagan, en 140 a 190 palabras.',
+    checklist: [
+      '¿Empiezas con Dear Sir or Madam y terminas con Yours faithfully (o Dear Mr…, Yours sincerely)?',
+      '¿Dices en la primera frase para qué escribes (I am writing to complain about…)?',
+      '¿Ordenas los problemas con Firstly, Secondly, Finally?',
+      '¿Dices con claridad qué quieres que hagan (I would be grateful if you could…)?',
+      '¿Has evitado las contracciones y las expresiones coloquiales?',
+      '¿Tiene tu texto entre 140 y 190 palabras?',
+    ],
+    model: [
+      'Dear Sir or Madam,',
+      'I am writing to complain about an order I placed on your website on 3rd March.',
+      'Firstly, the headphones arrived a week later than promised, even though I had paid extra for next-day delivery. Secondly, the box was damaged and one of the cables was missing. Finally, when I tried them on, the left side did not work at all.',
+      'I contacted your customer service department twice by phone. On both occasions, I was on hold for more than half an hour, and nobody was able to help me. I was told that someone would call me back, but nobody did.',
+      'As you can imagine, I am very disappointed with your service. I would be grateful if you could refund the full price, including the delivery charge. Please find attached a copy of the receipt and some photos of the box.',
+      'I look forward to hearing from you.',
+      'Yours faithfully,',
+      'Marta Gómez',
+    ],
+    modelEs: [
+      'Estimados señores:',
+      'Les escribo para quejarme de un pedido que hice en su página web el 3 de marzo.',
+      'En primer lugar, los cascos llegaron una semana más tarde de lo prometido, aunque había pagado de más por la entrega en 24 horas. En segundo lugar, la caja estaba dañada y faltaba uno de los cables. Por último, cuando me los probé, el lado izquierdo no funcionaba en absoluto.',
+      'Me puse en contacto dos veces por teléfono con su servicio de atención al cliente. En las dos ocasiones estuve en espera más de media hora y nadie pudo ayudarme. Me dijeron que alguien me llamaría, pero nadie lo hizo.',
+      'Como podrán imaginar, estoy muy decepcionada con su servicio. Les agradecería que me devolvieran el importe completo, incluidos los gastos de envío. Les adjunto una copia del recibo y unas fotos de la caja.',
+      'Quedo a la espera de su respuesta.',
+      'Atentamente,',
+      'Marta Gómez',
+    ],
+  },
+  w7: {
+    promptEn:
+      'You see this announcement on an English-language website: “Reviews wanted! Have you been to a festival or a live show recently? Tell us what you saw, what was good and bad about it, and whether you would recommend it.” Write your review in 140–190 words.',
+    prompt:
+      'Ves este anuncio en una web en inglés: «¡Buscamos críticas! ¿Has ido hace poco a un festival o a un espectáculo en directo? Cuéntanos qué viste, qué tuvo de bueno y de malo y si lo recomendarías». Escribe tu crítica en 140 a 190 palabras.',
+    checklist: [
+      '¿Tiene tu crítica un título y dices pronto qué viste, dónde y cuándo?',
+      '¿Hablas de lo bueno y de lo malo, con contraste (However, Although, On the other hand)?',
+      '¿Usas adjetivos variados y precisos, no solo good y bad?',
+      '¿Terminas con una recomendación clara?',
+      'En una crítica se puede ser algo menos formal, ¿le hablas directamente al lector?',
+      '¿Tiene tu texto entre 140 y 190 palabras?',
+    ],
+    model: [
+      'A night of laughs in Edinburgh',
+      'Last August I spent a week at the Edinburgh Fringe, the biggest arts festival in the world. Of all the shows I saw, my favourite was a stand-up comedy show by a Spanish comedian who has lived in Scotland for ten years.',
+      'The venue was tiny, a room above a pub, and the seats were really uncomfortable. However, the moment she appeared on stage, nobody cared. Her stories about learning English, especially the one about telling her boss she was “embarrassed” when she meant “pregnant”, had the whole audience crying with laughter.',
+      'What I liked most was that, unlike many comedians, she never made fun of the audience. On the other hand, a few jokes went on a bit too long, and some of the Scottish expressions were hard to follow.',
+      'All in all, it was one of the best evenings of my trip. If you enjoy comedy and you are going to the Fringe, I would definitely recommend it. Book in advance, though: the tickets sell out fast!',
+    ],
+    modelEs: [
+      'Una noche de risas en Edimburgo',
+      'El pasado agosto pasé una semana en el Fringe de Edimburgo, el mayor festival de artes escénicas del mundo. De todos los espectáculos que vi, mi favorito fue un monólogo de una humorista española que lleva diez años viviendo en Escocia.',
+      'El local era diminuto, una sala encima de un pub, y los asientos eran muy incómodos. Sin embargo, en cuanto salió al escenario, a nadie le importó. Sus historias sobre cómo aprendió inglés, sobre todo la de cuando le dijo a su jefe que estaba «embarrassed» queriendo decir «embarazada», hicieron llorar de risa a todo el público.',
+      'Lo que más me gustó fue que, a diferencia de muchos humoristas, nunca se rió del público. Por otro lado, algunos chistes se alargaron demasiado y ciertas expresiones escocesas costaba seguirlas.',
+      'En resumen, fue una de las mejores noches del viaje. Si te gusta el humor y vas a ir al Fringe, te lo recomiendo sin duda. Eso sí, reserva con antelación: ¡las entradas se agotan enseguida!',
+    ],
+  },
+  w8: {
+    promptEn:
+      'In your English class you have been talking about learning languages. Now your teacher has asked you to write an essay: “Should every student learn two foreign languages at school?” Write about: 1. jobs, 2. travel, 3. your own idea. Give reasons for your point of view. Write your essay in 140–190 words.',
+    prompt:
+      'En clase de inglés habéis hablado de aprender idiomas, y el profesor os pide un ensayo: «¿Deberían todos los alumnos aprender dos lenguas extranjeras en el colegio?». Tienes que hablar de: 1. el trabajo, 2. los viajes, 3. una idea tuya. Da razones para tu opinión, en 140 a 190 palabras.',
+    checklist: [
+      '¿Has tratado los tres puntos: el trabajo, los viajes y una idea tuya?',
+      '¿Das argumentos a favor y en contra antes de concluir?',
+      '¿Ordenas las ideas con Firstly, Secondly, What is more, On the other hand, In conclusion?',
+      '¿Has usado estructuras del B2: future perfect, be likely to, provided that, un relativo?',
+      '¿Has evitado las contracciones y el «I think» en cada frase?',
+      '¿Tiene tu texto entre 140 y 190 palabras?',
+    ],
+    model: [
+      'In many countries, students already learn one foreign language at school, usually English. But should they learn two?',
+      'Firstly, languages open doors in the job market. Companies are increasingly international, and someone who speaks two foreign languages is likely to find a better job. By the time today’s students finish university, this will have become even more important.',
+      'Secondly, languages make travelling much more rewarding. If you can talk to local people, you understand their culture far better than a tourist who only reads the guidebook.',
+      'On the other hand, timetables are already full, and some students struggle with just one language. Adding another one could mean less time for subjects such as maths or science. What is more, many schools do not have enough qualified teachers.',
+      'In conclusion, I believe that learning two languages is a great advantage, provided that schools have the teachers and the time to do it properly. Otherwise, it would be better to teach one language well than two badly.',
+    ],
+    modelEs: [
+      'En muchos países, los alumnos ya aprenden una lengua extranjera en el colegio, normalmente el inglés. Pero ¿deberían aprender dos?',
+      'En primer lugar, los idiomas abren puertas en el mercado laboral. Las empresas son cada vez más internacionales, y quien habla dos lenguas extranjeras tiene más probabilidades de encontrar un trabajo mejor. Para cuando los alumnos de hoy terminen la universidad, esto se habrá vuelto todavía más importante.',
+      'En segundo lugar, los idiomas hacen que viajar sea mucho más enriquecedor. Si puedes hablar con la gente del lugar, entiendes su cultura mucho mejor que un turista que solo lee la guía.',
+      'Por otro lado, los horarios ya están llenos y a algunos alumnos les cuesta un solo idioma. Añadir otro podría suponer menos tiempo para asignaturas como las matemáticas o las ciencias. Además, en muchos colegios no hay suficientes profesores cualificados.',
+      'En conclusión, creo que aprender dos idiomas es una gran ventaja, siempre que los colegios tengan los profesores y el tiempo para hacerlo bien. Si no, sería mejor enseñar un idioma bien que dos mal.',
     ],
   },
 };

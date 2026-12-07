@@ -8,7 +8,8 @@ import type { Cefr } from '../types';
  * lista; la consigna, la lista y el modelo, en data/writingTexts.ts, que va con su pantalla.
  *
  * Empiezan con el PET, en la zona 3: un correo y una historia o un artículo de unas 100 palabras,
- * como en su parte de escritura. Una palabra es lo que va entre dos espacios: «don’t» cuenta una.
+ * como en su parte de escritura. En la zona 4 llegan las del First, de 140 a 190 palabras: dos
+ * ensayos (su parte obligatoria), un correo formal y una crítica. Una palabra es lo que va entre dos espacios: «don’t» cuenta una.
  */
 export interface WritingMeta {
   id: string;
@@ -79,6 +80,46 @@ export const WRITING: WritingMeta[] = [
     level: 'B1',
     unlockAfter: 'u19-c',
     words: [100, 120],
+  },
+  {
+    id: 'w5',
+    title: 'Un año fuera',
+    titleEn: 'A year abroad',
+    emoji: '🎓',
+    genre: 'Ensayo',
+    level: 'B2',
+    unlockAfter: 'u20-c',
+    words: [140, 190],
+  },
+  {
+    id: 'w6',
+    title: 'Los cascos que no llegaban',
+    titleEn: 'A disappointing order',
+    emoji: '🎧',
+    genre: 'Correo formal de queja',
+    level: 'B2',
+    unlockAfter: 'u23-c',
+    words: [140, 190],
+  },
+  {
+    id: 'w7',
+    title: 'Una noche en el Fringe',
+    titleEn: 'A night at the Fringe',
+    emoji: '🎭',
+    genre: 'Crítica',
+    level: 'B2',
+    unlockAfter: 'u24-c',
+    words: [140, 190],
+  },
+  {
+    id: 'w8',
+    title: '¿Dos idiomas en el colegio?',
+    titleEn: 'Two languages at school?',
+    emoji: '🗣️',
+    genre: 'Ensayo',
+    level: 'B2',
+    unlockAfter: 'u27-c',
+    words: [140, 190],
   },
 ];
 
