@@ -7,8 +7,8 @@ import type { Cefr } from '../types';
  * la conversación de la línea que da lo necesario para escribirlas. Aquí está lo que se ve en la
  * lista; la consigna, la lista y el modelo, en data/writingTexts.ts, que va con su pantalla.
  *
- * Las primeras llegan con el PET, en la zona 3 (fase 4 del ROADMAP), y con ellas los largos de
- * Cambridge. Una palabra es lo que va entre dos espacios: «don’t» cuenta una.
+ * Empiezan con el PET, en la zona 3: un correo y una historia o un artículo de unas 100 palabras,
+ * como en su parte de escritura. Una palabra es lo que va entre dos espacios: «don’t» cuenta una.
  */
 export interface WritingMeta {
   id: string;
@@ -39,7 +39,48 @@ export interface WritingText {
 
 export type WritingTask = WritingMeta & WritingText;
 
-export const WRITING: WritingMeta[] = [];
+export const WRITING: WritingMeta[] = [
+  {
+    id: 'w1',
+    title: 'Sam viene a España',
+    titleEn: 'Sam’s trip to Spain',
+    emoji: '✈️',
+    genre: 'Correo a un amigo',
+    level: 'B1',
+    unlockAfter: 'u12-c',
+    words: [100, 120],
+  },
+  {
+    id: 'w2',
+    title: 'No me lo podía creer',
+    titleEn: 'I couldn’t believe my eyes',
+    emoji: '🚪',
+    genre: 'Historia',
+    level: 'B1',
+    unlockAfter: 'u14-c',
+    words: [100, 120],
+  },
+  {
+    id: 'w3',
+    title: 'Las normas del piso',
+    titleEn: 'A room for the summer',
+    emoji: '🏠',
+    genre: 'Correo a un amigo',
+    level: 'B1',
+    unlockAfter: 'u17-c',
+    words: [100, 120],
+  },
+  {
+    id: 'w4',
+    title: '¿Ciudad o pueblo?',
+    titleEn: 'City or village?',
+    emoji: '🏙️',
+    genre: 'Artículo',
+    level: 'B1',
+    unlockAfter: 'u19-c',
+    words: [100, 120],
+  },
+];
 
 /**
  * Palabras de un texto, como las cuenta Cambridge: lo que va entre dos espacios («don’t» es una).

@@ -269,8 +269,8 @@ for (const st of FULL_STORIES) {
 console.log('• Redacciones');
 {
   const ids = new Set<string>();
-  // Largo de cada nivel (los de Cambridge llegan con las primeras redacciones, en la fase 4).
-  const RANGE: Record<string, [number, number]> = { A1: [40, 50], A2: [60, 80], B1: [160, 180], B2: [250, 280] };
+  // Largo de cada nivel, el de Cambridge: unas 100 palabras en el PET, 140–190 en el First y 220–260 en el Advanced.
+  const RANGE: Record<string, [number, number]> = { B1: [100, 120], B2: [140, 190], C1: [220, 260] };
   check(Object.keys(WRITING_TEXTS).join() === WRITING.map((w) => w.id).join(), 'redacción: la lista y los textos no tienen las mismas redacciones');
   for (const meta of WRITING) {
     const w = writingTask(meta.id);
@@ -282,7 +282,7 @@ console.log('• Redacciones');
     ids.add(w.id);
     check(LESSONS.some((l) => l.id === w.unlockAfter), `${w.id}: unlockAfter ${w.unlockAfter} no existe`);
     check(LESSON_UNIT[w.unlockAfter]?.level === w.level, `${w.id}: es de ${w.level}, pero se desbloquea en una línea de ${LESSON_UNIT[w.unlockAfter]?.level}`);
-    check(w.words.join() === RANGE[w.level].join(), `${w.id}: el largo de ${w.level} es ${RANGE[w.level].join('–')} palabras`);
+    check(RANGE[w.level] && w.words.join() === RANGE[w.level].join(), `${w.id}: el largo de ${w.level} es ${RANGE[w.level]?.join('–') ?? '(sin redacciones)'} palabras`);
     const n = countWords(w.model.join('\n'));
     check(n >= w.words[0] && n <= w.words[1], `${w.id}: el modelo tiene ${n} palabras y pide ${w.words.join('–')}`);
     check(w.model.length === w.modelEs.length, `${w.id}: el modelo y su traducción no tienen los mismos párrafos`);
